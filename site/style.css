@@ -207,6 +207,25 @@ mark { color: var(--accent); background: var(--wash) }
 .unit.spotlight { outline: 2px solid var(--accent); outline-offset: .5em; border-radius: 2px }
 .hit-line { background: var(--wash); box-shadow: 5px 0 var(--wash),-5px 0 var(--wash) }
 figure.unit { margin: 2.2em 0 }
+figure.figure:has(.figure-tools) {
+  --figure-width: min(920px, 92vw);
+  width: var(--figure-width);
+  margin-inline: calc((100% - var(--figure-width)) / 2);
+}
+.figure-tools,.figure-switch,.save-image,.open-image { display: flex; align-items: center }
+.figure-tools { gap: 20px; justify-content: space-between; font: 500 14px/1.25 var(--sans) }
+.figure > .figure-tools { margin-bottom: 10px }
+.figure-switch { padding: 3px; background: var(--tint); border-radius: 9px }
+.figure-switch button { padding: 0 14px; height: 32px; color: var(--muted); border-radius: 7px }
+.figure-switch button[aria-pressed=true] { background: var(--panel); color: var(--ink); box-shadow: 0 1px 3px #1918061c }
+.figure-switch button:hover,.save-image:hover,.open-image:hover { color: var(--accent) }
+.open-image { margin-left: auto }
+.save-image,.open-image { gap: 6px; min-height: 38px; white-space: nowrap; color: var(--soft) }
+.save-image .icon,.open-image .icon { width: 17px; height: 17px }
+:root:not(.js) :is(.figure-switch,.open-image) { display: none }
+.figure-tools + .zoom { box-shadow: 0 0 0 1px #837a6a24 }
+.figure-tools + .zoom,.figure-tools + .zoom img { width: 100% }
+.zoom img:not([src]) { display: none }
 img { max-width: 100%; height: auto; display: block }
 .zoom { display: block; position: relative; width: fit-content; max-width: 100%; background: var(--tint); cursor: zoom-in; margin: 0 auto; border-radius: 5px; overflow: hidden }
 .zoom img { margin: auto }
@@ -247,12 +266,32 @@ figcaption { margin: 9px 0; display: flex; justify-content: space-between; align
 .popup [aria-current] { font-weight: 600; color: var(--accent) }
 .popup textarea { display: block; width: calc(100% - 40px); margin: 0 20px 20px; border: 1px solid var(--rule); border-radius: 5px; background: var(--tint); color: var(--ink); padding: 1em; font: 15px/1.7 var(--sans); height: 42svh }
 #viewer { position: fixed; inset: 0; width: 100%; max-width: 100%; height: 100%; max-height: 100%; padding: 0; border: 0; background: #141513f2; color: #fff }
+#viewer[open] { display: flex; flex-direction: column }
+.save-tip { padding: 10px 16px; text-align: center; line-height: 1.55; font-size: 14px; color: #ffe0bf; background: #302723 }
 #viewer::backdrop { background: #141513 }
-.viewer-tools { height: 62px; padding: 0 20px; gap: 20px; font-size: 14px }
-.viewer-tools span { flex: 1; white-space: nowrap; overflow: hidden; text-overflow: ellipsis }
-#viewer .stage { display: flex; width: 100%; height: calc(100% - 62px); overflow: auto; overscroll-behavior: contain; padding: 0 20px 20px }
+.viewer-tools { flex: none; height: 62px; padding: 0 20px; gap: 20px; font-size: 14px }
+.viewer-title { flex: 1; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis }
+.viewer-options:empty { display: none }
+.viewer-options .figure-tools { gap: 20px }
+.viewer-options .figure-switch { background: #373836 }
+.viewer-options .figure-switch button,.viewer-options .save-image { color: #ecece6 }
+.viewer-options .figure-switch [aria-pressed=true] { background: #fffef8; color: #282a25 }
+.viewer-tools > button { white-space: nowrap; min-height: 40px }
+.viewer-tools [data-action=close] { color: #fff }
+#viewer .stage { display: flex; width: 100%; flex: 1; min-height: 0; overflow: auto; overscroll-behavior: contain; padding: 0 20px 20px }
 .stage img { display: block; margin: auto; max-height: 100%; width: auto; object-fit: contain; cursor: zoom-in }
+#viewer.plate-view:not(.expanded) img { flex: none; width: min(100%, 1160px); max-height: none }
 #viewer.expanded img { max-width: none; max-height: none; flex: none; cursor: zoom-out }
+@media (max-width: 700px) {
+  #viewer .viewer-tools { gap: 10px; padding-inline: 10px; font-size: 13px }
+  #viewer .viewer-title { display: none }
+  #viewer .viewer-options { margin-right: auto }
+  #viewer .viewer-options:empty { display: block }
+  #viewer .viewer-options .figure-tools { gap: 12px; font-size: 13px }
+  #viewer .figure-switch button { padding-inline: 10px }
+  #viewer .save-image .icon { display: none }
+  #viewer.plate-view.expanded img { width: 860px }
+}
 body:has(dialog[open]) { overflow: hidden }
 #feedback:not(:empty) { position: fixed; bottom: 24px; left: 50%; transform: translateX(-50%); background: var(--ink); color: var(--paper); border-radius: 6px; padding: 10px 20px; white-space: nowrap; font-size: 14px; pointer-events: none }
 
@@ -351,9 +390,18 @@ body:has(dialog[open]) { overflow: hidden }
   .copy-tools span { padding-block: 10px; letter-spacing: 0 }
   .neighbors { font-size: 14px }
   .viewer-tools { padding-inline: 12px }
+  .unit.figure.spotlight { outline-offset: 4px }
+  .figure > .figure-tools { gap: 12px; font-size: 13px }
+  .figure-switch button { padding-inline: 10px }
+  .open-image,.save-image { gap: 4px }
   #viewer .stage { padding: 0 0 12px }
 }
 @media (max-width: 365px) {
+  .figure > .figure-tools { gap: 8px }
+  .figure-switch button { padding-inline: 7px }
+  #viewer .viewer-options .figure-tools { gap: 7px }
+  #viewer .figure-switch button { padding-inline: 6px }
+  #viewer .viewer-tools { gap: 6px; padding-inline: 6px }
   .reading-tools .back span { display: none }
   .reading-tools .back { padding: 6px }
   .reading .bar { gap: 0 }
@@ -367,6 +415,8 @@ body:has(dialog[open]) { overflow: hidden }
 }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important } }
 @media print {
+  figure.figure:has(.figure-tools) { width: 100%; margin-inline: 0 }
+  .figure-tools { display: none }
   @page { margin: 18mm 17mm }
   :root,:root[data-theme=dark] { --paper: white; --ink: #111; --soft: #333; --muted: #555; --rule: #ddd; --accent: #783119; --tint: #eee; color-scheme: light }
   .masthead,.hero,.filters,.search,.save-btn,.toc,.resume,.story footer,[data-action=top],[data-action=chapters],.zoom .icon,#feedback,.read-state,.copy-tools,dialog { display: none !important }

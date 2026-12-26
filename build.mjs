@@ -1,10 +1,13 @@
 import { writeFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { loadCollection, sources, root, read } from './site/collection.mjs';
+import { attachPlates } from './site/figures.mjs';
+import { portablePage } from './site/portable.mjs';
 import { renderArticle, esc, icon, bookmark, serial, dateLabel, external } from './site/article.mjs';
 import { plate, brand } from './site/art.mjs';
 
 const docs = loadCollection();
+attachPlates(docs);
 const bySlug = new Map(docs.map(doc => [doc.slug,doc]));
 // The newest translation is appended so existing numbers and reading links stay stable.
 const featured = docs.at(-1);
@@ -106,8 +109,10 @@ ${read('site/symbols.svg')}
   <header><b id="copy-label">请手动复制选中的提示词</b>${button('close','关闭','dismiss')}</header>
   <textarea readonly aria-label="提示词"></textarea>
 </dialog>
-<dialog id="viewer" aria-label="查看原图">
-  <div class="viewer-tools"><span></span><button data-action="zoom">原始尺寸</button>${button('close','关闭图片','close')}</div>
+<dialog id="viewer" aria-label="查看插图">
+  <div class="viewer-tools"><span class="viewer-title"></span><div class="viewer-options"></div>
+    <button data-action="zoom">原始尺寸</button>${button('close','关闭图片','close')}</div>
+  <div class="save-tip" role="status" hidden>右键或长按下方双语图，选择「图片另存为」即可保存 PNG。</div>
   <div class="stage"><img alt=""></div>
 </dialog>
 <div role="status" id="feedback" aria-live="polite"></div>
@@ -116,5 +121,8 @@ ${read('site/symbols.svg')}
 </html>
 `;
 
-writeFileSync(resolve(root, 'index.html'), html);
+const portable = process.argv.includes('--portable');
+const filename = portable ? 'Claude译读-离线版.html' : 'index.html';
+writeFileSync(resolve(root, filename), portable ? portablePage(html, docs) : html);
+console.log(filename);
 console.log(`已构建 ${docs.length}/${sources.length} 篇 · ${docs.flatMap(d => d.blocks).length} 个正文与媒体块`);

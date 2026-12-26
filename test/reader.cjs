@@ -69,7 +69,18 @@ test('目录中每个入口均能进入对应文章，正文顺序、链接和�
       if (b.links) {
         assert.deepEqual([...el.querySelectorAll('.en a,.literal a')].map(a=>[a.textContent,a.getAttribute('href')]),b.links,el.id);
       }
-      if (b.file) assert.equal(el.querySelector('img').getAttribute('src'),b.file);
+      if (b.file) {
+        const img=el.querySelector('img');
+        assert.equal(img.getAttribute('loading'),'lazy');
+        if (b.rows?.length) {
+          const path=b.file.replace('assets/','assets/bilingual/').replace(/\.\w+$/,'.png');
+          assert.equal(img.getAttribute('src'),path,el.id);
+          assert.equal(el.querySelector('[data-image=original]').dataset.original,b.file,el.id);
+        } else {
+          assert.equal(img.getAttribute('src'),b.file);
+          assert(!el.querySelector('.figure-tools'));
+        }
+      }
       if (b.type === 'video') {
         const link = el.querySelector('a.online-video');
         assert(link && link.querySelector('.watch').textContent.includes('原视频'));
@@ -92,6 +103,114 @@ test('目录中每个入口均能进入对应文章，正文顺序、链接和�
     $('.reading-tools .back').click();
     assert.equal($('.story.active'),null);
   }
+});
+
+test('123 张图均可独立切换与保存，图片宽高和文件名对应，723 组双语文字保留',async t=>{
+  const { $, all } = reader(t);
+  const { loadCollection, root }=await import('../site/collection.mjs');
+  const names=new Set();
+  for (const d of loadCollection()) {
+    $('a.entry-main[href="#'+d.slug+'"]').click();
+    for (const [i,b] of d.blocks.entries()) {
+      if (b.type!=='figure' || !b.rows?.length) continue;
+      const id=d.slug+'-'+(i+1);
+      const fig=$('#'+id);
+      assert.equal(fig.querySelectorAll('img').length,1,id);
+      const img=fig.querySelector('img');
+      const link=fig.querySelector('a.save-image');
+      assert.equal(link.href,img.src,id);
+      const filename=link.download;
+      assert(filename.startsWith(d.slug+'-') && filename.endsWith('-zh-en.png'),id);
+      assert(!names.has(filename),filename);
+      names.add(filename);
+      const png=readFileSync(resolve(root,link.getAttribute('href')));
+      assert.equal(png.subarray(0,8).toString('hex'),'89504e470d0a1a0a');
+      const dims=[png.readUInt32BE(16),png.readUInt32BE(20)];
+      assert(dims[0]>=1600 && dims[1]>0);
+      assert.deepEqual([img.width,img.height],dims,id);
+      for(const version of ['original','bilingual']) {
+        fig.querySelector('[data-image='+version+']').click();
+        const selected=fig.querySelectorAll('[data-image][aria-pressed=true]');
+        assert.equal(selected.length,1);
+        assert.equal(selected[0].dataset.image,version);
+        assert.equal(img.getAttribute('src'),version==='original'?b.file:link.getAttribute('href'),id);
+        assert.deepEqual([img.width,img.height],version==='original'?[b.width,b.height]:dims,id);
+        assert.equal(link.download,filename);
+      }
+    }
+    $('.reading-tools .back').click();
+  }
+  assert.equal(names.size,123);
+  assert.equal(all('figure .save-image').length,123);
+  assert.equal(all('figure.figure .translation dd').length,723);
+  assert.equal(all('figure.video .figure-tools').length,0);
+});
+
+test('英文模式自动选择原图，手动切图只影响当前插图，放大对照不改变正文',t=>{
+  const { $, all }=reader(t,'#agent-testing-3',{storage:{'yidu:mode':'"en"'}});
+  const fig=$('#agent-testing-3');
+  const src=()=>fig.querySelector('img').getAttribute('src');
+  const original='assets/agent-testing/figure-02.jpg';
+  const plate='assets/bilingual/agent-testing/figure-02.png';
+  assert.equal(src(),original);
+  assert.equal(all('.story:not(.active) .figure:has(.figure-tools) .zoom img[src]').length,0);
+  assert.equal(all('.active .figure [data-image=original][aria-pressed=true]').length,9);
+  fig.querySelector('[data-image=bilingual]').click();
+  assert.equal(src(),plate);
+  assert.equal(all('.active .figure [data-image=original][aria-pressed=true]').length,8);
+  $('[data-action=larger]').click();
+  assert.equal(src(),plate);
+  const before=fig.innerHTML;
+  fig.querySelector('.open-image').click();
+  assert($('#viewer').open);
+  assert(!$('#viewer .open-image'));
+  assert($('#viewer').classList.contains('plate-view'));
+  $('#viewer [data-image=original]').click();
+  assert(!$('#viewer').classList.contains('plate-view'));
+  assert.equal($('#viewer img').getAttribute('src'),original);
+  assert.equal($('#viewer .save-image').getAttribute('href'),plate);
+  assert.equal($('#viewer .save-image').download,fig.querySelector('.save-image').download);
+  $('#viewer [data-action=close]').click();
+  assert.equal(fig.innerHTML,before);
+  $('.modes [data-mode=zh]').click();
+  assert.equal(all('.active .figure [data-image=bilingual][aria-pressed=true]').length,9);
+  $('.modes [data-mode=en]').click();
+  assert.equal(src(),original);
+  $('.modes [data-mode=both]').click();
+  assert.equal(src(),plate);
+});
+
+test('双击本地目录中的网页，保存入口直接展示双语 PNG，关闭后仍在原图位置',t=>{
+  const { $,w }=reader(t,'#bigger-work-4',{local:true});
+  const fig=$('#bigger-work-4');
+  fig.querySelector('[data-image=original]').click();
+  const original=fig.querySelector('img').src;
+  const link=fig.querySelector('.save-image');
+  const click=new w.MouseEvent('click',{bubbles:true,cancelable:true});
+  link.dispatchEvent(click);
+  assert(click.defaultPrevented);
+  assert($('#viewer').open && !$('#viewer .save-tip').hidden);
+  assert.equal($('#viewer img').src,link.href);
+  assert.notEqual(original,link.href);
+  $('#viewer [data-image=original]').click();
+  assert($('#viewer .save-tip').hidden);
+  assert.equal($('#viewer img').src,original);
+  $('#viewer .save-image').click();
+  assert.equal($('#viewer img').src,link.href);
+  $('#viewer [data-action=close]').click();
+  assert.equal(w.location.hash,'#bigger-work-4');
+  assert.equal(fig.querySelector('img').src,original);
+});
+
+test('修改图片译文后，构建拒绝继续使用过期的成图，并给出按文章更新的命令',async()=>{
+  const { loadCollection }=await import('../site/collection.mjs');
+  const { attachPlates }=await import('../site/figures.mjs');
+  const doc=loadCollection().find(d=>d.slug==='bigger-work');
+  const fig=doc.blocks[3];
+  attachPlates([doc]);
+  assert.equal(fig.plate.file,'assets/bilingual/bigger-work/figure-02.png');
+  fig.rows[1][1]+='改动';
+  assert.throws(()=>attachPlates([doc]),/bigger-work\/figure-02.jpg.*npm run figures -- bigger-work/);
 });
 
 test('32 张封面只在点击后打开外站，阅读页不带播放器或视频预加载',t=>{
@@ -213,7 +332,8 @@ test('新文的章节、原文和图译可定位，旧文章收藏仍有效', t=
   assert.equal(all('.active figure .translation dd').length,290);
   assert.equal(all('.active .body .unit').length,135);
   assert.equal(all('.active .body .en a').length,27);
-  assert.equal($('.active .body .unit:last-child img').getAttribute('src'),'assets/bigger-work/figure-27.png');
+  assert.equal($('.active .body .unit:last-child img').getAttribute('src'),'assets/bilingual/bigger-work/figure-27.png');
+  assert.equal($('.active .body .unit:last-child [data-image=original]').dataset.original,'assets/bigger-work/figure-27.png');
   const goal = $('#bigger-work-31 .en a');
   assert.equal(goal.textContent,'/goal,');
   assert.equal(goal.querySelector('strong').textContent,'/goal');

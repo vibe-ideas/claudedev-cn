@@ -712,7 +712,7 @@
         ],
         [
           "The codebase · managed settings",
-          "没人会在脑中记住整个代码库。橙色标出想要理解的那一块，在此例中是托管设置。"
+          "没人能把整个代码库装在脑子里。橙色标出你想弄懂的部分，这里是托管设置。"
         ],
         [
           "Ask Claude about exactly that slice",
@@ -720,7 +720,7 @@
         ],
         [
           "Claude writes an explainer",
-          "Claude 写一份讲解。花几分钟，反映的是今天的代码。"
+          "Claude 只需几分钟就能根据当前代码写出一份讲解。"
         ],
         [
           "Some go a step further · Claude builds a small artifact",
@@ -732,7 +732,7 @@
         ],
         [
           "An explainer for the module you're about to change",
-          "一份讲解即将修改的模块的材料，能让你学到很多。"
+          "读一读关于待改模块的详细讲解，你能学到很多。"
         ]
       ]
     },

@@ -72,20 +72,34 @@ function transcriptRow(en, zh, video) {
 function media(b, n) {
   const video = b.type === 'video';
   const text = b.description || b.caption || b.alt || '插图 ' + n;
-  const dims = b.width && b.height ? ` width="${b.width}" height="${b.height}"` : '';
+  const active = b.plate || b;
+  const dims = active.width && active.height ? ` width="${active.width}" height="${active.height}"` : '';
   const href = b.url || b.src;
-  const image = `<img src="${esc(video ? b.poster : b.file)}" alt="${esc(text)}" loading="lazy"${dims}>`;
+  const attrs = `alt="${esc(text)}" loading="lazy"${dims}`;
+  const bitmap = `<img src="${esc(video ? b.poster : active.file)}" ${attrs}>`;
+  // Pick the source only once the language is known. Without scripting the
+  // reader still shows the translated illustration and offers its PNG link.
+  const image = b.plate ? `<img ${attrs}><noscript>${bitmap}</noscript>` : bitmap;
+  const filename = b.plate?.file.split('/').slice(-2).join('-').replace(/\.png$/,'-zh-en.png');
+  const tools = b.plate ? `<div class="figure-tools">
+    <div class="figure-switch" role="group" aria-label="图片版本">
+      <button type="button" data-image="bilingual" data-size="${b.plate.width},${b.plate.height}" aria-pressed="true">双语图</button>
+      <button type="button" data-image="original" data-size="${b.width},${b.height}" data-original="${esc(b.file)}" aria-pressed="false">原图</button>
+    </div>
+    <button type="button" class="open-image" aria-label="放大查看 · ${esc(text)}">${icon('expand')}放大</button>
+    <a class="save-image" href="${esc(b.plate.file)}" download="${esc(filename)}" aria-label="保存双语图 PNG · ${esc(text)}">${icon('download')}保存双语图</a>
+  </div>` : '';
   const action = href.startsWith('https://x.com/') ? '在 X 看原视频' : '查看原视频';
   const label = b.postLabel ? esc(b.postLabel) + ' · ' + action : action;
   const body = video
     ? external(href, image + `<span class="watch">${icon('play')}${label}${icon('external')}</span>`, 'online-video')
-    : `<button class="zoom" aria-label="放大图片 · ${esc(text)}">${image}${icon('expand')}</button>`;
+    : `<button class="zoom" aria-label="放大图片 · ${esc(text)}">${image}${b.plate?'':icon('expand')}</button>`;
   const details = b.rows?.length ? `<details class="translation"><summary>${video ? '双语旁白' : '图中文字'} · ${esc(video ? text : b.caption)}</summary>
     <dl>${b.rows.map(([en,zh]) => transcriptRow(en,zh,video)).join('')}</dl>
     ${b.note ? `<p>${esc(b.note)}</p>` : ''}</details>` : '';
-  const source = video ? '' : external(href, '原图' + icon('external'), 'media-source');
+  const source = video ? '' : external(href, (b.plate ? '图片来源' : '原图') + icon('external'), 'media-source');
   const caption = (details || (b.note ? `<span>${esc(b.note)}</span>` : '')) + source;
-  return body + (caption ? `<figcaption>${caption}</figcaption>` : '');
+  return tools + body + (caption ? `<figcaption>${caption}</figcaption>` : '');
 }
 
 function renderBlocks(d, bySlug) {

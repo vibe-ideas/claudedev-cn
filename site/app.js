@@ -171,6 +171,7 @@
     const pos = shouldRestore && anchor();
     if (!['en','zh','both'].includes(mode)) mode = 'both';
     root.dataset.mode = mode;
+    if (current) syncFigures(current);
     for (const el of $$('.modes button')) el.setAttribute('aria-pressed',String(el.dataset.mode === mode));
     size = Number.isFinite(size) ? clamp(size,16,26) : 19;
     root.style.setProperty('--size',size+'px');
@@ -219,6 +220,7 @@
       else if (key === 'home' || !previous) window.scrollTo(0,0);
       else window.scrollTo(0,directoryScroll);
     } else {
+      syncFigures(next);
       next.classList.add('active');
       document.title = articleTitle(next) + ' · Claude 译读';
       next.focus({preventScroll:true});
@@ -244,11 +246,75 @@
     onScroll();
   }
 
-  function toggleZoom() {
-    const expanded = viewer.classList.toggle('expanded');
-    $('[data-action=zoom]').textContent = expanded ? '适应窗口' : '原始尺寸';
-    const stage = $('.stage',viewer);
-    stage.scrollTo((stage.scrollWidth - stage.clientWidth)/2, (stage.scrollHeight - stage.clientHeight)/2);
+  // Only one bitmap is mounted per figure. Keep the modal's temporary choice independent
+  // of the article so comparing a tall image with the original cannot move the reader.
+  function selectImage(container, version) {
+    const group = $('.figure-tools',container);
+    const img = $('img',container);
+    const choice = $('[data-image="'+version+'"]',group);
+    const src = choice.dataset.original || $('.save-image',group).getAttribute('href');
+    const [width,height] = choice.dataset.size.split(',');
+    for(const el of $$('[data-image]',group))el.setAttribute('aria-pressed',String(el===choice));
+    img.width = Number(width);
+    img.height = Number(height);
+    if(img.getAttribute('src')!==src) img.setAttribute('src',src);
+    if(container===viewer) resetZoom();
+  }
+  function syncFigures(story) {
+    if(story.dataset.imageMode===mode)return;
+    story.dataset.imageMode=mode;
+    for(const group of $$('.figure-tools',story)){
+      selectImage(group.closest('figure'), mode==='en'?'original':'bilingual');
+    }
+  }
+  function setZoom(expanded) {
+    viewer.classList.toggle('expanded',expanded);
+    const plate = viewer.classList.contains('plate-view');
+    $('[data-action=zoom]').textContent = expanded
+      ? (plate?'适应宽度':'适应窗口')
+      : (plate && window.innerWidth<=700?'放大阅读':'原始尺寸');
+  }
+  function resetZoom() {
+    const plate=!!$('[data-image="bilingual"][aria-pressed=true]',viewer);
+    $('.save-tip',viewer).hidden=true;
+    viewer.classList.toggle('plate-view',plate);
+    setZoom(plate && window.innerWidth<=700);
+    $('.stage',viewer).scrollTo(0,0);
+  }
+  function toggleZoom(event) {
+    const stage=$('.stage',viewer);
+    const img=$('img',stage);
+    const before=img.getBoundingClientRect();
+    const point=event?.target===img;
+    const top=stage.getBoundingClientRect().top;
+    const x=point ? (event.clientX-before.left)/before.width : 0;
+    const y=point ? (event.clientY-before.top)/before.height : stage.scrollTop/Math.max(1,before.height);
+    setZoom(!viewer.classList.contains('expanded'));
+    stage.scrollTo(point ? img.offsetWidth*x-event.clientX : 0,
+      img.offsetHeight*y-(point ? event.clientY-top : 0));
+  }
+  function showFigure(button) {
+    const fig=button.closest('figure');
+    const tools=$('.figure-tools',fig);
+    const img=$('img',fig);
+    const full=$('.stage img',viewer);
+    const options=tools?.cloneNode(true);
+    options?.querySelector('.open-image')?.remove();
+    $('.viewer-options',viewer).replaceChildren(...(options?[options]:[]));
+    full.alt=img.alt;
+    full.src=img.src;
+    full.removeAttribute('width');
+    full.removeAttribute('height');
+    $('.viewer-title',viewer).textContent=img.alt;
+    viewer.showModal();
+    resetZoom();
+  }
+  // Some browsers navigate away instead of honoring download for adjacent file:
+  // URLs. Open a full-quality PNG in place so the reader keeps their position.
+  function localSave(link) {
+    if (!viewer.contains(link)) showFigure(link);
+    selectImage(viewer,'bilingual');
+    $('.save-tip',viewer).hidden=false;
   }
   function showChapters() {
     const nav = $('.toc nav', current);
@@ -306,8 +372,14 @@
   document.addEventListener('click',e => {
     if (!e.target.closest('.type-tools')) panel(false);
     if (e.target === outline || e.target === manual) { e.target.close(); return; }
-    if (e.target.closest('#viewer .stage img')) { toggleZoom(); return; }
+    if (e.target.closest('#viewer .stage img')) { toggleZoom(e); return; }
     if (e.target === $('.stage',viewer)) { viewer.close(); return; }
+    const save=e.target.closest('.save-image');
+    if (save?.protocol==='file:' && !e.metaKey && !e.ctrlKey && !e.shiftKey && !e.altKey) {
+      e.preventDefault();
+      localSave(save);
+      return;
+    }
     const a = e.target.closest('a[href^="#"]');
     if (a && !e.metaKey && !e.ctrlKey && !e.shiftKey && !e.altKey) {
       e.preventDefault();
@@ -320,15 +392,9 @@
     const b = e.target.closest('button');
     if (!b) return;
     if (b.hasAttribute('data-copy')) copyPrompt(b);
-    else if (b.matches('.zoom')) {
-      const img = $('img',b);
-      $('.stage img',viewer).src = img.src;
-      $('.stage img',viewer).alt = img.alt;
-      $('.viewer-tools span',viewer).textContent = img.alt;
-      viewer.classList.remove('expanded');
-      $('[data-action=zoom]').textContent = '原始尺寸';
-      viewer.showModal();
-    } else if (b.hasAttribute('data-save')) {
+    else if (b.hasAttribute('data-image')) selectImage(b.closest('figure,dialog'),b.dataset.image);
+    else if (b.matches('.zoom,.open-image')) showFigure(b);
+    else if (b.hasAttribute('data-save')) {
       const slug = b.dataset.save === 'current' ? current.id : b.dataset.save;
       if (saved.has(slug)) saved.delete(slug); else saved.add(slug);
       const ok = store.set('saved',Array.from(saved));
@@ -390,7 +456,11 @@
     }
   });
   input.addEventListener('input', filterEntries);
-  viewer.addEventListener('close', () => $('.stage img',viewer).removeAttribute('src'));
+  viewer.addEventListener('close', () => {
+    if(viewer.open)return;
+    $('.stage img',viewer).removeAttribute('src');
+    $('.viewer-options',viewer).replaceChildren();
+  });
   document.addEventListener('toggle', onScroll, true);
   window.addEventListener('beforeprint', () => {
     if (!current || previousPrint) return;
