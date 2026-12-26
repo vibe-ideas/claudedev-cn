@@ -5,6 +5,7 @@
   const root = document.documentElement;
   const viewer = $('#viewer');
   const input = $('#query');
+  const order = $('#sort-order');
   const typography = $('#type-panel');
   const topButton = $('[data-action="top"]');
   const chaptersButton = $('[data-action="chapters"]');
@@ -67,14 +68,33 @@
   const matchesById = new Map();
   const searchable = entries.map(entry => {
     const story = stories.get(entry.dataset.entry);
-    const fragments = [$('.entry-text',entry),$('.author',entry),$('time', entry),$('.kind',entry),
+    const date = $('time',entry);
+    const fragments = [$('.entry-text',entry),$('.author',entry),date,$('.kind',entry),
       ...$$('.body .unit .en, .body .unit .zh, .body .literal, .body dt, .body dd, .body .translation summary',story),
       ...$$('.illustration .ink > [lang], .illustration .ink.keep',story)];
-    return {entry, story, rows:fragments.map(el => {
+    return {entry, story, date:date.dateTime, rows:fragments.map(el => {
       const text = ($('.linknotes',el) ? el.firstChild.nodeValue : el.textContent).replace(/\s+/g,' ').trim();
       return {el, id:el.closest('.unit')?.id, text, norm:normalize(text)};
     })};
   });
+  function setNeighbor(link, item) {
+    link.hidden = !item;
+    if (item) link.setAttribute('href', '#' + item.story.id);
+    else link.removeAttribute('href');
+    $('span',link).textContent = item ? articleTitle(item.story) : '';
+  }
+  function sortDirectory() {
+    // Sort a copy of the collection so equal publication dates keep their original order.
+    const direction = order.value === 'newest' ? -1 : 1;
+    const sorted = order.value === 'collection' ? searchable :
+      searchable.slice().sort((a,b) => direction * a.date.localeCompare(b.date));
+    $('.entries').replaceChildren(...sorted.map(item => item.entry));
+    for (const [i, {story}] of sorted.entries()) {
+      const nav = $('.neighbors', story);
+      setNeighbor(nav.firstElementChild, sorted[i-1]);
+      setNeighbor(nav.lastElementChild, sorted[i+1]);
+    }
+  }
   function showSnippet(node, row, query) {
     const hit = Math.max(0, row.norm.indexOf(query));
     const from = Math.max(0, hit-30), to = hit+query.length+65;
@@ -603,6 +623,10 @@
     }
   });
   input.addEventListener('input', filterEntries);
+  order.addEventListener('change', () => {
+    sortDirectory();
+    store.set('sortOrder', order.value);
+  });
   viewer.addEventListener('close', () => {
     if(viewer.open)return;
     $('.stage',viewer).replaceChildren();
@@ -639,6 +663,11 @@
   document.addEventListener('visibilitychange', () => { if (document.hidden) record(); });
   if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
   window.addEventListener('popstate',route);
+  const savedOrder = store.get('sortOrder', 'collection');
+  if (savedOrder === 'newest' || savedOrder === 'oldest') {
+    order.value = savedOrder;
+    sortDirectory();
+  }
   typographySettings(false);
   route();
 })();

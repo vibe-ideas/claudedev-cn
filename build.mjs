@@ -87,6 +87,13 @@ ${read('site/symbols.svg')}
         <div class="filters" role="group" aria-label="按来源筛选"><button data-filter="" aria-pressed="true">全部</button>
           ${categories.length > 1 ? categories.map(c=>`<button data-filter="${esc(c)}" aria-pressed="false">${esc(c)}</button>`).join('') : ''}
         </div>
+        <label class="sort" title="按收录顺序或原文发布日期排序">${icon('sort')}
+          <select id="sort-order" aria-label="文章排序" autocomplete="off">
+            <option value="collection">收录顺序</option>
+            <option value="newest">日期从新到旧</option>
+            <option value="oldest">日期从旧到新</option>
+          </select>
+        </label>
         <div class="search">${icon('search')}<input id="query" type="search" aria-label="搜索标题、作者和全文" placeholder="搜索标题、作者和全文" autocomplete="off"><kbd>/</kbd></div>
       </div>
       <ol class="entries">${docs.map(listRow).join('\n')}</ol>

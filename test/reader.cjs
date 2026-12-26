@@ -45,7 +45,13 @@ function reader(t, fragment = '', {storage, local = false, width = 800} = {}) {
     field.dispatchEvent(new w.Event('input',{bubbles:true}));
     return all('.entry:not([hidden])');
   }
-  return { w, doc, $, all, search };
+  function sortBy(value) {
+    const field = $('#sort-order');
+    field.value = value;
+    assert.equal(field.value, value);
+    field.dispatchEvent(new w.Event('change', {bubbles:true}));
+  }
+  return { w, doc, $, all, search, sortBy };
 }
 
 test('目录中每个入口均能进入对应文章，正文顺序、链接和图译与源文件相符', async t => {
@@ -410,6 +416,70 @@ test('中文、英文、图中文字均可搜索，命中正文可定位，空�
   assert.equal(all('.entry:not([hidden])').length,all('.story').length);
 });
 
+test('按发布日期双向排序时同日保留收录顺序，编号与深链不变，前后篇随排序更新',async t=>{
+  const { $, all, sortBy, w } = reader(t);
+  const { loadCollection } = await import('../site/collection.mjs');
+  const docs = loadCollection();
+  const expected = direction => docs.slice().sort((a,b) =>
+    direction * (Date.parse(a.date) - Date.parse(b.date)) || a.index - b.index);
+  function check(list) {
+    const entries = all('.entries .entry');
+    assert.deepEqual(entries.map(el => el.dataset.entry), list.map(d => d.slug));
+    for (const [i,d] of list.entries()) {
+      assert.equal(entries[i].querySelector('.num').textContent, String(d.index).padStart(2, '0'));
+      assert.equal(entries[i].querySelector('.entry-main').hash, '#' + d.slug);
+      const links = all('#' + d.slug + ' .neighbors a');
+      for (const [side,other] of [list[i-1],list[i+1]].entries()) {
+        assert.equal(links[side].hidden, !other);
+        assert.equal(links[side].getAttribute('href'), other ? '#' + other.slug : null);
+        assert.equal(links[side].querySelector('span').textContent, other?.title.zh ?? '');
+      }
+    }
+  }
+  assert.equal($('#sort-order').value,'collection');
+  check(docs);
+  sortBy('newest');
+  check(expected(-1));
+  sortBy('oldest');
+  check(expected(1));
+  const again = reader(t, '#software-singularity', {storage:{...w.localStorage}});
+  assert.equal(again.$('#sort-order').value,'oldest');
+  assert.deepEqual(again.all('.entries .entry').map(el=>el.dataset.entry),expected(1).map(d=>d.slug));
+  const next = expected(1)[expected(1).findIndex(d=>d.slug==='software-singularity')+1];
+  again.$('.active .neighbors a:last-child').click();
+  assert.equal(again.$('.story.active').id,next.slug);
+  sortBy('collection');
+  check(docs);
+});
+
+test('切换排序保留筛选、搜索命中和收藏，回车打开当前结果首篇', t=>{
+  const { $, all, search, sortBy, w } = reader(t,'',{storage:{
+    'yidu:saved':'["often-wrong","software-singularity","bigger-work"]',
+    'yidu:sortOrder':'"unknown"'
+  }});
+  const visible = () => all('.entry:not([hidden])').map(el=>el.dataset.entry);
+  assert.equal($('#sort-order').value, 'collection');
+  $('[data-filter="博客"]').click();
+  search('Boris Cherny');
+  sortBy('oldest');
+  assert.equal($('#query').value,'Boris Cherny');
+  assert.equal($('[data-filter="博客"]').getAttribute('aria-pressed'),'true');
+  assert.deepEqual(visible(),['often-wrong','software-singularity']);
+  $('#query').dispatchEvent(new w.KeyboardEvent('keydown',{key:'Enter',bubbles:true}));
+  assert.equal($('.story.active').id,'often-wrong');
+  $('.reading-tools .back').click();
+  $('.saved').click();
+  sortBy('newest');
+  assert.deepEqual(visible(),['bigger-work','software-singularity','often-wrong']);
+  const result = search('虚拟的指令').find(el=>el.dataset.entry==='software-singularity');
+  const target = result.querySelector('a').hash;
+  assert.match(target,/^#software-singularity-\d+$/);
+  sortBy('oldest');
+  result.querySelector('a').click();
+  assert.equal('#'+$('.spotlight').id,target);
+  assert($('.spotlight .zh').textContent.includes('虚拟的指令'));
+});
+
 test('保存、取消和过滤收藏，切换模式和字号，重新打开后设置保持一致',t=>{
   const { $,w,all } = reader(t,'#often-wrong');
   assert.equal($('.story.active').id,'often-wrong');
@@ -434,12 +504,14 @@ test('保存、取消和过滤收藏，切换模式和字号，重新打开后�
   assert.equal(all('.entry:not([hidden])').length,0);
 });
 
-test('直接以 file URL 打开，禁用存储时仍能导航、查找和切换语言',async t=>{
-  const { $, w, search } = reader(t,'',{local:true});
+test('直接以 file URL 打开，禁用存储时仍能排序、导航、查找和切换语言',async t=>{
+  const { $, w, search, sortBy } = reader(t,'',{local:true});
   assert.equal(w.location.protocol,'file:');
   assert.throws(()=>w.localStorage, /Storage is disabled/);
   const { loadCollection }=await import('../site/collection.mjs');
   const newest=loadCollection().at(-1);
+  sortBy('oldest');
+  assert.equal($('.entry time').dateTime,loadCollection().map(d=>d.date).sort()[0]);
   assert.equal($('.hero h1 a').textContent,newest.title.zh);
   assert.equal($('.primary').hash,'#'+newest.slug);
   $('.primary').click();

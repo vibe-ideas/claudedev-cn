@@ -154,7 +154,10 @@ function renderBlocks(d, bySlug) {
 }
 
 export function renderArticle(d, prev, next, bySlug) {
-  const crossLink = (doc, direction) => doc ? `<a href="#${doc.slug}"><small>${direction}</small><span>${esc(doc.title.zh || doc.title.en)}</span></a>` : '<span></span>';
+  const crossLink = (doc, direction) => {
+    const target = doc ? `href="#${doc.slug}"` : 'hidden';
+    return `<a ${target}><small>${direction}</small><span>${doc ? esc(doc.title.zh || doc.title.en) : ''}</span></a>`;
+  };
   return `<article class="story" data-index="${d.index}" data-kind="${esc(d.kind)}" id="${d.slug}" tabindex="-1">
     <header>
       <div class="eyebrow"><span>№ ${serial(d.index)}</span> ${esc(d.kind)}</div>

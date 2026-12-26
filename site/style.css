@@ -38,7 +38,7 @@ body { margin: 0; background: var(--paper); color: var(--ink); font: 16px/1.5 va
 h1,h2,h3,p,ol,ul,figure,blockquote,pre,dl,dd { margin: 0 }
 a { color: inherit; text-decoration: none }
 a,button,summary { -webkit-tap-highlight-color: transparent }
-button,input { font: inherit; color: inherit }
+button,input,select { font: inherit; color: inherit }
 button { padding: 0; border: 0; cursor: pointer; background: transparent }
 button:disabled { cursor: default; opacity: .35 }
 :focus-visible { outline: 2px solid var(--accent); outline-offset: 4px }
@@ -83,15 +83,22 @@ summary { cursor: pointer }
 .primary:hover .icon { transform: translateX(4px) }
 .art { align-self: center; display: block }
 .plate { width: 100%; display: block }
-.lib-heading { gap: 30px; padding: 31px 0 20px; border-bottom: 1px solid var(--rule); flex-wrap: wrap }
+.lib-heading { gap: 16px; padding: 31px 0 20px; border-bottom: 1px solid var(--rule); flex-wrap: wrap }
 .lib-heading h2 { display: flex; align-items: baseline; gap: 11px; font-size: 24px; letter-spacing: .02em; line-height: 1.4 }
 #count { color: var(--muted); font: normal 13px var(--sans); white-space: nowrap }
 .filters { gap: 6px; color: var(--muted); font-size: 14px }
 .filters button { padding: 6px 13px; border-radius: 5px }
 .filters button[aria-pressed=true] { color: var(--ink); background: var(--tint); font-weight: 600 }
 .filters button:hover { color: var(--accent) }
-.search { gap: 9px; border: 1px solid var(--rule); border-radius: 6px; padding: 0 10px 0 13px; height: 39px; margin-left: auto; color: var(--muted); background: var(--panel) }
-.search:focus-within { border-color: var(--accent) }
+.sort { display: none; position: relative; margin-left: auto; color: var(--soft); font-size: 14px }
+.js .sort { display: flex; align-items: center }
+.sort .icon,.sort::after { pointer-events: none; position: absolute; color: var(--muted) }
+.sort .icon { left: 11px; width: 16px; height: 16px }
+.sort::after { content: ""; right: 13px; width: 6px; height: 6px; margin-top: -3px; border: solid currentColor; border-width: 0 1.5px 1.5px 0; transform: rotate(45deg) }
+.sort select,.search { border: 1px solid var(--rule); border-radius: 6px; height: 39px; background: var(--panel) }
+.sort select { appearance: none; cursor: pointer; padding: 0 30px 0 34px }
+.sort select:hover,.sort select:focus-visible,.search:focus-within { border-color: var(--accent) }
+.search { gap: 9px; padding: 0 10px 0 13px; color: var(--muted) }
 .search input { outline: none; border: none; background: transparent; font-size: 14px; width: 207px; min-width: 0; color: var(--ink); flex: 1 }
 input::placeholder { color: var(--muted); opacity: .9 }
 .search svg { width: 17px }
@@ -257,7 +264,7 @@ figcaption { margin: 9px 0; display: flex; justify-content: space-between; align
 [data-mode=en] .translation dd { display: none }
 .endmark { text-align: center; font: 29px var(--serif); margin: 50px 0; color: var(--vermilion) }
 .neighbors { border-block: 1px solid var(--rule); padding: 22px 0; display: grid; grid-template-columns: 1fr 1fr; gap: 24px }
-.neighbors :last-child { text-align: right }
+.neighbors > :last-child { grid-column: 2; text-align: right }
 .neighbors a:hover { color: var(--accent) }
 .neighbors small { display: block; margin: 0 0 6px; color: var(--muted) }
 .story footer .back { margin: 30px auto 0; width: fit-content }
@@ -308,6 +315,12 @@ body:has(dialog[open]) { overflow: hidden }
   .filters button { padding-inline: 9px }
   .search input { width: 165px }
 }
+@media (max-width: 950px) {
+  .lib-heading { display: grid; grid-template-columns: minmax(0,1fr) auto }
+  .filters { grid-area: 2 / 1; flex-wrap: wrap }
+  .sort { grid-area: 1 / 2 }
+  .filters:has(button:only-child) { display: none }
+}
 @media (max-width: 850px) {
   :root { --bar: 66px }
   .brand { font-size: 24px; gap: 8px }
@@ -322,8 +335,6 @@ body:has(dialog[open]) { overflow: hidden }
   .author,.entry time,.kind { margin-top: 6px; font-size: 12px; white-space: normal }
   .author { grid-column: 2 }
   .entry-text h3 { font-size: 19px }
-  .filters { order: 3; width: 100% }
-  .filters:has(button:only-child) { display: none }
   .lib-heading { padding: 24px 0 16px }
   .hero h1 { font-size: 3.88vw }
   .hero { min-height: auto; padding-block: 32px }
@@ -351,13 +362,15 @@ body:has(dialog[open]) { overflow: hidden }
   .eyebrow span { font-size: 12px }
   .by { margin: 14px 0 18px; font-size: 12px }
   .primary { margin: 0 auto; padding: 11px 18px }
-  .lib-heading { gap: 14px 8px }
+  .lib-heading { display: flex; gap: 10px 8px }
   .lib-heading h2 { font-size: 21px; gap: 8px; flex: none }
   #count { font-size: 12px }
-  .search { width: 51%; padding: 0 8px; gap: 4px; height: 36px }
+  .sort { font-size: 13px }
+  .sort select { height: 36px }
+  .search { width: 100%; padding: 0 8px; gap: 6px; height: 36px }
   .search input { width: 100%; font-size: 12px }
   .search kbd { display: none }
-  .filters { flex-wrap: wrap; font-size: 13px }
+  .filters { order: 3; width: 100%; font-size: 13px }
   .entry { gap: 0; align-items: start }
   .entry-main { gap: 4px 8px; grid-template-columns: 21px auto auto 1fr }
   .entry-main .num { font-size: 11px }
@@ -421,7 +434,8 @@ body:has(dialog[open]) { overflow: hidden }
   .reading-tools .plain,.reading .theme { min-width: 32px }
   .modes button { padding-inline: 7px }
   .lib-heading h2 { font-size: 18px }
-  .search { width: 100%; order: 2 }
+  .sort .icon { display: none }
+  .sort select { padding-left: 9px }
   .entry-main { grid-template-columns: auto auto 1fr }
   .entry-main .num,.read-state { display: none }
   .entry-text { grid-column: 1 / -1 }
@@ -474,7 +488,7 @@ body:has(dialog[open]) { overflow: hidden }
   .figure-tools { display: none }
   @page { margin: 18mm 17mm }
   :root,:root[data-theme=dark] { --paper: white; --ink: #111; --soft: #333; --muted: #555; --rule: #ddd; --accent: #783119; --tint: #eee; color-scheme: light }
-  .masthead,.hero,.filters,.search,.save-btn,.toc,.resume,.story footer,[data-action=top],[data-action=chapters],.zoom .icon,#feedback,.read-state,.copy-tools,dialog { display: none !important }
+  .masthead,.hero,.filters,.sort,.search,.save-btn,.toc,.resume,.story footer,[data-action=top],[data-action=chapters],.zoom .icon,#feedback,.read-state,.copy-tools,dialog { display: none !important }
   .story,.wrap { width: 100%; max-width: none; padding: 0 }
   .body { font-size: 11pt }
   .story header,.unit,.entry,.translation dl div { break-inside: avoid }

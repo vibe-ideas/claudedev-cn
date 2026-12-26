@@ -1,5 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" class="icons">
   <symbol viewBox="0 0 24 24" id="search"><circle cx="10.5" cy="10.5" r="7.5"/><path d="m16 16 5 5"/></symbol>
+  <symbol viewBox="0 0 24 24" id="sort"><path d="M7 20V4L3 8m4-4 4 4m6-4v16l-4-4m4 4 4-4"/></symbol>
   <symbol viewBox="0 0 24 24" id="save"><path d="M5 4a1 1 0 0 1 1-1h12a1 1 0 0 1 1 1v17l-7-4.6L5 21Z"/></symbol>
   <symbol viewBox="0 0 24 24" id="moon"><path d="M20.9 13.25A9 9 0 1 1 10.75 3.1 7.3 7.3 0 0 0 20.9 13.25Z"/></symbol>
   <symbol viewBox="0 0 24 24" id="sun"><circle r="4.4" cx="12" cy="12"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.42 1.42m11.16 11.16L19 19M5 19l1.42-1.42M17.58 6.42 19 5"/></symbol>
