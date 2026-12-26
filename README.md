@@ -39,6 +39,19 @@
 - 第 1 篇和第 14 篇保留了可搜索的双语旁白，时间标记根据 X 自动字幕整理，仅供对照。第 14 篇旁白与正文对沙箱的描述有差异，两处均保留原意。
 - 原文的路径、纯命令和省略号沿用原样。第 10 篇的部分 YAML 示例缺少缩进，使用前请核对原始配置。
 
+## 用项目 Skill 维护译读
+
+仓库自带 [`claudedev-cn` Skill](.agents/skills/claudedev-cn/SKILL.md)，可用于收录新文章、修订图文、构建离线版和检查发布结果。支持项目技能的工具可在仓库内直接使用 `$claudedev-cn`，也可按 [文稿与验收步骤](.agents/skills/claudedev-cn/references/reader.md) 手动操作。
+
+在项目根目录运行下列命令可以查看文稿统计，或核对链接是否已经收录。查重只读本地文件，原始地址和已记录的规范地址都能匹配。未命中时仍需核对原文。
+
+```sh
+node .agents/skills/claudedev-cn/scripts/reader.mjs plan
+node .agents/skills/claudedev-cn/scripts/reader.mjs plan 'https://x.com/addyosmani/article/2136723307953262903'
+```
+
+其他主题可运行 `node .agents/skills/claudedev-cn/scripts/reader.mjs init --output ../readers reading-notes`，在仓库外新建 `reading-notes`。模板包含阅读器和许可，文稿、素材与部署配置留在原项目。写入首篇后，在新目录运行 `npm run build` 和 `npm run build:portable`。
+
 ## 本地构建与测试
 
 推荐使用 Node.js 24。网页没有第三方运行时依赖。构建网页和单文件离线版只用 Node.js 标准库。`npm ci` 会安装测试和更新背景预览用的开发依赖。

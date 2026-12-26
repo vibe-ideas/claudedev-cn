@@ -16,7 +16,7 @@
     "build": "node build.mjs --complete",
     "build:portable": "node build.mjs --complete --portable",
     "previews": "node site/illustrations/previews.mjs",
-    "test": "node --test --test-concurrency=1 test/portable.mjs test/reader.cjs",
+    "test": "node --test --test-concurrency=1 test/portable.mjs test/reader.cjs test/skill.mjs",
     "build:cloudflare": "npm run build && node cloudflare/prepare.mjs",
     "test:cloudflare": "node test/cloudflare.mjs"
   },
