@@ -8,7 +8,7 @@ const { JSDOM, VirtualConsole } = require('jsdom');
 const index = resolve(__dirname,'../index.html');
 const html = readFileSync(index,'utf8');
 
-function reader(t, fragment = '', {storage, local = false} = {}) {
+function reader(t, fragment = '', {storage, local = false, width = 800} = {}) {
   const errors = [];
   const console = new VirtualConsole();
   console.on('jsdomError', error => { errors.push(error.detail || error); });
@@ -18,7 +18,13 @@ function reader(t, fragment = '', {storage, local = false} = {}) {
     beforeParse(win) {
       if (storage) for (const [k,v] of Object.entries(storage)) win.localStorage.setItem(k,v);
       // The DOM test verifies navigation and state. Browser layout is checked separately.
-      win.matchMedia = () => ({matches:false});
+      win.innerWidth = width;
+      win.matchMedia = query => ({
+        get matches() {
+          const min = query.match(/^\(min-width: (\d+)px\)$/);
+          return !!min && win.innerWidth >= Number(min[1]);
+        }
+      });
       win.scrollTo = win.scrollBy = win.HTMLElement.prototype.scrollIntoView = win.HTMLElement.prototype.scrollTo = () => {};
       if (local) Object.defineProperty(win, 'localStorage', { get() { throw new win.DOMException('Storage is disabled', 'SecurityError'); } });
       win.HTMLDialogElement.prototype.showModal = function() { this.open = true; };
@@ -525,12 +531,106 @@ test('从图片预览可以返回，正文与图译不被改写',t=>{
   assert.equal(fig.innerHTML,before);
 });
 
-test('长文的浮动目录只展示当前文章，点击章节后关闭并定位到对应标题', t => {
-  const { $, all, w } = reader(t,'#mods');
+test('宽屏固定目录随文章更新，切换小节不收起，没有分章的文章不占位', t => {
+  const { $, all, w } = reader(t,'#code-review-62',{width:1280});
+  const button=$('.masthead [data-action=chapters]');
+  const toc=$('.active .toc');
+  assert(!button.hidden && toc.open && !toc.hidden);
+  assert($('html').classList.contains('has-rail'));
+  assert.equal(button.getAttribute('aria-controls'),toc.id);
+  assert.equal(button.getAttribute('aria-expanded'),'true');
+  assert.deepEqual(all('.active .toc nav a').map(a=>a.hash),all('.active .body :is(h2,h3)').map(h=>'#'+h.id));
+  const sub=$('.active .toc a.subheading[href="#code-review-69"]');
+  sub.click();
+  assert.equal(w.location.hash,sub.hash);
+  assert.equal($('.spotlight').id,'code-review-69');
+  assert(toc.open && !$('#outline').open);
+  $('.active .toc [data-action=beginning]').click();
+  assert.equal(w.location.hash,'#code-review');
+  assert(toc.open);
+  toc.querySelector('summary').click();
+  assert(toc.hidden && !toc.open);
+  assert(!$('html').classList.contains('has-rail'));
+  assert.equal(button.getAttribute('aria-expanded'),'false');
+  assert.equal(w.localStorage.getItem('yidu:railClosed'),'true');
+  $('.active .neighbors a:last-child').click();
+  assert.equal($('.active').id,'bigger-work');
+  assert($('.active .toc').hidden);
+  assert.equal(button.getAttribute('aria-controls'),$('.active .toc').id);
+  button.click();
+  assert($('.active .toc').open && !$('.active .toc').hidden);
+  assert.equal(w.localStorage.getItem('yidu:railClosed'),'false');
+  $('.reading-tools .back').click();
+  assert(!$('html').classList.contains('has-rail'));
+  $('.entry-main[href="#software-singularity"]').click();
+  assert(!$('.active .toc'));
+  assert(button.hidden && !button.hasAttribute('aria-controls'));
+  assert(!$('html').classList.contains('has-rail'));
+});
+
+test('同一标题区分继续阅读和目录跳转，滚动后跨宽度重新排版保留段落与高亮',async t=>{
+  const { $, all, w, doc }=reader(t,'',{width:1280,storage:{
+    'yidu:last':'"code-review"',
+    'yidu:positions':JSON.stringify({'code-review':{id:'code-review-62',percent:46,fraction:.5}})
+  }});
+  // jsdom has no layout engine. Use a controlled change in block height to
+  // distinguish keeping a block and its fraction from keeping a pixel offset.
+  const blocks=all('#code-review .body .unit');
+  const height=()=>w.innerWidth<1024?180:100;
+  const frame=()=>new Promise(resolve=>w.requestAnimationFrame(resolve));
+  Object.defineProperty($('.masthead'),'offsetHeight',{value:64});
+  Object.defineProperty(doc.documentElement,'scrollHeight',{get:()=>blocks.length*height()+500});
+  w.scrollBy=(_,dy)=>{w.scrollY+=dy;};
+  blocks.forEach((block,i)=>{
+    block.getBoundingClientRect=()=>{
+      const top=300+i*height()-w.scrollY;
+      return {top,bottom:top+height(),height:height()};
+    };
+  });
+  const current=()=>$('.active .toc [aria-current="location"]').hash;
+  const target=$('#code-review-62');
+  const edge=64+22;
+  assert.equal($('.resume a').hash,'#code-review-62');
+  $('.resume a').click();
+  await frame();
+  assert.equal(target.getBoundingClientRect().top,edge-50);
+  assert.equal(current(),'#code-review-62');
+  $('.active .toc a[href="#code-review-62"]').click();
+  await frame();
+  assert.equal(target.getBoundingClientRect().top,edge);
+  const paragraph=$('#code-review-70');
+  w.scrollBy(0,paragraph.getBoundingClientRect().top-edge+25);
+  w.dispatchEvent(new w.Event('scroll'));
+  await frame();
+  assert.equal(current(),'#code-review-69');
+  assert.equal(w.location.hash,'#code-review-62');
+  w.innerWidth=390;
+  w.dispatchEvent(new w.Event('resize'));
+  await frame();
+  assert.equal(paragraph.getBoundingClientRect().top,edge-45);
+  assert(!$('html').classList.contains('has-rail'));
+  $('[data-action=chapters]').click();
+  assert($('#outline').open);
+  assert.equal($('#outline [aria-current]').hash,'#code-review-69');
+  w.innerWidth=1280;
+  w.dispatchEvent(new w.Event('resize'));
+  await frame();
+  assert(!$('#outline').open && $('.active .toc').open);
+  assert.equal(paragraph.getBoundingClientRect().top,edge-25);
+  assert.equal(current(),'#code-review-69');
+});
+
+test('窄屏顶部目录不受桌面收起偏好影响，只展示当前文章，点击章节后关闭并定位到对应标题', t => {
+  const { $, all, w } = reader(t,'#mods',{storage:{'yidu:railClosed':'true'}});
   for (const slug of ['mods','code-review']) {
     if ($('.story.active').id !== slug) $('.story.active .neighbors a:last-child').click();
     assert.equal($('.story.active').id,slug);
-    $('[data-action=chapters]').click();
+    const button=$('.masthead [data-action=chapters]');
+    assert(!button.hidden);
+    assert.equal(button.getAttribute('aria-controls'),'outline');
+    assert.equal(button.getAttribute('aria-haspopup'),'dialog');
+    assert(!$('.active .toc').hidden && !$('.active .toc').open);
+    button.click();
     assert($('#outline').open);
     const links = all('#outline nav a');
     const headings = all('.story.active .unit:is(h2,h3)');

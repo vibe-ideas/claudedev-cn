@@ -138,6 +138,10 @@ mark { color: var(--accent); background: var(--wash) }
 .reading-tools { gap: 16px }
 .back { gap: 7px; font-size: 14px }
 .back svg { transform: rotate(180deg) }
+[data-action=chapters] { display: flex; align-items: center; justify-content: center; gap: 6px; min-height: 36px; padding: 0 10px; border-radius: 7px; color: var(--soft); white-space: nowrap }
+[data-action=chapters]:hover { color: var(--accent) }
+[data-action=chapters][aria-expanded=true] { color: var(--accent); background: var(--tint) }
+[data-action=chapters] .icon { width: 18px; height: 18px }
 .modes { background: var(--tint); padding: 3px; border-radius: 7px; display: flex }
 .modes button { padding: 5px 12px; font-size: 13px; color: var(--muted); border-radius: 5px }
 .modes [aria-pressed=true] { background: var(--panel); color: var(--ink); box-shadow: 0 1px 3px #17120b20 }
@@ -168,9 +172,10 @@ mark { color: var(--accent); background: var(--wash) }
 .toc summary:after,.translation summary:before { content: ""; width: 6px; height: 6px; border: solid currentColor; border-width: 0 1.5px 1.5px 0; transform: rotate(45deg) translateY(-2px); display: inline-block }
 .toc[open] summary:after,.translation[open] summary:before { transform: rotate(225deg) }
 .toc nav { padding: 0 19px 12px }
-.toc a { display: block; padding: 8px 0; border-top: 1px solid var(--rule) }
+.toc nav > * { display: block; text-align: left; width: 100%; padding: 8px 0; border-top: 1px solid var(--rule) }
+:root:not(.js) [data-action=beginning] { display: none }
 .toc .subheading { padding-left: 19px }
-.toc a:hover,.post-ref:hover,.media-source:hover { color: var(--accent) }
+.toc nav > :hover,.toc [aria-current],.post-ref:hover,.media-source:hover { color: var(--accent) }
 .toc .en { display: none }
 [data-mode=en] .toc .en { display: block }
 .body { font-size: var(--size) }
@@ -266,13 +271,12 @@ figcaption { margin: 9px 0; display: flex; justify-content: space-between; align
 .neighbors a:hover { color: var(--accent) }
 .neighbors small { display: block; margin: 0 0 6px; color: var(--muted) }
 .story footer .back { margin: 30px auto 0; width: fit-content }
-[data-action=top],[data-action=chapters] { position: fixed; bottom: 24px; right: 24px; width: 42px; height: 42px; background: var(--panel); border: 1px solid var(--rule); box-shadow: 0 2px 6px #0001 }
-[data-action=chapters] { bottom: 76px }
+[data-action=top] { position: fixed; bottom: 24px; right: 24px; width: 42px; height: 42px; background: var(--panel); border: 1px solid var(--rule); box-shadow: 0 2px 6px #0001 }
 .popup { padding: 0; width: min(540px,92vw); margin: auto; border: 1px solid var(--rule); border-radius: 12px; background: var(--panel); color: var(--ink); overflow: hidden; box-shadow: 0 10px 50px #0002 }
 .popup::backdrop { background: #10120f63 }
 .popup header { display: flex; align-items: center; justify-content: space-between; padding: 8px 9px 8px 20px; font: 15px var(--sans) }
 .popup nav { position: relative; overflow: auto; max-height: 67svh; overscroll-behavior: contain; overflow-wrap: anywhere }
-.popup nav a { padding-block: 12px }
+.popup nav > * { padding-block: 12px }
 .popup [aria-current] { font-weight: 600; color: var(--accent) }
 .popup textarea { display: block; width: calc(100% - 40px); margin: 0 20px 20px; border: 1px solid var(--rule); border-radius: 5px; background: var(--tint); color: var(--ink); padding: 1em; font: 15px/1.7 var(--sans); height: 42svh }
 #viewer { position: fixed; inset: 0; width: 100%; max-width: 100%; height: 100%; max-height: 100%; padding: 0; border: 0; background: #141513f2; color: #fff }
@@ -394,8 +398,10 @@ body:has(dialog[open]) { overflow: hidden }
   .unit.heading { font-size: 1.22em }
   .body ol,.body ul { padding-left: 1.1em }
   .unit.quote { padding-left: .8em }
-  [data-action=top],[data-action=chapters] { bottom: 12px; right: 9px; width: 36px; height: 36px; opacity: .88 }
-  [data-action=chapters] { bottom: 54px }
+  [data-action=top] { bottom: 12px; right: 9px; width: 36px; height: 36px; opacity: .88 }
+  .reading-tools .back:has(+ [data-action=chapters]:not([hidden])) { margin-right: 0; min-width: 30px }
+  .reading-tools .back:has(+ [data-action=chapters]:not([hidden])) span { display: none }
+  [data-action=chapters] { margin-right: auto; padding: 0 6px; font-size: 13px }
   .prompt-set { padding-inline: .8em }
   .copy-tools { gap: 0 12px; font-size: 12px }
   .copy-tools span { padding-block: 10px; letter-spacing: 0 }
@@ -407,6 +413,10 @@ body:has(dialog[open]) { overflow: hidden }
   .figure-tools .icon { margin-right: 3px }
   #viewer .stage { padding: 0 0 12px }
 }
+@media (max-width: 420px) {
+  [data-action=chapters] span { display: none }
+  [data-action=chapters] { min-width: 34px }
+}
 @media (max-width: 365px) {
   .figure > .figure-tools { gap: 8px }
   .figure-tools .icon { display: none }
@@ -417,6 +427,8 @@ body:has(dialog[open]) { overflow: hidden }
   .reading-tools .back span { display: none }
   .reading-tools .back { padding: 6px }
   .reading .bar { gap: 0 }
+  .reading-tools { gap: 2px }
+  .reading-tools .plain,.reading .theme { min-width: 32px }
   .modes button { padding-inline: 7px }
   .lib-heading h2 { font-size: 18px }
   .search { width: 100%; order: 2 }
@@ -424,6 +436,47 @@ body:has(dialog[open]) { overflow: hidden }
   .entry-main .num,.read-state { display: none }
   .entry-text { grid-column: 1 / -1 }
   .author { grid-column: 1 }
+}
+/* The rail and the widest illustration share one page width. Keep the
+   viewport edge, masthead and back-to-top control outside both columns. */
+@media screen {
+  :root {
+    --page-width: min(1250px,92vw,100vw - 112px);
+    --rail-width: clamp(214px,20vw,270px);
+    --rail-gap: clamp(32px,4vw,60px);
+  }
+  .reading .bar:has([data-action=chapters][aria-expanded]),.has-rail #reader { width: var(--page-width); margin-inline: auto }
+  .has-rail #reader { padding-left: calc(var(--rail-width) + var(--rail-gap)) }
+  .has-rail .story { width: 100% }
+  .has-rail figure.figure:has(.figure-tools) {
+    --figure-width: min(920px,var(--page-width) - var(--rail-width) - var(--rail-gap));
+  }
+  .has-rail [data-action=top] { width: 36px; height: 36px; right: max(6px,(100% - var(--page-width)) / 4 - 18px) }
+  .has-rail .story > .toc {
+    position: fixed; z-index: 2; top: calc(var(--bar) + 32px); left: calc((100% - var(--page-width)) / 2);
+    width: var(--rail-width); background: none; margin: 0; font: 14px/1.55 var(--sans);
+  }
+  .has-rail .toc summary { height: 38px; padding: 0 10px 0 0; color: var(--ink); font-weight: 600; gap: 9px }
+  .has-rail .toc summary:hover { color: var(--accent) }
+  .has-rail .toc summary .icon { width: 18px; height: 18px }
+  .has-rail .toc summary span { margin: 0 auto 0 0; color: var(--muted); font-size: 12px }
+  .has-rail .toc summary:after { transform: rotate(135deg); color: var(--muted) }
+  .has-rail .story > .toc nav {
+    position: relative; padding: 0 6px 0 0; margin-top: 12px; max-height: calc(100dvh - var(--bar) - 110px);
+    overflow: auto; overscroll-behavior: contain; scrollbar-width: thin;
+    scrollbar-color: color-mix(in srgb,var(--edge) 55%,transparent) transparent;
+  }
+  .has-rail .story > .toc nav:hover { scrollbar-color: var(--edge) transparent }
+  .has-rail .story > .toc nav > * {
+    border: 0; border-left: 2px solid var(--rule); padding: 8px 8px 8px 15px;
+    font-weight: 450; text-wrap: pretty; outline-offset: -2px;
+  }
+  .has-rail .story > .toc nav .subheading { padding-left: 32px; font-size: 13px; color: var(--muted) }
+  .has-rail .story > .toc nav > :hover { color: var(--ink); background: var(--tint); border-color: var(--edge) }
+  .has-rail .story > .toc nav > [aria-current] {
+    border-color: var(--vermilion); background: linear-gradient(90deg,var(--wash),transparent);
+    color: var(--accent); font-weight: 600;
+  }
 }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important } }
 @media print {
@@ -2079,7 +2132,8 @@ body:has(dialog[open]) { overflow: hidden }
       <button class="plain saved" data-action="saved" aria-pressed="false"><svg class="icon i-save" aria-hidden="true"><use href="#save"/></svg> <span>我的收藏</span></button>
     </div>
     <div class="reading-tools tools">
-      <a href="#library" class="back" aria-label="返回文章目录"><svg class="icon i-arrow" aria-hidden="true"><use href="#arrow"/></svg> <span>目录</span></a>
+      <a href="#library" class="back" aria-label="返回文章目录"><svg class="icon i-arrow" aria-hidden="true"><use href="#arrow"/></svg> <span>文章列表</span></a>
+      <button type="button" data-action="chapters" aria-label="本文目录" title="本文目录" hidden><svg class="icon i-chapters" aria-hidden="true"><use href="#chapters"/></svg><span>目录</span></button>
       <div class="modes" role="group" aria-label="阅读语言"><button data-mode="both" aria-pressed="true">双语</button><button data-mode="zh" aria-pressed="false">中文</button><button data-mode="en" aria-pressed="false">EN</button></div>
       <div class="type-tools">
         <button class="plain" data-action="typography" aria-expanded="false" aria-controls="type-panel" title="排版与打印" aria-label="排版与打印">Aa</button>
@@ -2132,8 +2186,8 @@ body:has(dialog[open]) { overflow: hidden }
     </g>
   </svg></a>
     </section>
-    <div class="resume" hidden><a href="#"><span>继续阅读</span><b></b><small></small><svg class="icon i-arrow" aria-hidden="true"><use href="#arrow"/></svg></a></div>
     <section id="library" aria-label="文章目录">
+      <div class="resume" hidden><a href="#"><span>继续阅读</span><b></b><small></small><svg class="icon i-arrow" aria-hidden="true"><use href="#arrow"/></svg></a></div>
       <div class="lib-heading">
         <h2>文章目录 <span id="count" aria-live="polite">16 篇</span></h2>
         <div class="filters" role="group" aria-label="按来源筛选"><button data-filter="" aria-pressed="true">全部</button>
@@ -2331,7 +2385,13 @@ body:has(dialog[open]) { overflow: hidden }
         <a class="source" href="https://x.com/bcherny/status/2135821781680509089" target="_blank" rel="noopener noreferrer">查看原文<svg class="icon i-external" aria-hidden="true"><use href="#external"/></svg></a></div>
       <aside class="editor-note">标题摘自开场帖。下文依次收录开场、12 条技巧和结尾。</aside>
     </header>
-    <details class="toc"><summary><svg class="icon i-chapters" aria-hidden="true"><use href="#chapters"/></svg> 本文目录 <span>12</span></summary><nav><a href="#claude-code-today-4" class="heading"><span lang="en" class="en">1/ I do 95% of my work in Projects, and 5% in Tag</span><span lang="zh-CN" class="zh">1/ 我 95% 的工作在 Projects 里做，另外 5% 用 Tag</span></a><a href="#claude-code-today-10" class="heading"><span lang="en" class="en">2/ I run everything in the cloud</span><span lang="zh-CN" class="zh">2/ 我把活儿都放在云端跑</span></a><a href="#claude-code-today-15" class="heading"><span lang="en" class="en">3/ I use auto mode for everything</span><span lang="zh-CN" class="zh">3/ 什么任务我都用自动模式</span></a><a href="#claude-code-today-20" class="heading"><span lang="en" class="en">4/ I give Claude a way to check its work</span><span lang="zh-CN" class="zh">4/ 我会给 Claude 一个检验自己工作成果的办法</span></a><a href="#claude-code-today-26" class="heading"><span lang="en" class="en">5/ I use routines a ton</span><span lang="zh-CN" class="zh">5/ 我大量使用定时任务（Routines）</span></a><a href="#claude-code-today-37" class="heading"><span lang="en" class="en">6/ I tell Claude what I want, but am not too prescriptive</span><span lang="zh-CN" class="zh">6/ 我会告诉 Claude 想要什么，但不会把每一步都规定死</span></a><a href="#claude-code-today-42" class="heading"><span lang="en" class="en">7/ I give Claude my tools and MCPs</span><span lang="zh-CN" class="zh">7/ 我把自己的工具和 MCP 服务也给 Claude 用</span></a><a href="#claude-code-today-47" class="heading"><span lang="en" class="en">8/ I document product principles, design principles, and threat models in the code</span><span lang="zh-CN" class="zh">8/ 我把产品原则、设计原则和威胁模型写进代码库</span></a><a href="#claude-code-today-54" class="heading"><span lang="en" class="en">9/ I automate my code review, stewarding, and approvals</span><span lang="zh-CN" class="zh">9/ 我把代码评审、跟进合并和审批都自动化了</span></a><a href="#claude-code-today-60" class="heading"><span lang="en" class="en">10/ I use Claude to optimize all the things</span><span lang="zh-CN" class="zh">10/ 我用 Claude 优化一切能优化的东西</span></a><a href="#claude-code-today-65" class="heading"><span lang="en" class="en">11/ I love asking Claude for explanatory videos and artifacts</span><span lang="zh-CN" class="zh">11/ 我特别喜欢让 Claude 制作讲解视频和交互作品（Artifacts）</span></a><a href="#claude-code-today-70" class="heading"><span lang="en" class="en">12/ I ask Claude for things that I think are too hard</span><span lang="zh-CN" class="zh">12/ 我会把自己觉得太难的事情交给 Claude 试试</span></a></nav></details><div class="body"><p class="unit p" id="claude-code-today-1"><span lang="en" class="en">I created Claude Code in 2024. Since then, the team has shipped so many new features, and the model has become way more capable.</span><span lang="zh-CN" class="zh">我在 2024 年做出了 Claude Code。自那以后，团队上线了许许多多的新功能，模型的能力也强了很多。</span></p>
+    <details class="toc" id="claude-code-today-toc">
+    <summary><svg class="icon i-chapters" aria-hidden="true"><use href="#chapters"/></svg> 本文目录 <span>12</span></summary>
+    <nav aria-label="本文目录">
+      <button type="button" data-action="beginning"><span class="zh">文首</span><span class="en" lang="en">Beginning</span></button>
+      <a href="#claude-code-today-4" class="heading"><span lang="en" class="en">1/ I do 95% of my work in Projects, and 5% in Tag</span><span lang="zh-CN" class="zh">1/ 我 95% 的工作在 Projects 里做，另外 5% 用 Tag</span></a><a href="#claude-code-today-10" class="heading"><span lang="en" class="en">2/ I run everything in the cloud</span><span lang="zh-CN" class="zh">2/ 我把活儿都放在云端跑</span></a><a href="#claude-code-today-15" class="heading"><span lang="en" class="en">3/ I use auto mode for everything</span><span lang="zh-CN" class="zh">3/ 什么任务我都用自动模式</span></a><a href="#claude-code-today-20" class="heading"><span lang="en" class="en">4/ I give Claude a way to check its work</span><span lang="zh-CN" class="zh">4/ 我会给 Claude 一个检验自己工作成果的办法</span></a><a href="#claude-code-today-26" class="heading"><span lang="en" class="en">5/ I use routines a ton</span><span lang="zh-CN" class="zh">5/ 我大量使用定时任务（Routines）</span></a><a href="#claude-code-today-37" class="heading"><span lang="en" class="en">6/ I tell Claude what I want, but am not too prescriptive</span><span lang="zh-CN" class="zh">6/ 我会告诉 Claude 想要什么，但不会把每一步都规定死</span></a><a href="#claude-code-today-42" class="heading"><span lang="en" class="en">7/ I give Claude my tools and MCPs</span><span lang="zh-CN" class="zh">7/ 我把自己的工具和 MCP 服务也给 Claude 用</span></a><a href="#claude-code-today-47" class="heading"><span lang="en" class="en">8/ I document product principles, design principles, and threat models in the code</span><span lang="zh-CN" class="zh">8/ 我把产品原则、设计原则和威胁模型写进代码库</span></a><a href="#claude-code-today-54" class="heading"><span lang="en" class="en">9/ I automate my code review, stewarding, and approvals</span><span lang="zh-CN" class="zh">9/ 我把代码评审、跟进合并和审批都自动化了</span></a><a href="#claude-code-today-60" class="heading"><span lang="en" class="en">10/ I use Claude to optimize all the things</span><span lang="zh-CN" class="zh">10/ 我用 Claude 优化一切能优化的东西</span></a><a href="#claude-code-today-65" class="heading"><span lang="en" class="en">11/ I love asking Claude for explanatory videos and artifacts</span><span lang="zh-CN" class="zh">11/ 我特别喜欢让 Claude 制作讲解视频和交互作品（Artifacts）</span></a><a href="#claude-code-today-70" class="heading"><span lang="en" class="en">12/ I ask Claude for things that I think are too hard</span><span lang="zh-CN" class="zh">12/ 我会把自己觉得太难的事情交给 Claude 试试</span></a>
+    </nav>
+  </details><div class="body"><p class="unit p" id="claude-code-today-1"><span lang="en" class="en">I created Claude Code in 2024. Since then, the team has shipped so many new features, and the model has become way more capable.</span><span lang="zh-CN" class="zh">我在 2024 年做出了 Claude Code。自那以后，团队上线了许许多多的新功能，模型的能力也强了很多。</span></p>
 <p class="unit p" id="claude-code-today-2"><span lang="en" class="en">A lot has changed since the last time I shared how I use Claude Code. The way I use it now is different than how I used it a year ago.</span><span lang="zh-CN" class="zh">自从上次我分享自己怎么用 Claude Code 以来，很多事情都变了。我现在的用法和一年前已经大不一样。</span></p>
 <p class="unit p" id="claude-code-today-3"><span lang="en" class="en">So here goes. This is how I use Claude Code today.</span><span lang="zh-CN" class="zh">那就开始吧。下面就是我今天使用 Claude Code 的方式。</span></p>
 <h2 class="unit heading" id="claude-code-today-4"><span lang="en" class="en">1/ I do 95% of my work in Projects, and 5% in Tag</span><span lang="zh-CN" class="zh">1/ 我 95% 的工作在 Projects 里做，另外 5% 用 Tag</span><a class="post-ref" href="https://x.com/bcherny/status/2135821783450460597" target="_blank" rel="noopener noreferrer">原帖<svg class="icon i-external" aria-hidden="true"><use href="#external"/></svg></a></h2>
@@ -2585,7 +2645,13 @@ Run everything from apps/cli.
         <a class="source" href="https://x.com/i/article/2135221015236284416" target="_blank" rel="noopener noreferrer">查看原文<svg class="icon i-external" aria-hidden="true"><use href="#external"/></svg></a></div>
       
     </header>
-    <details class="toc"><summary><svg class="icon i-chapters" aria-hidden="true"><use href="#chapters"/></svg> 本文目录 <span>15</span></summary><nav><a href="#opus-5-6-24" class="heading"><span lang="en" class="en">Quick tips</span><span lang="zh-CN" class="zh">几条上手建议</span></a><a href="#opus-5-6-33" class="heading"><span lang="en" class="en">Give it the full problem</span><span lang="zh-CN" class="zh">把完整的问题交给它</span></a><a href="#opus-5-6-64" class="subheading"><span lang="en" class="en">Try it on everyday software work</span><span lang="zh-CN" class="zh">在日常软件开发中试一试</span></a><a href="#opus-5-6-74" class="heading"><span lang="en" class="en">Show it drawings and screenshots</span><span lang="zh-CN" class="zh">把图纸和截图给它看</span></a><a href="#opus-5-6-98" class="heading"><span lang="en" class="en">Change the requirements midway</span><span lang="zh-CN" class="zh">中途更改需求</span></a><a href="#opus-5-6-113" class="heading"><span lang="en" class="en">Give it access to a mouse</span><span lang="zh-CN" class="zh">让它使用鼠标</span></a><a href="#opus-5-6-132" class="heading"><span lang="en" class="en">Use it to make animations</span><span lang="zh-CN" class="zh">用它制作动画</span></a><a href="#opus-5-6-148" class="heading"><span lang="en" class="en">Decide how much it should check its work</span><span lang="zh-CN" class="zh">决定让它把自己的成果检查到什么程度</span></a><a href="#opus-5-6-150" class="subheading"><span lang="en" class="en">Ask for a second round of review</span><span lang="zh-CN" class="zh">再要求一轮复核</span></a><a href="#opus-5-6-175" class="subheading"><span lang="en" class="en">Use subagents for review</span><span lang="zh-CN" class="zh">让子智能体参与评审</span></a><a href="#opus-5-6-182" class="subheading"><span lang="en" class="en">Tell it how closely to review</span><span lang="zh-CN" class="zh">告诉它要检查得多仔细</span></a><a href="#opus-5-6-202" class="heading"><span lang="en" class="en">Compare Opus 5.6 with Fable 5.2</span><span lang="zh-CN" class="zh">比较 Opus 5.6 和 Fable 5.2</span></a><a href="#opus-5-6-211" class="heading"><span lang="en" class="en">Flag it if a safe task gets blocked</span><span lang="zh-CN" class="zh">正常任务遭到误拦时，请反馈</span></a><a href="#opus-5-6-213" class="heading"><span lang="en" class="en">Set up your API calls</span><span lang="zh-CN" class="zh">配置 API 调用</span></a><a href="#opus-5-6-224" class="heading"><span lang="en" class="en">Get started</span><span lang="zh-CN" class="zh">开始试试</span></a></nav></details><div class="body"><figure class="unit figure" id="opus-5-6-1"><div class="figure-tools">
+    <details class="toc" id="opus-5-6-toc">
+    <summary><svg class="icon i-chapters" aria-hidden="true"><use href="#chapters"/></svg> 本文目录 <span>15</span></summary>
+    <nav aria-label="本文目录">
+      <button type="button" data-action="beginning"><span class="zh">文首</span><span class="en" lang="en">Beginning</span></button>
+      <a href="#opus-5-6-24" class="heading"><span lang="en" class="en">Quick tips</span><span lang="zh-CN" class="zh">几条上手建议</span></a><a href="#opus-5-6-33" class="heading"><span lang="en" class="en">Give it the full problem</span><span lang="zh-CN" class="zh">把完整的问题交给它</span></a><a href="#opus-5-6-64" class="subheading"><span lang="en" class="en">Try it on everyday software work</span><span lang="zh-CN" class="zh">在日常软件开发中试一试</span></a><a href="#opus-5-6-74" class="heading"><span lang="en" class="en">Show it drawings and screenshots</span><span lang="zh-CN" class="zh">把图纸和截图给它看</span></a><a href="#opus-5-6-98" class="heading"><span lang="en" class="en">Change the requirements midway</span><span lang="zh-CN" class="zh">中途更改需求</span></a><a href="#opus-5-6-113" class="heading"><span lang="en" class="en">Give it access to a mouse</span><span lang="zh-CN" class="zh">让它使用鼠标</span></a><a href="#opus-5-6-132" class="heading"><span lang="en" class="en">Use it to make animations</span><span lang="zh-CN" class="zh">用它制作动画</span></a><a href="#opus-5-6-148" class="heading"><span lang="en" class="en">Decide how much it should check its work</span><span lang="zh-CN" class="zh">决定让它把自己的成果检查到什么程度</span></a><a href="#opus-5-6-150" class="subheading"><span lang="en" class="en">Ask for a second round of review</span><span lang="zh-CN" class="zh">再要求一轮复核</span></a><a href="#opus-5-6-175" class="subheading"><span lang="en" class="en">Use subagents for review</span><span lang="zh-CN" class="zh">让子智能体参与评审</span></a><a href="#opus-5-6-182" class="subheading"><span lang="en" class="en">Tell it how closely to review</span><span lang="zh-CN" class="zh">告诉它要检查得多仔细</span></a><a href="#opus-5-6-202" class="heading"><span lang="en" class="en">Compare Opus 5.6 with Fable 5.2</span><span lang="zh-CN" class="zh">比较 Opus 5.6 和 Fable 5.2</span></a><a href="#opus-5-6-211" class="heading"><span lang="en" class="en">Flag it if a safe task gets blocked</span><span lang="zh-CN" class="zh">正常任务遭到误拦时，请反馈</span></a><a href="#opus-5-6-213" class="heading"><span lang="en" class="en">Set up your API calls</span><span lang="zh-CN" class="zh">配置 API 调用</span></a><a href="#opus-5-6-224" class="heading"><span lang="en" class="en">Get started</span><span lang="zh-CN" class="zh">开始试试</span></a>
+    </nav>
+  </details><div class="body"><figure class="unit figure" id="opus-5-6-1"><div class="figure-tools">
     <div class="figure-switch" role="group" aria-label="插图版本">
       <button type="button" data-image="text" aria-pressed="true">图文版</button>
       <button type="button" data-image="original" data-original="assets/opus-5-6/figure-01.jpg" aria-pressed="false">原图</button>
@@ -2992,7 +3058,13 @@ Terms apply <a class="" href="https://support.claude.com/en/articles/19096155" t
         <a class="source" href="https://x.com/i/article/2133335290442067968" target="_blank" rel="noopener noreferrer">查看原文<svg class="icon i-external" aria-hidden="true"><use href="#external"/></svg></a></div>
       
     </header>
-    <details class="toc"><summary><svg class="icon i-chapters" aria-hidden="true"><use href="#chapters"/></svg> 本文目录 <span>8</span></summary><nav><a href="#agent-testing-6" class="heading"><span lang="en" class="en">What an agent needs from a check</span><span lang="zh-CN" class="zh">智能体需要什么样的检查</span></a><a href="#agent-testing-16" class="heading"><span lang="en" class="en">Unit and integration tests</span><span lang="zh-CN" class="zh">单元测试与集成测试</span></a><a href="#agent-testing-21" class="heading"><span lang="en" class="en">Integration tests</span><span lang="zh-CN" class="zh">集成测试</span></a><a href="#agent-testing-27" class="heading"><span lang="en" class="en">End-to-end tests</span><span lang="zh-CN" class="zh">端到端测试</span></a><a href="#agent-testing-36" class="heading"><span lang="en" class="en">Property-based tests</span><span lang="zh-CN" class="zh">基于属性的测试</span></a><a href="#agent-testing-46" class="heading"><span lang="en" class="en">TLA+ specs</span><span lang="zh-CN" class="zh">TLA+ 规格说明</span></a><a href="#agent-testing-54" class="heading"><span lang="en" class="en">Building an e2e suite with Claude Code</span><span lang="zh-CN" class="zh">用 Claude Code 搭建一套端到端测试</span></a><a href="#agent-testing-68" class="heading"><span lang="en" class="en">Your test suite decides what you can delegate</span><span lang="zh-CN" class="zh">测试套件决定了你能把多少工作交出去</span></a></nav></details><div class="body"><figure class="unit figure" id="agent-testing-1"><div class="figure-tools">
+    <details class="toc" id="agent-testing-toc">
+    <summary><svg class="icon i-chapters" aria-hidden="true"><use href="#chapters"/></svg> 本文目录 <span>8</span></summary>
+    <nav aria-label="本文目录">
+      <button type="button" data-action="beginning"><span class="zh">文首</span><span class="en" lang="en">Beginning</span></button>
+      <a href="#agent-testing-6" class="heading"><span lang="en" class="en">What an agent needs from a check</span><span lang="zh-CN" class="zh">智能体需要什么样的检查</span></a><a href="#agent-testing-16" class="heading"><span lang="en" class="en">Unit and integration tests</span><span lang="zh-CN" class="zh">单元测试与集成测试</span></a><a href="#agent-testing-21" class="heading"><span lang="en" class="en">Integration tests</span><span lang="zh-CN" class="zh">集成测试</span></a><a href="#agent-testing-27" class="heading"><span lang="en" class="en">End-to-end tests</span><span lang="zh-CN" class="zh">端到端测试</span></a><a href="#agent-testing-36" class="heading"><span lang="en" class="en">Property-based tests</span><span lang="zh-CN" class="zh">基于属性的测试</span></a><a href="#agent-testing-46" class="heading"><span lang="en" class="en">TLA+ specs</span><span lang="zh-CN" class="zh">TLA+ 规格说明</span></a><a href="#agent-testing-54" class="heading"><span lang="en" class="en">Building an e2e suite with Claude Code</span><span lang="zh-CN" class="zh">用 Claude Code 搭建一套端到端测试</span></a><a href="#agent-testing-68" class="heading"><span lang="en" class="en">Your test suite decides what you can delegate</span><span lang="zh-CN" class="zh">测试套件决定了你能把多少工作交出去</span></a>
+    </nav>
+  </details><div class="body"><figure class="unit figure" id="agent-testing-1"><div class="figure-tools">
     <div class="figure-switch" role="group" aria-label="插图版本">
       <button type="button" data-image="text" aria-pressed="true">图文版</button>
       <button type="button" data-image="original" data-original="assets/agent-testing/figure-01.jpg" aria-pressed="false">原图</button>
@@ -3181,7 +3253,13 @@ Terms apply <a class="" href="https://support.claude.com/en/articles/19096155" t
         <a class="source" href="https://x.com/i/article/2132665966761062400" target="_blank" rel="noopener noreferrer">查看原文<svg class="icon i-external" aria-hidden="true"><use href="#external"/></svg></a></div>
       
     </header>
-    <details class="toc"><summary><svg class="icon i-chapters" aria-hidden="true"><use href="#chapters"/></svg> 本文目录 <span>11</span></summary><nav><a href="#building-apps-12" class="heading"><span lang="en" class="en">1. Be ambitious and ask for the whole build</span><span lang="zh-CN" class="zh">1. 胆子大一点，把整个项目交给它</span></a><a href="#building-apps-25" class="heading"><span lang="en" class="en">2. Talk to a Claude and let it run the others</span><span lang="zh-CN" class="zh">2. 只和一个 Claude 对话，让它调度其他 Claude</span></a><a href="#building-apps-33" class="heading"><span lang="en" class="en">3. Build the app so Claude can use it</span><span lang="zh-CN" class="zh">3. 开发应用时，让 Claude 自己也能用起来</span></a><a href="#building-apps-46" class="heading"><span lang="en" class="en">4. Make decisions in artifacts</span><span lang="zh-CN" class="zh">4. 看着可交互的成品做决定</span></a><a href="#building-apps-56" class="heading"><span lang="en" class="en">5. Have subagents argue</span><span lang="zh-CN" class="zh">5. 让子智能体相互质疑</span></a><a href="#building-apps-64" class="heading"><span lang="en" class="en">6. Point TLA+ at your state machines</span><span lang="zh-CN" class="zh">6. 用 TLA+ 检查状态机</span></a><a href="#building-apps-76" class="heading"><span lang="en" class="en">7. Close the laptop</span><span lang="zh-CN" class="zh">7. 合上笔记本</span></a><a href="#building-apps-87" class="heading"><span lang="en" class="en">8. Treat local sessions like an inbox</span><span lang="zh-CN" class="zh">8. 像处理收件箱一样管理本地会话</span></a><a href="#building-apps-101" class="heading"><span lang="en" class="en">9. Let it compact</span><span lang="zh-CN" class="zh">9. 放手让它压缩上下文</span></a><a href="#building-apps-108" class="heading"><span lang="en" class="en">10. Have Claude build your setup</span><span lang="zh-CN" class="zh">10. 让 Claude 搭建你自己的工作环境</span></a><a href="#building-apps-116" class="heading"><span lang="en" class="en">Try it tonight</span><span lang="zh-CN" class="zh">今晚就试试</span></a></nav></details><div class="body"><figure class="unit figure" id="building-apps-1"><div class="figure-tools">
+    <details class="toc" id="building-apps-toc">
+    <summary><svg class="icon i-chapters" aria-hidden="true"><use href="#chapters"/></svg> 本文目录 <span>11</span></summary>
+    <nav aria-label="本文目录">
+      <button type="button" data-action="beginning"><span class="zh">文首</span><span class="en" lang="en">Beginning</span></button>
+      <a href="#building-apps-12" class="heading"><span lang="en" class="en">1. Be ambitious and ask for the whole build</span><span lang="zh-CN" class="zh">1. 胆子大一点，把整个项目交给它</span></a><a href="#building-apps-25" class="heading"><span lang="en" class="en">2. Talk to a Claude and let it run the others</span><span lang="zh-CN" class="zh">2. 只和一个 Claude 对话，让它调度其他 Claude</span></a><a href="#building-apps-33" class="heading"><span lang="en" class="en">3. Build the app so Claude can use it</span><span lang="zh-CN" class="zh">3. 开发应用时，让 Claude 自己也能用起来</span></a><a href="#building-apps-46" class="heading"><span lang="en" class="en">4. Make decisions in artifacts</span><span lang="zh-CN" class="zh">4. 看着可交互的成品做决定</span></a><a href="#building-apps-56" class="heading"><span lang="en" class="en">5. Have subagents argue</span><span lang="zh-CN" class="zh">5. 让子智能体相互质疑</span></a><a href="#building-apps-64" class="heading"><span lang="en" class="en">6. Point TLA+ at your state machines</span><span lang="zh-CN" class="zh">6. 用 TLA+ 检查状态机</span></a><a href="#building-apps-76" class="heading"><span lang="en" class="en">7. Close the laptop</span><span lang="zh-CN" class="zh">7. 合上笔记本</span></a><a href="#building-apps-87" class="heading"><span lang="en" class="en">8. Treat local sessions like an inbox</span><span lang="zh-CN" class="zh">8. 像处理收件箱一样管理本地会话</span></a><a href="#building-apps-101" class="heading"><span lang="en" class="en">9. Let it compact</span><span lang="zh-CN" class="zh">9. 放手让它压缩上下文</span></a><a href="#building-apps-108" class="heading"><span lang="en" class="en">10. Have Claude build your setup</span><span lang="zh-CN" class="zh">10. 让 Claude 搭建你自己的工作环境</span></a><a href="#building-apps-116" class="heading"><span lang="en" class="en">Try it tonight</span><span lang="zh-CN" class="zh">今晚就试试</span></a>
+    </nav>
+  </details><div class="body"><figure class="unit figure" id="building-apps-1"><div class="figure-tools">
     <div class="figure-switch" role="group" aria-label="插图版本">
       <button type="button" data-image="text" aria-pressed="true">图文版</button>
       <button type="button" data-image="original" data-original="assets/building-apps/figure-01.png" aria-pressed="false">原图</button>
@@ -3560,7 +3638,13 @@ with a repro and a fix. Otherwise stop.</code></span><span lang="zh-CN" class="z
         <a class="source" href="https://x.com/i/article/2130096228415455232" target="_blank" rel="noopener noreferrer">查看原文<svg class="icon i-external" aria-hidden="true"><use href="#external"/></svg></a></div>
       
     </header>
-    <details class="toc"><summary><svg class="icon i-chapters" aria-hidden="true"><use href="#chapters"/></svg> 本文目录 <span>5</span></summary><nav><a href="#good-writing-11" class="heading"><span lang="en" class="en">Useful</span><span lang="zh-CN" class="zh">有用</span></a><a href="#good-writing-25" class="heading"><span lang="en" class="en">Clear</span><span lang="zh-CN" class="zh">清楚</span></a><a href="#good-writing-39" class="heading"><span lang="en" class="en">Yours</span><span lang="zh-CN" class="zh">写出你自己</span></a><a href="#good-writing-46" class="heading"><span lang="en" class="en">Making it</span><span lang="zh-CN" class="zh">把文章写出来</span></a><a href="#good-writing-53" class="heading"><span lang="en" class="en">Getting it on the page</span><span lang="zh-CN" class="zh">怎样把想法落到纸上</span></a></nav></details><div class="body"><figure class="unit figure" id="good-writing-1"><div class="figure-tools">
+    <details class="toc" id="good-writing-toc">
+    <summary><svg class="icon i-chapters" aria-hidden="true"><use href="#chapters"/></svg> 本文目录 <span>5</span></summary>
+    <nav aria-label="本文目录">
+      <button type="button" data-action="beginning"><span class="zh">文首</span><span class="en" lang="en">Beginning</span></button>
+      <a href="#good-writing-11" class="heading"><span lang="en" class="en">Useful</span><span lang="zh-CN" class="zh">有用</span></a><a href="#good-writing-25" class="heading"><span lang="en" class="en">Clear</span><span lang="zh-CN" class="zh">清楚</span></a><a href="#good-writing-39" class="heading"><span lang="en" class="en">Yours</span><span lang="zh-CN" class="zh">写出你自己</span></a><a href="#good-writing-46" class="heading"><span lang="en" class="en">Making it</span><span lang="zh-CN" class="zh">把文章写出来</span></a><a href="#good-writing-53" class="heading"><span lang="en" class="en">Getting it on the page</span><span lang="zh-CN" class="zh">怎样把想法落到纸上</span></a>
+    </nav>
+  </details><div class="body"><figure class="unit figure" id="good-writing-1"><div class="figure-tools">
     <div class="figure-switch" role="group" aria-label="插图版本">
       <button type="button" data-image="text" aria-pressed="true">图文版</button>
       <button type="button" data-image="original" data-original="assets/good-writing/figure-01.jpg" aria-pressed="false">原图</button>
@@ -3658,7 +3742,13 @@ with a repro and a fix. Otherwise stop.</code></span><span lang="zh-CN" class="z
         <a class="source" href="https://x.com/i/article/2127631642999336960" target="_blank" rel="noopener noreferrer">查看原文<svg class="icon i-external" aria-hidden="true"><use href="#external"/></svg></a></div>
       
     </header>
-    <details class="toc"><summary><svg class="icon i-chapters" aria-hidden="true"><use href="#chapters"/></svg> 本文目录 <span>13</span></summary><nav><a href="#ambition-3" class="heading"><span lang="en" class="en">The engine and the motor</span><span lang="zh-CN" class="zh">蒸汽机与电动机</span></a><a href="#ambition-11" class="heading"><span lang="en" class="en">You&#39;re usually the limiting factor</span><span lang="zh-CN" class="zh">限制往往出在你自己身上</span></a><a href="#ambition-17" class="heading"><span lang="en" class="en">Slop also scales</span><span lang="zh-CN" class="zh">粗制滥造也能成倍放大</span></a><a href="#ambition-26" class="heading"><span lang="en" class="en">The ladder: 2x, 5x, 10x, 100x</span><span lang="zh-CN" class="zh">从 2 倍、5 倍，到 10 倍、100 倍</span></a><a href="#ambition-37" class="heading"><span lang="en" class="en">Why not tomorrow?</span><span lang="zh-CN" class="zh">为什么不能明天就做完？</span></a><a href="#ambition-47" class="heading"><span lang="en" class="en">Product ambition 1: Clear out your agreed-upon backlog</span><span lang="zh-CN" class="zh">产品上的抱负之一，把已经达成共识的待办清掉</span></a><a href="#ambition-54" class="heading"><span lang="en" class="en">Product ambition 2: Experiment 20 times, don&#39;t argue once</span><span lang="zh-CN" class="zh">产品上的抱负之二，做二十次实验，省下一场争论</span></a><a href="#ambition-66" class="heading"><span lang="en" class="en">Product ambition 3: Build what you don&#39;t know</span><span lang="zh-CN" class="zh">产品上的抱负之三，把拿不准的东西做出来</span></a><a href="#ambition-76" class="heading"><span lang="en" class="en">Product ambition 4: The next product, the next business</span><span lang="zh-CN" class="zh">产品上的抱负之四，下一个产品，下一门生意</span></a><a href="#ambition-83" class="heading"><span lang="en" class="en">What actually stops you at 10x and 100x</span><span lang="zh-CN" class="zh">到了 10 倍和 100 倍，真正拦住你的是什么</span></a><a href="#ambition-90" class="heading"><span lang="en" class="en">Earning each zero</span><span lang="zh-CN" class="zh">每多一个零，都得靠自己挣来</span></a><a href="#ambition-96" class="heading"><span lang="en" class="en">Keep an impossible list</span><span lang="zh-CN" class="zh">留一份“不可能清单”</span></a><a href="#ambition-101" class="heading"><span lang="en" class="en">Move the machines</span><span lang="zh-CN" class="zh">挪动机器</span></a></nav></details><div class="body"><figure class="unit figure" id="ambition-1"><div class="figure-tools">
+    <details class="toc" id="ambition-toc">
+    <summary><svg class="icon i-chapters" aria-hidden="true"><use href="#chapters"/></svg> 本文目录 <span>13</span></summary>
+    <nav aria-label="本文目录">
+      <button type="button" data-action="beginning"><span class="zh">文首</span><span class="en" lang="en">Beginning</span></button>
+      <a href="#ambition-3" class="heading"><span lang="en" class="en">The engine and the motor</span><span lang="zh-CN" class="zh">蒸汽机与电动机</span></a><a href="#ambition-11" class="heading"><span lang="en" class="en">You&#39;re usually the limiting factor</span><span lang="zh-CN" class="zh">限制往往出在你自己身上</span></a><a href="#ambition-17" class="heading"><span lang="en" class="en">Slop also scales</span><span lang="zh-CN" class="zh">粗制滥造也能成倍放大</span></a><a href="#ambition-26" class="heading"><span lang="en" class="en">The ladder: 2x, 5x, 10x, 100x</span><span lang="zh-CN" class="zh">从 2 倍、5 倍，到 10 倍、100 倍</span></a><a href="#ambition-37" class="heading"><span lang="en" class="en">Why not tomorrow?</span><span lang="zh-CN" class="zh">为什么不能明天就做完？</span></a><a href="#ambition-47" class="heading"><span lang="en" class="en">Product ambition 1: Clear out your agreed-upon backlog</span><span lang="zh-CN" class="zh">产品上的抱负之一，把已经达成共识的待办清掉</span></a><a href="#ambition-54" class="heading"><span lang="en" class="en">Product ambition 2: Experiment 20 times, don&#39;t argue once</span><span lang="zh-CN" class="zh">产品上的抱负之二，做二十次实验，省下一场争论</span></a><a href="#ambition-66" class="heading"><span lang="en" class="en">Product ambition 3: Build what you don&#39;t know</span><span lang="zh-CN" class="zh">产品上的抱负之三，把拿不准的东西做出来</span></a><a href="#ambition-76" class="heading"><span lang="en" class="en">Product ambition 4: The next product, the next business</span><span lang="zh-CN" class="zh">产品上的抱负之四，下一个产品，下一门生意</span></a><a href="#ambition-83" class="heading"><span lang="en" class="en">What actually stops you at 10x and 100x</span><span lang="zh-CN" class="zh">到了 10 倍和 100 倍，真正拦住你的是什么</span></a><a href="#ambition-90" class="heading"><span lang="en" class="en">Earning each zero</span><span lang="zh-CN" class="zh">每多一个零，都得靠自己挣来</span></a><a href="#ambition-96" class="heading"><span lang="en" class="en">Keep an impossible list</span><span lang="zh-CN" class="zh">留一份“不可能清单”</span></a><a href="#ambition-101" class="heading"><span lang="en" class="en">Move the machines</span><span lang="zh-CN" class="zh">挪动机器</span></a>
+    </nav>
+  </details><div class="body"><figure class="unit figure" id="ambition-1"><div class="figure-tools">
     <div class="figure-switch" role="group" aria-label="插图版本">
       <button type="button" data-image="text" aria-pressed="true">图文版</button>
       <button type="button" data-image="original" data-original="assets/ambition/figure-01.jpg" aria-pressed="false">原图</button>
@@ -3977,7 +4067,13 @@ with a repro and a fix. Otherwise stop.</code></span><span lang="zh-CN" class="z
         <a class="source" href="https://x.com/i/article/2125456204969512961" target="_blank" rel="noopener noreferrer">查看原文<svg class="icon i-external" aria-hidden="true"><use href="#external"/></svg></a></div>
       <aside class="editor-note">文中的配置片段保留了原帖的排版。部分 YAML 示例缺少层级缩进，使用前请核对。</aside>
     </header>
-    <details class="toc"><summary><svg class="icon i-chapters" aria-hidden="true"><use href="#chapters"/></svg> 本文目录 <span>18</span></summary><nav><a href="#shipping-15" class="heading"><span lang="en" class="en">The post-PR process</span><span lang="zh-CN" class="zh">提交 PR 之后的流程</span></a><a href="#shipping-28" class="heading"><span lang="en" class="en">On your own PRs</span><span lang="zh-CN" class="zh">先从自己的 PR 开始</span></a><a href="#shipping-29" class="subheading"><span lang="en" class="en">Getting started today with /code-review</span><span lang="zh-CN" class="zh">今天就用 /code-review 上手</span></a><a href="#shipping-40" class="subheading"><span lang="en" class="en">Run /ship for your next PR</span><span lang="zh-CN" class="zh">下一个 PR 试试 /ship</span></a><a href="#shipping-51" class="subheading"><span lang="en" class="en">Optional: specifying effort level, PR, or bot</span><span lang="zh-CN" class="zh">可选参数包括投入程度、PR 编号和机器人</span></a><a href="#shipping-55" class="subheading"><span lang="en" class="en">Letting Claude watch the PR</span><span lang="zh-CN" class="zh">让 Claude 持续跟进 PR</span></a><a href="#shipping-61" class="subheading"><span lang="en" class="en">Only run the watch on repos you trust</span><span lang="zh-CN" class="zh">只在可信任的仓库里启动跟进</span></a><a href="#shipping-67" class="subheading"><span lang="en" class="en">/steward for existing PRs</span><span lang="zh-CN" class="zh">已有 PR 可以用 /steward</span></a><a href="#shipping-76" class="subheading"><span lang="en" class="en">Claude escalates bigger calls to you</span><span lang="zh-CN" class="zh">碰到重大决定，Claude 会交还给你</span></a><a href="#shipping-84" class="heading"><span lang="en" class="en">In your repo</span><span lang="zh-CN" class="zh">把经验写进仓库</span></a><a href="#shipping-92" class="subheading"><span lang="en" class="en">Repeat comments become review rules</span><span lang="zh-CN" class="zh">反复出现的意见，写成评审规则</span></a><a href="#shipping-97" class="subheading"><span lang="en" class="en">Repeat setup becomes verify skills</span><span lang="zh-CN" class="zh">反复要做的环境准备，写成验证技能</span></a><a href="#shipping-107" class="subheading"><span lang="en" class="en">Repeat PR maintenance becomes steward rules</span><span lang="zh-CN" class="zh">反复要做的 PR 维护，写成 steward 规则</span></a><a href="#shipping-117" class="heading"><span lang="en" class="en">Across your team&#39;s PRs</span><span lang="zh-CN" class="zh">扩展到整个团队的 PR</span></a><a href="#shipping-118" class="subheading"><span lang="en" class="en">Standardizing the post-PR process</span><span lang="zh-CN" class="zh">把提交 PR 之后的流程统一起来</span></a><a href="#shipping-128" class="subheading"><span lang="en" class="en">Configure your first approval policy</span><span lang="zh-CN" class="zh">配置第一份审批策略</span></a><a href="#shipping-140" class="subheading"><span lang="en" class="en">Monitoring and transitioning to enforcement</span><span lang="zh-CN" class="zh">监控效果，再切到强制执行</span></a><a href="#shipping-156" class="heading"><span lang="en" class="en">Things to try this week</span><span lang="zh-CN" class="zh">这周可以试试的事</span></a></nav></details><div class="body"><figure class="unit figure" id="shipping-1"><div class="figure-tools">
+    <details class="toc" id="shipping-toc">
+    <summary><svg class="icon i-chapters" aria-hidden="true"><use href="#chapters"/></svg> 本文目录 <span>18</span></summary>
+    <nav aria-label="本文目录">
+      <button type="button" data-action="beginning"><span class="zh">文首</span><span class="en" lang="en">Beginning</span></button>
+      <a href="#shipping-15" class="heading"><span lang="en" class="en">The post-PR process</span><span lang="zh-CN" class="zh">提交 PR 之后的流程</span></a><a href="#shipping-28" class="heading"><span lang="en" class="en">On your own PRs</span><span lang="zh-CN" class="zh">先从自己的 PR 开始</span></a><a href="#shipping-29" class="subheading"><span lang="en" class="en">Getting started today with /code-review</span><span lang="zh-CN" class="zh">今天就用 /code-review 上手</span></a><a href="#shipping-40" class="subheading"><span lang="en" class="en">Run /ship for your next PR</span><span lang="zh-CN" class="zh">下一个 PR 试试 /ship</span></a><a href="#shipping-51" class="subheading"><span lang="en" class="en">Optional: specifying effort level, PR, or bot</span><span lang="zh-CN" class="zh">可选参数包括投入程度、PR 编号和机器人</span></a><a href="#shipping-55" class="subheading"><span lang="en" class="en">Letting Claude watch the PR</span><span lang="zh-CN" class="zh">让 Claude 持续跟进 PR</span></a><a href="#shipping-61" class="subheading"><span lang="en" class="en">Only run the watch on repos you trust</span><span lang="zh-CN" class="zh">只在可信任的仓库里启动跟进</span></a><a href="#shipping-67" class="subheading"><span lang="en" class="en">/steward for existing PRs</span><span lang="zh-CN" class="zh">已有 PR 可以用 /steward</span></a><a href="#shipping-76" class="subheading"><span lang="en" class="en">Claude escalates bigger calls to you</span><span lang="zh-CN" class="zh">碰到重大决定，Claude 会交还给你</span></a><a href="#shipping-84" class="heading"><span lang="en" class="en">In your repo</span><span lang="zh-CN" class="zh">把经验写进仓库</span></a><a href="#shipping-92" class="subheading"><span lang="en" class="en">Repeat comments become review rules</span><span lang="zh-CN" class="zh">反复出现的意见，写成评审规则</span></a><a href="#shipping-97" class="subheading"><span lang="en" class="en">Repeat setup becomes verify skills</span><span lang="zh-CN" class="zh">反复要做的环境准备，写成验证技能</span></a><a href="#shipping-107" class="subheading"><span lang="en" class="en">Repeat PR maintenance becomes steward rules</span><span lang="zh-CN" class="zh">反复要做的 PR 维护，写成 steward 规则</span></a><a href="#shipping-117" class="heading"><span lang="en" class="en">Across your team&#39;s PRs</span><span lang="zh-CN" class="zh">扩展到整个团队的 PR</span></a><a href="#shipping-118" class="subheading"><span lang="en" class="en">Standardizing the post-PR process</span><span lang="zh-CN" class="zh">把提交 PR 之后的流程统一起来</span></a><a href="#shipping-128" class="subheading"><span lang="en" class="en">Configure your first approval policy</span><span lang="zh-CN" class="zh">配置第一份审批策略</span></a><a href="#shipping-140" class="subheading"><span lang="en" class="en">Monitoring and transitioning to enforcement</span><span lang="zh-CN" class="zh">监控效果，再切到强制执行</span></a><a href="#shipping-156" class="heading"><span lang="en" class="en">Things to try this week</span><span lang="zh-CN" class="zh">这周可以试试的事</span></a>
+    </nav>
+  </details><div class="body"><figure class="unit figure" id="shipping-1"><div class="figure-tools">
     <div class="figure-switch" role="group" aria-label="插图版本">
       <button type="button" data-image="text" aria-pressed="true">图文版</button>
       <button type="button" data-image="original" data-original="assets/shipping/figure-01.jpg" aria-pressed="false">原图</button>
@@ -4528,7 +4624,13 @@ rules:
         <a class="source" href="https://x.com/i/article/2122515769007435776" target="_blank" rel="noopener noreferrer">查看原文<svg class="icon i-external" aria-hidden="true"><use href="#external"/></svg></a></div>
       
     </header>
-    <details class="toc"><summary><svg class="icon i-chapters" aria-hidden="true"><use href="#chapters"/></svg> 本文目录 <span>15</span></summary><nav><a href="#verification-8" class="heading"><span lang="en" class="en">Not all tests are created equal: 3 tests worth investing in</span><span lang="zh-CN" class="zh">测试各有所长，哪三类最值得投入？</span></a><a href="#verification-12" class="subheading"><span lang="en" class="en">E2E tests</span><span lang="zh-CN" class="zh">端到端测试（E2E）</span></a><a href="#verification-20" class="subheading"><span lang="en" class="en">Property tests: constraints that can’t break</span><span lang="zh-CN" class="zh">属性测试要守住那些不能被打破的约束</span></a><a href="#verification-29" class="subheading"><span lang="en" class="en">Differential tests: the old system is the oracle</span><span lang="zh-CN" class="zh">差分测试用旧系统来判定对错</span></a><a href="#verification-32" class="heading"><span lang="en" class="en">How the Claude Code team thinks about verification</span><span lang="zh-CN" class="zh">Claude Code 团队如何看待验证</span></a><a href="#verification-34" class="subheading"><span lang="en" class="en">Verification means running the change</span><span lang="zh-CN" class="zh">验证意味着把改动真正跑起来</span></a><a href="#verification-40" class="subheading"><span lang="en" class="en">Failing tests require human attention</span><span lang="zh-CN" class="zh">测试失败时，需要人来关注</span></a><a href="#verification-42" class="subheading"><span lang="en" class="en">Code owners write their own checks</span><span lang="zh-CN" class="zh">代码负责人自己写检查</span></a><a href="#verification-44" class="subheading"><span lang="en" class="en">Reliability checks trigger on the diff</span><span lang="zh-CN" class="zh">根据代码差异触发可靠性检查</span></a><a href="#verification-47" class="subheading"><span lang="en" class="en">One reviewer, multiple rounds</span><span lang="zh-CN" class="zh">一个评审者，多轮评审</span></a><a href="#verification-50" class="subheading"><span lang="en" class="en">Changes can&#39;t modify their own checks</span><span lang="zh-CN" class="zh">改动不能修改用来评判它自己的检查</span></a><a href="#verification-54" class="subheading"><span lang="en" class="en">Start a new gate in observe mode</span><span lang="zh-CN" class="zh">新的提交门禁先用观察模式</span></a><a href="#verification-59" class="subheading"><span lang="en" class="en">Test your checks on what actually matters</span><span lang="zh-CN" class="zh">用真正重要的问题检验你的检查</span></a><a href="#verification-66" class="subheading"><span lang="en" class="en">Turn misses into rules</span><span lang="zh-CN" class="zh">把漏掉的问题变成规则</span></a><a href="#verification-71" class="heading"><span lang="en" class="en">Good tests, good results.</span><span lang="zh-CN" class="zh">好测试带来好结果</span></a></nav></details><div class="body"><figure class="unit figure" id="verification-1"><div class="figure-tools">
+    <details class="toc" id="verification-toc">
+    <summary><svg class="icon i-chapters" aria-hidden="true"><use href="#chapters"/></svg> 本文目录 <span>15</span></summary>
+    <nav aria-label="本文目录">
+      <button type="button" data-action="beginning"><span class="zh">文首</span><span class="en" lang="en">Beginning</span></button>
+      <a href="#verification-8" class="heading"><span lang="en" class="en">Not all tests are created equal: 3 tests worth investing in</span><span lang="zh-CN" class="zh">测试各有所长，哪三类最值得投入？</span></a><a href="#verification-12" class="subheading"><span lang="en" class="en">E2E tests</span><span lang="zh-CN" class="zh">端到端测试（E2E）</span></a><a href="#verification-20" class="subheading"><span lang="en" class="en">Property tests: constraints that can’t break</span><span lang="zh-CN" class="zh">属性测试要守住那些不能被打破的约束</span></a><a href="#verification-29" class="subheading"><span lang="en" class="en">Differential tests: the old system is the oracle</span><span lang="zh-CN" class="zh">差分测试用旧系统来判定对错</span></a><a href="#verification-32" class="heading"><span lang="en" class="en">How the Claude Code team thinks about verification</span><span lang="zh-CN" class="zh">Claude Code 团队如何看待验证</span></a><a href="#verification-34" class="subheading"><span lang="en" class="en">Verification means running the change</span><span lang="zh-CN" class="zh">验证意味着把改动真正跑起来</span></a><a href="#verification-40" class="subheading"><span lang="en" class="en">Failing tests require human attention</span><span lang="zh-CN" class="zh">测试失败时，需要人来关注</span></a><a href="#verification-42" class="subheading"><span lang="en" class="en">Code owners write their own checks</span><span lang="zh-CN" class="zh">代码负责人自己写检查</span></a><a href="#verification-44" class="subheading"><span lang="en" class="en">Reliability checks trigger on the diff</span><span lang="zh-CN" class="zh">根据代码差异触发可靠性检查</span></a><a href="#verification-47" class="subheading"><span lang="en" class="en">One reviewer, multiple rounds</span><span lang="zh-CN" class="zh">一个评审者，多轮评审</span></a><a href="#verification-50" class="subheading"><span lang="en" class="en">Changes can&#39;t modify their own checks</span><span lang="zh-CN" class="zh">改动不能修改用来评判它自己的检查</span></a><a href="#verification-54" class="subheading"><span lang="en" class="en">Start a new gate in observe mode</span><span lang="zh-CN" class="zh">新的提交门禁先用观察模式</span></a><a href="#verification-59" class="subheading"><span lang="en" class="en">Test your checks on what actually matters</span><span lang="zh-CN" class="zh">用真正重要的问题检验你的检查</span></a><a href="#verification-66" class="subheading"><span lang="en" class="en">Turn misses into rules</span><span lang="zh-CN" class="zh">把漏掉的问题变成规则</span></a><a href="#verification-71" class="heading"><span lang="en" class="en">Good tests, good results.</span><span lang="zh-CN" class="zh">好测试带来好结果</span></a>
+    </nav>
+  </details><div class="body"><figure class="unit figure" id="verification-1"><div class="figure-tools">
     <div class="figure-switch" role="group" aria-label="插图版本">
       <button type="button" data-image="text" aria-pressed="true">图文版</button>
       <button type="button" data-image="original" data-original="assets/verification/figure-01.jpg" aria-pressed="false">原图</button>
@@ -4648,7 +4750,13 @@ rules:
         <a class="source" href="https://x.com/i/article/2118901185377964033" target="_blank" rel="noopener noreferrer">查看原文<svg class="icon i-external" aria-hidden="true"><use href="#external"/></svg></a></div>
       
     </header>
-    <details class="toc"><summary><svg class="icon i-chapters" aria-hidden="true"><use href="#chapters"/></svg> 本文目录 <span>12</span></summary><nav><a href="#managing-agents-7" class="heading"><span lang="en" class="en">Give it a way to check its work</span><span lang="zh-CN" class="zh">给它一个自查的办法</span></a><a href="#managing-agents-17" class="heading"><span lang="en" class="en">Set clear context</span><span lang="zh-CN" class="zh">把背景交代清楚</span></a><a href="#managing-agents-27" class="heading"><span lang="en" class="en">Make every correction compound</span><span lang="zh-CN" class="zh">让每次纠正都能在以后继续起作用</span></a><a href="#managing-agents-36" class="heading"><span lang="en" class="en">Let it decide, and enforce only what can&#39;t bend</span><span lang="zh-CN" class="zh">让它自己判断，只强制执行没有商量余地的规则</span></a><a href="#managing-agents-43" class="heading"><span lang="en" class="en">Plan before it builds</span><span lang="zh-CN" class="zh">先做好计划，再开始实现</span></a><a href="#managing-agents-48" class="heading"><span lang="en" class="en">Steer early, reset fast</span><span lang="zh-CN" class="zh">尽早纠偏，及时重来</span></a><a href="#managing-agents-53" class="heading"><span lang="en" class="en">Delegate the task, never the judgment</span><span lang="zh-CN" class="zh">工作可以交出去，判断得自己做</span></a><a href="#managing-agents-60" class="heading"><span lang="en" class="en">Design the run that doesn&#39;t need you</span><span lang="zh-CN" class="zh">设计一趟不需要你在场的任务</span></a><a href="#managing-agents-71" class="heading"><span lang="en" class="en">Scale verification, not attention</span><span lang="zh-CN" class="zh">扩大验证能力，别指望注意力也跟着增长</span></a><a href="#managing-agents-76" class="heading"><span lang="en" class="en">Decide what not to build</span><span lang="zh-CN" class="zh">决定哪些东西不做</span></a><a href="#managing-agents-81" class="heading"><span lang="en" class="en">Where the analogy breaks</span><span lang="zh-CN" class="zh">这个类比在哪些地方不成立</span></a><a href="#managing-agents-92" class="heading"><span lang="en" class="en">You don&#39;t need the title</span><span lang="zh-CN" class="zh">不必有经理的头衔</span></a></nav></details><div class="body"><figure class="unit figure" id="managing-agents-1"><div class="figure-tools">
+    <details class="toc" id="managing-agents-toc">
+    <summary><svg class="icon i-chapters" aria-hidden="true"><use href="#chapters"/></svg> 本文目录 <span>12</span></summary>
+    <nav aria-label="本文目录">
+      <button type="button" data-action="beginning"><span class="zh">文首</span><span class="en" lang="en">Beginning</span></button>
+      <a href="#managing-agents-7" class="heading"><span lang="en" class="en">Give it a way to check its work</span><span lang="zh-CN" class="zh">给它一个自查的办法</span></a><a href="#managing-agents-17" class="heading"><span lang="en" class="en">Set clear context</span><span lang="zh-CN" class="zh">把背景交代清楚</span></a><a href="#managing-agents-27" class="heading"><span lang="en" class="en">Make every correction compound</span><span lang="zh-CN" class="zh">让每次纠正都能在以后继续起作用</span></a><a href="#managing-agents-36" class="heading"><span lang="en" class="en">Let it decide, and enforce only what can&#39;t bend</span><span lang="zh-CN" class="zh">让它自己判断，只强制执行没有商量余地的规则</span></a><a href="#managing-agents-43" class="heading"><span lang="en" class="en">Plan before it builds</span><span lang="zh-CN" class="zh">先做好计划，再开始实现</span></a><a href="#managing-agents-48" class="heading"><span lang="en" class="en">Steer early, reset fast</span><span lang="zh-CN" class="zh">尽早纠偏，及时重来</span></a><a href="#managing-agents-53" class="heading"><span lang="en" class="en">Delegate the task, never the judgment</span><span lang="zh-CN" class="zh">工作可以交出去，判断得自己做</span></a><a href="#managing-agents-60" class="heading"><span lang="en" class="en">Design the run that doesn&#39;t need you</span><span lang="zh-CN" class="zh">设计一趟不需要你在场的任务</span></a><a href="#managing-agents-71" class="heading"><span lang="en" class="en">Scale verification, not attention</span><span lang="zh-CN" class="zh">扩大验证能力，别指望注意力也跟着增长</span></a><a href="#managing-agents-76" class="heading"><span lang="en" class="en">Decide what not to build</span><span lang="zh-CN" class="zh">决定哪些东西不做</span></a><a href="#managing-agents-81" class="heading"><span lang="en" class="en">Where the analogy breaks</span><span lang="zh-CN" class="zh">这个类比在哪些地方不成立</span></a><a href="#managing-agents-92" class="heading"><span lang="en" class="en">You don&#39;t need the title</span><span lang="zh-CN" class="zh">不必有经理的头衔</span></a>
+    </nav>
+  </details><div class="body"><figure class="unit figure" id="managing-agents-1"><div class="figure-tools">
     <div class="figure-switch" role="group" aria-label="插图版本">
       <button type="button" data-image="text" aria-pressed="true">图文版</button>
       <button type="button" data-image="original" data-original="assets/managing-agents/figure-01.jpg" aria-pressed="false">原图</button>
@@ -4891,7 +4999,13 @@ Check: run scripts/perf/team.sh and show before and after numbers.</code></span>
         <a class="source" href="https://x.com/i/article/2115184482940784640" target="_blank" rel="noopener noreferrer">查看原文<svg class="icon i-external" aria-hidden="true"><use href="#external"/></svg></a></div>
       
     </header>
-    <details class="toc"><summary><svg class="icon i-chapters" aria-hidden="true"><use href="#chapters"/></svg> 本文目录 <span>14</span></summary><nav><a href="#mods-16" class="heading"><span lang="en" class="en">How mods work</span><span lang="zh-CN" class="zh">Mod 的工作原理</span></a><a href="#mods-26" class="subheading"><span lang="en" class="en">What makes mods different from settings hooks</span><span lang="zh-CN" class="zh">Mod 和设置里的钩子有什么区别</span></a><a href="#mods-29" class="heading"><span lang="en" class="en">Write your first mod: Token Weather</span><span lang="zh-CN" class="zh">写第一个 Mod，做个 Token Weather</span></a><a href="#mods-36" class="subheading"><span lang="en" class="en">Tell it to Claude, and watch Claude build it</span><span lang="zh-CN" class="zh">把想法告诉 Claude，看它动手做</span></a><a href="#mods-42" class="subheading"><span lang="en" class="en">Iterate, by asking</span><span lang="zh-CN" class="zh">开口提要求，一轮轮改</span></a><a href="#mods-46" class="subheading"><span lang="en" class="en">Staying around</span><span lang="zh-CN" class="zh">把 Mod 留下来</span></a><a href="#mods-49" class="heading"><span lang="en" class="en">Publishing and installing mods</span><span lang="zh-CN" class="zh">发布和安装 Mod</span></a><a href="#mods-56" class="subheading"><span lang="en" class="en">Safety</span><span lang="zh-CN" class="zh">安全须知</span></a><a href="#mods-59" class="heading"><span lang="en" class="en">Two more examples</span><span lang="zh-CN" class="zh">再看两个例子</span></a><a href="#mods-61" class="subheading"><span lang="en" class="en">Blast Radius: preview changes for a dangerous command</span><span lang="zh-CN" class="zh">Blast Radius，预览危险命令会带来哪些改动</span></a><a href="#mods-72" class="subheading"><span lang="en" class="en">Replay Theater: reviewing what happened at the end of the turn</span><span lang="zh-CN" class="zh">Replay Theater，在一轮结束后回看发生了什么</span></a><a href="#mods-80" class="heading"><span lang="en" class="en">A few community mods I love</span><span lang="zh-CN" class="zh">几个我喜欢的社区 Mod</span></a><a href="#mods-91" class="heading"><span lang="en" class="en">What will you mod?</span><span lang="zh-CN" class="zh">你想改造什么？</span></a><a href="#mods-96" class="subheading"><span lang="en" class="en">Share your mod!</span><span lang="zh-CN" class="zh">分享你的 Mod 吧！</span></a></nav></details><div class="body"><figure class="unit figure" id="mods-1"><div class="figure-tools">
+    <details class="toc" id="mods-toc">
+    <summary><svg class="icon i-chapters" aria-hidden="true"><use href="#chapters"/></svg> 本文目录 <span>14</span></summary>
+    <nav aria-label="本文目录">
+      <button type="button" data-action="beginning"><span class="zh">文首</span><span class="en" lang="en">Beginning</span></button>
+      <a href="#mods-16" class="heading"><span lang="en" class="en">How mods work</span><span lang="zh-CN" class="zh">Mod 的工作原理</span></a><a href="#mods-26" class="subheading"><span lang="en" class="en">What makes mods different from settings hooks</span><span lang="zh-CN" class="zh">Mod 和设置里的钩子有什么区别</span></a><a href="#mods-29" class="heading"><span lang="en" class="en">Write your first mod: Token Weather</span><span lang="zh-CN" class="zh">写第一个 Mod，做个 Token Weather</span></a><a href="#mods-36" class="subheading"><span lang="en" class="en">Tell it to Claude, and watch Claude build it</span><span lang="zh-CN" class="zh">把想法告诉 Claude，看它动手做</span></a><a href="#mods-42" class="subheading"><span lang="en" class="en">Iterate, by asking</span><span lang="zh-CN" class="zh">开口提要求，一轮轮改</span></a><a href="#mods-46" class="subheading"><span lang="en" class="en">Staying around</span><span lang="zh-CN" class="zh">把 Mod 留下来</span></a><a href="#mods-49" class="heading"><span lang="en" class="en">Publishing and installing mods</span><span lang="zh-CN" class="zh">发布和安装 Mod</span></a><a href="#mods-56" class="subheading"><span lang="en" class="en">Safety</span><span lang="zh-CN" class="zh">安全须知</span></a><a href="#mods-59" class="heading"><span lang="en" class="en">Two more examples</span><span lang="zh-CN" class="zh">再看两个例子</span></a><a href="#mods-61" class="subheading"><span lang="en" class="en">Blast Radius: preview changes for a dangerous command</span><span lang="zh-CN" class="zh">Blast Radius，预览危险命令会带来哪些改动</span></a><a href="#mods-72" class="subheading"><span lang="en" class="en">Replay Theater: reviewing what happened at the end of the turn</span><span lang="zh-CN" class="zh">Replay Theater，在一轮结束后回看发生了什么</span></a><a href="#mods-80" class="heading"><span lang="en" class="en">A few community mods I love</span><span lang="zh-CN" class="zh">几个我喜欢的社区 Mod</span></a><a href="#mods-91" class="heading"><span lang="en" class="en">What will you mod?</span><span lang="zh-CN" class="zh">你想改造什么？</span></a><a href="#mods-96" class="subheading"><span lang="en" class="en">Share your mod!</span><span lang="zh-CN" class="zh">分享你的 Mod 吧！</span></a>
+    </nav>
+  </details><div class="body"><figure class="unit figure" id="mods-1"><div class="figure-tools">
     <div class="figure-switch" role="group" aria-label="插图版本">
       <button type="button" data-image="text" aria-pressed="true">图文版</button>
       <button type="button" data-image="original" data-original="assets/mods/figure-01.jpg" aria-pressed="false">原图</button>
@@ -5177,7 +5291,13 @@ github.com/anthropics/cla…<span class="linknotes"> <a class="" href="https://g
         <a class="source" href="https://x.com/i/article/2114435487905808384" target="_blank" rel="noopener noreferrer">查看原文<svg class="icon i-external" aria-hidden="true"><use href="#external"/></svg></a></div>
       
     </header>
-    <details class="toc"><summary><svg class="icon i-chapters" aria-hidden="true"><use href="#chapters"/></svg> 本文目录 <span>21</span></summary><nav><a href="#code-review-5" class="heading"><span lang="en" class="en">Rethinking the goal of code review</span><span lang="zh-CN" class="zh">重新思考代码评审的目的</span></a><a href="#code-review-15" class="heading"><span lang="en" class="en">Human time and attention</span><span lang="zh-CN" class="zh">人的时间和注意力</span></a><a href="#code-review-20" class="heading"><span lang="en" class="en">What&#39;s the journey of a change?</span><span lang="zh-CN" class="zh">一项改动要经过哪些环节？</span></a><a href="#code-review-29" class="subheading"><span lang="en" class="en">1.Pre-PR verification:</span><span lang="zh-CN" class="zh">1. 提 PR 前先验证</span></a><a href="#code-review-44" class="subheading"><span lang="en" class="en">2. AI review on every pull request</span><span lang="zh-CN" class="zh">2. 每个拉取请求都要经过 AI 评审</span></a><a href="#code-review-57" class="subheading"><span lang="en" class="en">3. Security review that can block</span><span lang="zh-CN" class="zh">3. 能够阻止合并的安全评审</span></a><a href="#code-review-60" class="subheading"><span lang="en" class="en">4. Automated checks that block</span><span lang="zh-CN" class="zh">4. 必须通过的自动检查</span></a><a href="#code-review-62" class="subheading"><span lang="en" class="en">5. Human approval, scaled by risk</span><span lang="zh-CN" class="zh">5. 根据风险调整人工审批要求</span></a><a href="#code-review-69" class="subheading"><span lang="en" class="en">6. Merge queue, feature flags and staged rollouts</span><span lang="zh-CN" class="zh">6. 合并队列、功能开关和分阶段发布</span></a><a href="#code-review-72" class="subheading"><span lang="en" class="en">7. Fast feedback and rollback</span><span lang="zh-CN" class="zh">7. 快速反馈与回滚</span></a><a href="#code-review-76" class="heading"><span lang="en" class="en">How we make the reviewer better</span><span lang="zh-CN" class="zh">我们如何改进评审者</span></a><a href="#code-review-92" class="heading"><span lang="en" class="en">Humans in the loop</span><span lang="zh-CN" class="zh">人在哪些环节参与</span></a><a href="#code-review-100" class="heading"><span lang="en" class="en">Team context</span><span lang="zh-CN" class="zh">团队怎样了解代码库</span></a><a href="#code-review-108" class="heading"><span lang="en" class="en">&quot;You land it, you own it&quot;</span><span lang="zh-CN" class="zh">“谁合入，谁负责”</span></a><a href="#code-review-116" class="heading"><span lang="en" class="en">Changing course</span><span lang="zh-CN" class="zh">改变方向</span></a><a href="#code-review-119" class="heading"><span lang="en" class="en">How to implement</span><span lang="zh-CN" class="zh">你可以怎样做</span></a><a href="#code-review-121" class="subheading"><span lang="en" class="en">Before the pull request</span><span lang="zh-CN" class="zh">提交拉取请求前</span></a><a href="#code-review-126" class="subheading"><span lang="en" class="en">On every pull request</span><span lang="zh-CN" class="zh">每个拉取请求都要做的事</span></a><a href="#code-review-134" class="subheading"><span lang="en" class="en">Approval</span><span lang="zh-CN" class="zh">审批</span></a><a href="#code-review-139" class="subheading"><span lang="en" class="en">Merging and post-merge</span><span lang="zh-CN" class="zh">合并与合并后</span></a><a href="#code-review-148" class="heading"><span lang="en" class="en">Where this is headed</span><span lang="zh-CN" class="zh">接下来往哪儿走</span></a></nav></details><div class="body"><figure class="unit figure" id="code-review-1"><div class="figure-tools">
+    <details class="toc" id="code-review-toc">
+    <summary><svg class="icon i-chapters" aria-hidden="true"><use href="#chapters"/></svg> 本文目录 <span>21</span></summary>
+    <nav aria-label="本文目录">
+      <button type="button" data-action="beginning"><span class="zh">文首</span><span class="en" lang="en">Beginning</span></button>
+      <a href="#code-review-5" class="heading"><span lang="en" class="en">Rethinking the goal of code review</span><span lang="zh-CN" class="zh">重新思考代码评审的目的</span></a><a href="#code-review-15" class="heading"><span lang="en" class="en">Human time and attention</span><span lang="zh-CN" class="zh">人的时间和注意力</span></a><a href="#code-review-20" class="heading"><span lang="en" class="en">What&#39;s the journey of a change?</span><span lang="zh-CN" class="zh">一项改动要经过哪些环节？</span></a><a href="#code-review-29" class="subheading"><span lang="en" class="en">1.Pre-PR verification:</span><span lang="zh-CN" class="zh">1. 提 PR 前先验证</span></a><a href="#code-review-44" class="subheading"><span lang="en" class="en">2. AI review on every pull request</span><span lang="zh-CN" class="zh">2. 每个拉取请求都要经过 AI 评审</span></a><a href="#code-review-57" class="subheading"><span lang="en" class="en">3. Security review that can block</span><span lang="zh-CN" class="zh">3. 能够阻止合并的安全评审</span></a><a href="#code-review-60" class="subheading"><span lang="en" class="en">4. Automated checks that block</span><span lang="zh-CN" class="zh">4. 必须通过的自动检查</span></a><a href="#code-review-62" class="subheading"><span lang="en" class="en">5. Human approval, scaled by risk</span><span lang="zh-CN" class="zh">5. 根据风险调整人工审批要求</span></a><a href="#code-review-69" class="subheading"><span lang="en" class="en">6. Merge queue, feature flags and staged rollouts</span><span lang="zh-CN" class="zh">6. 合并队列、功能开关和分阶段发布</span></a><a href="#code-review-72" class="subheading"><span lang="en" class="en">7. Fast feedback and rollback</span><span lang="zh-CN" class="zh">7. 快速反馈与回滚</span></a><a href="#code-review-76" class="heading"><span lang="en" class="en">How we make the reviewer better</span><span lang="zh-CN" class="zh">我们如何改进评审者</span></a><a href="#code-review-92" class="heading"><span lang="en" class="en">Humans in the loop</span><span lang="zh-CN" class="zh">人在哪些环节参与</span></a><a href="#code-review-100" class="heading"><span lang="en" class="en">Team context</span><span lang="zh-CN" class="zh">团队怎样了解代码库</span></a><a href="#code-review-108" class="heading"><span lang="en" class="en">&quot;You land it, you own it&quot;</span><span lang="zh-CN" class="zh">“谁合入，谁负责”</span></a><a href="#code-review-116" class="heading"><span lang="en" class="en">Changing course</span><span lang="zh-CN" class="zh">改变方向</span></a><a href="#code-review-119" class="heading"><span lang="en" class="en">How to implement</span><span lang="zh-CN" class="zh">你可以怎样做</span></a><a href="#code-review-121" class="subheading"><span lang="en" class="en">Before the pull request</span><span lang="zh-CN" class="zh">提交拉取请求前</span></a><a href="#code-review-126" class="subheading"><span lang="en" class="en">On every pull request</span><span lang="zh-CN" class="zh">每个拉取请求都要做的事</span></a><a href="#code-review-134" class="subheading"><span lang="en" class="en">Approval</span><span lang="zh-CN" class="zh">审批</span></a><a href="#code-review-139" class="subheading"><span lang="en" class="en">Merging and post-merge</span><span lang="zh-CN" class="zh">合并与合并后</span></a><a href="#code-review-148" class="heading"><span lang="en" class="en">Where this is headed</span><span lang="zh-CN" class="zh">接下来往哪儿走</span></a>
+    </nav>
+  </details><div class="body"><figure class="unit figure" id="code-review-1"><div class="figure-tools">
     <div class="figure-switch" role="group" aria-label="插图版本">
       <button type="button" data-image="text" aria-pressed="true">图文版</button>
       <button type="button" data-image="original" data-original="assets/code-review/figure-01.jpg" aria-pressed="false">原图</button>
@@ -5433,7 +5553,13 @@ github.com/anthropics/cla…<span class="linknotes"> <a class="" href="https://g
         <a class="source" href="https://x.com/addyosmani/article/2136723307953262903" target="_blank" rel="noopener noreferrer">查看原文<svg class="icon i-external" aria-hidden="true"><use href="#external"/></svg></a></div>
       
     </header>
-    <details class="toc"><summary><svg class="icon i-chapters" aria-hidden="true"><use href="#chapters"/></svg> 本文目录 <span>13</span></summary><nav><a href="#bigger-work-6" class="heading"><span lang="en" class="en">1. Teach Claude how to run and test your app. This helps with verification.</span><span lang="zh-CN" class="zh">1. 教会 Claude 怎么启动和测试应用，方便它自行验证</span></a><a href="#bigger-work-16" class="heading"><span lang="en" class="en">2. Give Claude the whole ambitious version of your problem</span><span lang="zh-CN" class="zh">2. 把你最想实现的那个大目标完整地交给 Claude</span></a><a href="#bigger-work-26" class="heading"><span lang="en" class="en">3. Describe the outcome and leave the steps to Claude</span><span lang="zh-CN" class="zh">3. 说清楚要什么结果，具体步骤交给 Claude</span></a><a href="#bigger-work-35" class="heading"><span lang="en" class="en">4. Have Claude interview you before a big job</span><span lang="zh-CN" class="zh">4. 开始大任务之前，让 Claude 先采访你</span></a><a href="#bigger-work-45" class="heading"><span lang="en" class="en">5. Challenge the conclusion with a second Claude</span><span lang="zh-CN" class="zh">5. 让另一个 Claude 来质疑结论</span></a><a href="#bigger-work-54" class="heading"><span lang="en" class="en">6. Use a Stop hook to trigger tests</span><span lang="zh-CN" class="zh">6. 用 Stop 钩子触发测试</span></a><a href="#bigger-work-64" class="heading"><span lang="en" class="en">7. If you have to correct Claude twice, make it a rule</span><span lang="zh-CN" class="zh">7. 同一件事要纠正 Claude 两次，就把它写成规则</span></a><a href="#bigger-work-76" class="heading"><span lang="en" class="en">8. In plain language, instruct auto mode on what it can and can&#39;t do</span><span lang="zh-CN" class="zh">8. 用大白话告诉自动模式，什么能做、什么不能做</span></a><a href="#bigger-work-87" class="heading"><span lang="en" class="en">9. Move long jobs to the cloud and close your laptop</span><span lang="zh-CN" class="zh">9. 把耗时的任务交给云端，合上笔记本</span></a><a href="#bigger-work-99" class="heading"><span lang="en" class="en">10. Automate recurring chores</span><span lang="zh-CN" class="zh">10. 把反复要做的杂活自动化</span></a><a href="#bigger-work-108" class="heading"><span lang="en" class="en">11. Let Claude get the pull requests ready to merge</span><span lang="zh-CN" class="zh">11. 让 Claude 把 PR 准备到可以合并的程度</span></a><a href="#bigger-work-119" class="heading"><span lang="en" class="en">12. Determine what you will review before it&#39;s completed</span><span lang="zh-CN" class="zh">12. 趁任务还没结束，先想好要审查什么</span></a><a href="#bigger-work-131" class="heading"><span lang="en" class="en">Conclusion</span><span lang="zh-CN" class="zh">结语</span></a></nav></details><div class="body"><figure class="unit figure" id="bigger-work-1"><div class="figure-tools">
+    <details class="toc" id="bigger-work-toc">
+    <summary><svg class="icon i-chapters" aria-hidden="true"><use href="#chapters"/></svg> 本文目录 <span>13</span></summary>
+    <nav aria-label="本文目录">
+      <button type="button" data-action="beginning"><span class="zh">文首</span><span class="en" lang="en">Beginning</span></button>
+      <a href="#bigger-work-6" class="heading"><span lang="en" class="en">1. Teach Claude how to run and test your app. This helps with verification.</span><span lang="zh-CN" class="zh">1. 教会 Claude 怎么启动和测试应用，方便它自行验证</span></a><a href="#bigger-work-16" class="heading"><span lang="en" class="en">2. Give Claude the whole ambitious version of your problem</span><span lang="zh-CN" class="zh">2. 把你最想实现的那个大目标完整地交给 Claude</span></a><a href="#bigger-work-26" class="heading"><span lang="en" class="en">3. Describe the outcome and leave the steps to Claude</span><span lang="zh-CN" class="zh">3. 说清楚要什么结果，具体步骤交给 Claude</span></a><a href="#bigger-work-35" class="heading"><span lang="en" class="en">4. Have Claude interview you before a big job</span><span lang="zh-CN" class="zh">4. 开始大任务之前，让 Claude 先采访你</span></a><a href="#bigger-work-45" class="heading"><span lang="en" class="en">5. Challenge the conclusion with a second Claude</span><span lang="zh-CN" class="zh">5. 让另一个 Claude 来质疑结论</span></a><a href="#bigger-work-54" class="heading"><span lang="en" class="en">6. Use a Stop hook to trigger tests</span><span lang="zh-CN" class="zh">6. 用 Stop 钩子触发测试</span></a><a href="#bigger-work-64" class="heading"><span lang="en" class="en">7. If you have to correct Claude twice, make it a rule</span><span lang="zh-CN" class="zh">7. 同一件事要纠正 Claude 两次，就把它写成规则</span></a><a href="#bigger-work-76" class="heading"><span lang="en" class="en">8. In plain language, instruct auto mode on what it can and can&#39;t do</span><span lang="zh-CN" class="zh">8. 用大白话告诉自动模式，什么能做、什么不能做</span></a><a href="#bigger-work-87" class="heading"><span lang="en" class="en">9. Move long jobs to the cloud and close your laptop</span><span lang="zh-CN" class="zh">9. 把耗时的任务交给云端，合上笔记本</span></a><a href="#bigger-work-99" class="heading"><span lang="en" class="en">10. Automate recurring chores</span><span lang="zh-CN" class="zh">10. 把反复要做的杂活自动化</span></a><a href="#bigger-work-108" class="heading"><span lang="en" class="en">11. Let Claude get the pull requests ready to merge</span><span lang="zh-CN" class="zh">11. 让 Claude 把 PR 准备到可以合并的程度</span></a><a href="#bigger-work-119" class="heading"><span lang="en" class="en">12. Determine what you will review before it&#39;s completed</span><span lang="zh-CN" class="zh">12. 趁任务还没结束，先想好要审查什么</span></a><a href="#bigger-work-131" class="heading"><span lang="en" class="en">Conclusion</span><span lang="zh-CN" class="zh">结语</span></a>
+    </nav>
+  </details><div class="body"><figure class="unit figure" id="bigger-work-1"><div class="figure-tools">
     <div class="figure-switch" role="group" aria-label="插图版本">
       <button type="button" data-image="text" aria-pressed="true">图文版</button>
       <button type="button" data-image="original" data-original="assets/bigger-work/figure-01.jpg" aria-pressed="false">原图</button>
@@ -5997,7 +6123,6 @@ export function exportCsv(readings) {</span>
       <a href="#library" class="back"><svg class="icon i-arrow" aria-hidden="true"><use href="#arrow"/></svg> 返回文章目录</a>
     </footer>
   </article>
-    <button class="plain" data-action="chapters" aria-label="本文目录" title="本文目录"><svg class="icon i-chapters" aria-hidden="true"><use href="#chapters"/></svg></button>
     <button class="plain" data-action="top" aria-label="回到文首" title="回到文首"><svg class="icon i-top" aria-hidden="true"><use href="#top"/></svg></button>
   </div>
 </main>
@@ -6069,6 +6194,7 @@ async function renderFigurePng(source, css) {
   const topButton = $('[data-action="top"]');
   const chaptersButton = $('[data-action="chapters"]');
   const outline = $('#outline');
+  const wideReader = matchMedia('(min-width: 1024px)');
   const manual = $('#manual-copy');
   const bar = $('.masthead');
   const entries = $$('.entry');
@@ -6091,6 +6217,10 @@ async function renderFigurePng(source, css) {
   let last = store.get('last','');
   let size = store.get('size', 19);
   let mode = store.get('mode', 'both');
+  let railClosed = store.get('railClosed',false) === true;
+  let chapters = null;
+  let units = [], viewportAnchor = null, viewportWidth = innerWidth;
+  let wasWide = wideReader.matches;
   let current = null, filter = '', savedOnly = false;
   let frame = 0, notifyTimer, positionTimer, flashTimer, previousPrint;
   let loading = false;
@@ -6184,10 +6314,20 @@ async function renderFigurePng(source, css) {
   function anchor() {
     if (!current || window.scrollY < 15) return null;
     const gap = headerGap();
-    const unit = $$('.unit',current).find(u => u.getBoundingClientRect().bottom > gap);
+    // While reading the title, preserve the scroll offset as-is. Anchoring
+    // to the first paragraph here would jump past the entire header.
+    if ($('.body',current).getBoundingClientRect().top > gap) return null;
+    // The blocks are in reading order. Only measure a few as we scroll.
+    let lo = 0, hi = units.length;
+    while (lo < hi) {
+      const mid = (lo + hi) >> 1;
+      if (units[mid].getBoundingClientRect().bottom <= gap) lo = mid + 1;
+      else hi = mid;
+    }
+    const unit = units[lo];
     if (!unit) return null;
     const rect = unit.getBoundingClientRect();
-    return { id:unit.id, fraction:clamp((gap-rect.top)/Math.max(rect.height,1),0,1),
+    return { id:unit.id, fraction:clamp((gap-rect.top)/Math.max(rect.height,1),0,1), before:Math.max(0,rect.top-gap),
       expanded:!!$('.translation[open]',unit) };
   }
   function place(pos) {
@@ -6196,7 +6336,7 @@ async function renderFigurePng(source, css) {
     const details = $('.translation', el);
     if (pos.expanded && details) details.open = true;
     const rect = el.getBoundingClientRect();
-    window.scrollBy(0, rect.top - headerGap() + (pos.fraction || 0) * rect.height);
+    window.scrollBy(0, rect.top - headerGap() + (pos.fraction || 0) * rect.height - (pos.before || 0));
   }
   function progress() {
     if (!current) return 0;
@@ -6221,9 +6361,10 @@ async function renderFigurePng(source, css) {
     if (frame || loading) return;
     frame = requestAnimationFrame(() => {
       frame = 0;
+      if (viewportWidth === innerWidth) viewportAnchor = anchor();
       $('#progress').style.transform = 'scaleX(' + progress() + ')';
       topButton.hidden = !current || window.scrollY < 600;
-      chaptersButton.hidden = topButton.hidden || !$('.toc',current);
+      if (chapters?.toc.open) markChapter();
       if (current) {
         clearTimeout(positionTimer);
         positionTimer = setTimeout(record, 200);
@@ -6242,6 +6383,7 @@ async function renderFigurePng(source, css) {
     $('[data-action=smaller]').disabled = size === 16;
     $('[data-action=larger]').disabled = size === 26;
     if (pos) place(pos);
+    if (chapters) chapters.reveal = true;
     onScroll();
   }
   function panel(open) {
@@ -6259,7 +6401,7 @@ async function renderFigurePng(source, css) {
       row?.classList.remove('hit-line');
     }, 2600);
   }
-  function route() {
+  function route({resume=false} = {}) {
     const key = location.hash.slice(1);
     const target = document.getElementById(key);
     const next = target?.closest('.story') || null;
@@ -6274,6 +6416,10 @@ async function renderFigurePng(source, css) {
     current = next;
     root.classList.toggle('reading', !!next);
     for (const modal of $$('dialog[open]')) modal.close();
+    if (previous !== next) {
+      units = next ? $$('.body .unit',next) : [];
+      bindChapters();
+    }
     updateSaved();
     if (!next) {
       document.title = title;
@@ -6288,13 +6434,15 @@ async function renderFigurePng(source, css) {
       document.title = articleTitle(next) + ' · Claude 译读';
       next.focus({preventScroll:true});
       if (target !== next) {
-        const match = matchesById.get(target.id);
+        // A chapter link and "continue reading" can share a hash. Only the
+        // latter should restore a fractional offset inside the heading.
+        const savedPosition = resume && positions[next.id]?.id === key ? positions[next.id] : null;
+        const match = savedPosition ? null : matchesById.get(target.id);
         const details = match?.closest('.translation');
         if (details) details.open = true;
         if (match?.lang && mode !== 'both' && !match.lang.startsWith(mode)) {
           mode = 'both'; typographySettings(false);
         }
-        const fromResume = !$('.resume').hidden && $('.resume a').hash === location.hash && !match;
         const ink = match?.closest('.ink');
         if (ink) {
           selectImage(target, 'text');
@@ -6303,14 +6451,15 @@ async function renderFigurePng(source, css) {
         }
         const row = ink || (details && (match.closest('dl > div') || match));
         if (row) window.scrollBy(0, row.getBoundingClientRect().top - headerGap());
-        else place(fromResume ? positions[next.id] : {id:target.id});
-        if (!fromResume) flash(target,row);
+        else place(savedPosition || {id:target.id});
+        if (!savedPosition) flash(target,row);
       } else {
         const pos = positions[next.id];
         if (pos?.id && pos.percent < 100) place(pos);
         else window.scrollTo(0,0);
       }
     }
+    viewportAnchor = anchor();
     loading = false;
     onScroll();
   }
@@ -6414,16 +6563,90 @@ async function renderFigurePng(source, css) {
       button.disabled = false;
     }
   }
+  // Keep the article's own outline as the source for both layouts. A long
+  // list scrolls independently, so following a heading never moves the page.
+  function bindChapters() {
+    chapters?.active?.removeAttribute('aria-current');
+    const toc = current && $('details.toc',current);
+    const nav = toc && $('nav',toc);
+    chapters = toc && {toc,nav,links:$$('a',nav),start:$('[data-action=beginning]',nav)};
+    if (chapters) {
+      chapters.targets = chapters.links.map(link => document.getElementById(link.hash.slice(1)));
+      nav.scrollTop = 0;
+    }
+    chaptersButton.hidden = !chapters;
+    layoutChapters();
+  }
+
+  function layoutChapters() {
+    const pinned = !!chapters && wideReader.matches && !railClosed;
+    root.classList.toggle('has-rail',pinned);
+    if (!chapters) {
+      chaptersButton.removeAttribute('aria-controls');
+      chaptersButton.removeAttribute('aria-expanded');
+      chaptersButton.removeAttribute('aria-haspopup');
+      return;
+    }
+    const {toc} = chapters;
+    if (outline.open) outline.close();
+    toc.hidden = wideReader.matches && railClosed;
+    toc.open = pinned;
+    chapters.reveal = true;
+    const label = wideReader.matches ? (pinned ? '收起本文目录' : '展开本文目录') : '本文目录';
+    $('summary',toc).title = pinned ? '收起侧栏' : '本文目录';
+    chaptersButton.title = label;
+    chaptersButton.setAttribute('aria-label',label);
+    chaptersButton.setAttribute('aria-controls',wideReader.matches ? toc.id : outline.id);
+    if (wideReader.matches) {
+      chaptersButton.setAttribute('aria-expanded',String(pinned));
+      chaptersButton.removeAttribute('aria-haspopup');
+    } else {
+      chaptersButton.removeAttribute('aria-expanded');
+      chaptersButton.setAttribute('aria-haspopup','dialog');
+    }
+  }
+
+  function revealChapter(nav,item) {
+    const top = item.offsetTop, bottom = top + item.offsetHeight;
+    if (top < nav.scrollTop || bottom > nav.scrollTop + nav.clientHeight) {
+      nav.scrollTop = top - (nav.clientHeight - item.offsetHeight) / 2;
+    }
+  }
+
+  function markChapter() {
+    const {nav,targets,links,start,active} = chapters;
+    const line = headerGap() + 5;
+    const atEnd = window.scrollY > 0 && window.scrollY + innerHeight >= document.documentElement.scrollHeight - 1;
+    const index = atEnd ? targets.length - 1 : targets.findLastIndex(h => h.getBoundingClientRect().top <= line);
+    const item = links[index] || start;
+    if (item !== active) {
+      active?.removeAttribute('aria-current');
+      item.setAttribute('aria-current','location');
+      chapters.active = item;
+    }
+    if (root.classList.contains('has-rail') && (chapters.reveal || item !== active)) {
+      revealChapter(nav,item);
+      chapters.reveal = false;
+    }
+  }
+
   function showChapters() {
-    const nav = $('.toc nav', current);
-    if (!nav) return;
-    const list = nav.cloneNode(true);
+    if (!chapters) return;
+    if (wideReader.matches) {
+      const pos = anchor();
+      railClosed = !railClosed;
+      store.set('railClosed',railClosed);
+      layoutChapters();
+      if (pos) place(pos);
+      chaptersButton.focus({preventScroll:true});
+      onScroll();
+      return;
+    }
+    markChapter();
+    const list = chapters.nav.cloneNode(true);
     $('nav',outline).replaceWith(list);
-    const gap = headerGap() + 5;
-    const here = $$('a',list).reverse().find(a => document.getElementById(a.hash.slice(1)).getBoundingClientRect().top <= gap);
-    here?.setAttribute('aria-current','location');
     outline.showModal();
-    list.scrollTop = here ? here.offsetTop - list.clientHeight/3 : 0;
+    revealChapter(list,$('[aria-current]',list));
   }
   function copyPrompt(button) {
     const lang = button.dataset.copy;
@@ -6465,23 +6688,28 @@ async function renderFigurePng(source, css) {
       else location.hash = hash;
     }
   }
-  function go(hash) {
+  function go(hash, options) {
     changeHash(hash);
-    route();
+    route(options);
   }
 
   document.addEventListener('click',e => {
     if (!e.target.closest('.type-tools')) panel(false);
     if (e.target === outline || e.target === manual) { e.target.close(); return; }
+    if (e.target.closest('.has-rail .toc summary')) {
+      e.preventDefault();
+      showChapters();
+      return;
+    }
     if (e.target.closest('#viewer .stage img')) { toggleZoom(e); return; }
     if (e.target === $('.stage',viewer)) { viewer.close(); return; }
     const a = e.target.closest('a[href^="#"]');
     if (a && !e.metaKey && !e.ctrlKey && !e.shiftKey && !e.altKey) {
       e.preventDefault();
       if (a.classList.contains('brand') || a.classList.contains('navlink')) resetDirectory();
-      if (a.closest('details.toc')) a.closest('details.toc').open = false;
+      if (a.closest('details.toc') && !wideReader.matches) chapters.toc.open = false;
       if (a.closest('#outline')) outline.close();
-      go(a.hash);
+      go(a.hash,{resume:!!a.closest('.resume')});
       return;
     }
     const b = e.target.closest('button');
@@ -6530,9 +6758,13 @@ async function renderFigurePng(source, css) {
           $('#library').scrollIntoView();
           break;
         case 'clear': resetDirectory(); break;
+        case 'beginning':
         case 'top':
+          if (outline.open) outline.close();
+          if (!wideReader.matches && chapters) chapters.toc.open = false;
           changeHash('#' + current.id,true);
           window.scrollTo(0,0);
+          onScroll();
           break;
         case 'close': viewer.close(); break;
         case 'zoom': toggleZoom(); break;
@@ -6574,7 +6806,20 @@ async function renderFigurePng(source, css) {
     previousPrint = null;
   });
   window.addEventListener('scroll', onScroll, {passive:true});
-  window.addEventListener('resize',onScroll);
+  window.addEventListener('resize',() => {
+    // A resize event sees the new line wrapping. Restore the block that
+    // was at the top *before* reflow, including when changing layouts.
+    if (viewportWidth !== innerWidth) {
+      viewportWidth = innerWidth;
+      if (wasWide !== wideReader.matches) {
+        wasWide = wideReader.matches;
+        layoutChapters();
+      }
+      if (viewportAnchor) place(viewportAnchor);
+    }
+    if (chapters) chapters.reveal = true;
+    onScroll();
+  });
   window.addEventListener('pagehide', record);
   document.addEventListener('visibilitychange', () => { if (document.hidden) record(); });
   if ('scrollRestoration' in history) history.scrollRestoration = 'manual';

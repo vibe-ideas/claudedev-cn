@@ -143,7 +143,13 @@ function renderBlocks(d, bySlug) {
     }
   }
   if (list) out.push(`</${list}>`);
-  const toc = chapters.length > 1 ? `<details class="toc"><summary>${icon('chapters')} 本文目录 <span>${chapters.length}</span></summary><nav>${chapters.join('')}</nav></details>` : '';
+  const toc = chapters.length > 1 ? `<details class="toc" id="${d.slug}-toc">
+    <summary>${icon('chapters')} 本文目录 <span>${chapters.length}</span></summary>
+    <nav aria-label="本文目录">
+      <button type="button" data-action="beginning"><span class="zh">文首</span><span class="en" lang="en">Beginning</span></button>
+      ${chapters.join('')}
+    </nav>
+  </details>` : '';
   return toc + '<div class="body">' + out.join('\n') + '</div>';
 }
 

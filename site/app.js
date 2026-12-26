@@ -9,6 +9,7 @@
   const topButton = $('[data-action="top"]');
   const chaptersButton = $('[data-action="chapters"]');
   const outline = $('#outline');
+  const wideReader = matchMedia('(min-width: 1024px)');
   const manual = $('#manual-copy');
   const bar = $('.masthead');
   const entries = $$('.entry');
@@ -31,6 +32,10 @@
   let last = store.get('last','');
   let size = store.get('size', 19);
   let mode = store.get('mode', 'both');
+  let railClosed = store.get('railClosed',false) === true;
+  let chapters = null;
+  let units = [], viewportAnchor = null, viewportWidth = innerWidth;
+  let wasWide = wideReader.matches;
   let current = null, filter = '', savedOnly = false;
   let frame = 0, notifyTimer, positionTimer, flashTimer, previousPrint;
   let loading = false;
@@ -124,10 +129,20 @@
   function anchor() {
     if (!current || window.scrollY < 15) return null;
     const gap = headerGap();
-    const unit = $$('.unit',current).find(u => u.getBoundingClientRect().bottom > gap);
+    // While reading the title, preserve the scroll offset as-is. Anchoring
+    // to the first paragraph here would jump past the entire header.
+    if ($('.body',current).getBoundingClientRect().top > gap) return null;
+    // The blocks are in reading order. Only measure a few as we scroll.
+    let lo = 0, hi = units.length;
+    while (lo < hi) {
+      const mid = (lo + hi) >> 1;
+      if (units[mid].getBoundingClientRect().bottom <= gap) lo = mid + 1;
+      else hi = mid;
+    }
+    const unit = units[lo];
     if (!unit) return null;
     const rect = unit.getBoundingClientRect();
-    return { id:unit.id, fraction:clamp((gap-rect.top)/Math.max(rect.height,1),0,1),
+    return { id:unit.id, fraction:clamp((gap-rect.top)/Math.max(rect.height,1),0,1), before:Math.max(0,rect.top-gap),
       expanded:!!$('.translation[open]',unit) };
   }
   function place(pos) {
@@ -136,7 +151,7 @@
     const details = $('.translation', el);
     if (pos.expanded && details) details.open = true;
     const rect = el.getBoundingClientRect();
-    window.scrollBy(0, rect.top - headerGap() + (pos.fraction || 0) * rect.height);
+    window.scrollBy(0, rect.top - headerGap() + (pos.fraction || 0) * rect.height - (pos.before || 0));
   }
   function progress() {
     if (!current) return 0;
@@ -161,9 +176,10 @@
     if (frame || loading) return;
     frame = requestAnimationFrame(() => {
       frame = 0;
+      if (viewportWidth === innerWidth) viewportAnchor = anchor();
       $('#progress').style.transform = 'scaleX(' + progress() + ')';
       topButton.hidden = !current || window.scrollY < 600;
-      chaptersButton.hidden = topButton.hidden || !$('.toc',current);
+      if (chapters?.toc.open) markChapter();
       if (current) {
         clearTimeout(positionTimer);
         positionTimer = setTimeout(record, 200);
@@ -182,6 +198,7 @@
     $('[data-action=smaller]').disabled = size === 16;
     $('[data-action=larger]').disabled = size === 26;
     if (pos) place(pos);
+    if (chapters) chapters.reveal = true;
     onScroll();
   }
   function panel(open) {
@@ -199,7 +216,7 @@
       row?.classList.remove('hit-line');
     }, 2600);
   }
-  function route() {
+  function route({resume=false} = {}) {
     const key = location.hash.slice(1);
     const target = document.getElementById(key);
     const next = target?.closest('.story') || null;
@@ -214,6 +231,10 @@
     current = next;
     root.classList.toggle('reading', !!next);
     for (const modal of $$('dialog[open]')) modal.close();
+    if (previous !== next) {
+      units = next ? $$('.body .unit',next) : [];
+      bindChapters();
+    }
     updateSaved();
     if (!next) {
       document.title = title;
@@ -228,13 +249,15 @@
       document.title = articleTitle(next) + ' · Claude 译读';
       next.focus({preventScroll:true});
       if (target !== next) {
-        const match = matchesById.get(target.id);
+        // A chapter link and "continue reading" can share a hash. Only the
+        // latter should restore a fractional offset inside the heading.
+        const savedPosition = resume && positions[next.id]?.id === key ? positions[next.id] : null;
+        const match = savedPosition ? null : matchesById.get(target.id);
         const details = match?.closest('.translation');
         if (details) details.open = true;
         if (match?.lang && mode !== 'both' && !match.lang.startsWith(mode)) {
           mode = 'both'; typographySettings(false);
         }
-        const fromResume = !$('.resume').hidden && $('.resume a').hash === location.hash && !match;
         const ink = match?.closest('.ink');
         if (ink) {
           selectImage(target, 'text');
@@ -243,14 +266,15 @@
         }
         const row = ink || (details && (match.closest('dl > div') || match));
         if (row) window.scrollBy(0, row.getBoundingClientRect().top - headerGap());
-        else place(fromResume ? positions[next.id] : {id:target.id});
-        if (!fromResume) flash(target,row);
+        else place(savedPosition || {id:target.id});
+        if (!savedPosition) flash(target,row);
       } else {
         const pos = positions[next.id];
         if (pos?.id && pos.percent < 100) place(pos);
         else window.scrollTo(0,0);
       }
     }
+    viewportAnchor = anchor();
     loading = false;
     onScroll();
   }
@@ -354,16 +378,90 @@
       button.disabled = false;
     }
   }
+  // Keep the article's own outline as the source for both layouts. A long
+  // list scrolls independently, so following a heading never moves the page.
+  function bindChapters() {
+    chapters?.active?.removeAttribute('aria-current');
+    const toc = current && $('details.toc',current);
+    const nav = toc && $('nav',toc);
+    chapters = toc && {toc,nav,links:$$('a',nav),start:$('[data-action=beginning]',nav)};
+    if (chapters) {
+      chapters.targets = chapters.links.map(link => document.getElementById(link.hash.slice(1)));
+      nav.scrollTop = 0;
+    }
+    chaptersButton.hidden = !chapters;
+    layoutChapters();
+  }
+
+  function layoutChapters() {
+    const pinned = !!chapters && wideReader.matches && !railClosed;
+    root.classList.toggle('has-rail',pinned);
+    if (!chapters) {
+      chaptersButton.removeAttribute('aria-controls');
+      chaptersButton.removeAttribute('aria-expanded');
+      chaptersButton.removeAttribute('aria-haspopup');
+      return;
+    }
+    const {toc} = chapters;
+    if (outline.open) outline.close();
+    toc.hidden = wideReader.matches && railClosed;
+    toc.open = pinned;
+    chapters.reveal = true;
+    const label = wideReader.matches ? (pinned ? '收起本文目录' : '展开本文目录') : '本文目录';
+    $('summary',toc).title = pinned ? '收起侧栏' : '本文目录';
+    chaptersButton.title = label;
+    chaptersButton.setAttribute('aria-label',label);
+    chaptersButton.setAttribute('aria-controls',wideReader.matches ? toc.id : outline.id);
+    if (wideReader.matches) {
+      chaptersButton.setAttribute('aria-expanded',String(pinned));
+      chaptersButton.removeAttribute('aria-haspopup');
+    } else {
+      chaptersButton.removeAttribute('aria-expanded');
+      chaptersButton.setAttribute('aria-haspopup','dialog');
+    }
+  }
+
+  function revealChapter(nav,item) {
+    const top = item.offsetTop, bottom = top + item.offsetHeight;
+    if (top < nav.scrollTop || bottom > nav.scrollTop + nav.clientHeight) {
+      nav.scrollTop = top - (nav.clientHeight - item.offsetHeight) / 2;
+    }
+  }
+
+  function markChapter() {
+    const {nav,targets,links,start,active} = chapters;
+    const line = headerGap() + 5;
+    const atEnd = window.scrollY > 0 && window.scrollY + innerHeight >= document.documentElement.scrollHeight - 1;
+    const index = atEnd ? targets.length - 1 : targets.findLastIndex(h => h.getBoundingClientRect().top <= line);
+    const item = links[index] || start;
+    if (item !== active) {
+      active?.removeAttribute('aria-current');
+      item.setAttribute('aria-current','location');
+      chapters.active = item;
+    }
+    if (root.classList.contains('has-rail') && (chapters.reveal || item !== active)) {
+      revealChapter(nav,item);
+      chapters.reveal = false;
+    }
+  }
+
   function showChapters() {
-    const nav = $('.toc nav', current);
-    if (!nav) return;
-    const list = nav.cloneNode(true);
+    if (!chapters) return;
+    if (wideReader.matches) {
+      const pos = anchor();
+      railClosed = !railClosed;
+      store.set('railClosed',railClosed);
+      layoutChapters();
+      if (pos) place(pos);
+      chaptersButton.focus({preventScroll:true});
+      onScroll();
+      return;
+    }
+    markChapter();
+    const list = chapters.nav.cloneNode(true);
     $('nav',outline).replaceWith(list);
-    const gap = headerGap() + 5;
-    const here = $$('a',list).reverse().find(a => document.getElementById(a.hash.slice(1)).getBoundingClientRect().top <= gap);
-    here?.setAttribute('aria-current','location');
     outline.showModal();
-    list.scrollTop = here ? here.offsetTop - list.clientHeight/3 : 0;
+    revealChapter(list,$('[aria-current]',list));
   }
   function copyPrompt(button) {
     const lang = button.dataset.copy;
@@ -405,23 +503,28 @@
       else location.hash = hash;
     }
   }
-  function go(hash) {
+  function go(hash, options) {
     changeHash(hash);
-    route();
+    route(options);
   }
 
   document.addEventListener('click',e => {
     if (!e.target.closest('.type-tools')) panel(false);
     if (e.target === outline || e.target === manual) { e.target.close(); return; }
+    if (e.target.closest('.has-rail .toc summary')) {
+      e.preventDefault();
+      showChapters();
+      return;
+    }
     if (e.target.closest('#viewer .stage img')) { toggleZoom(e); return; }
     if (e.target === $('.stage',viewer)) { viewer.close(); return; }
     const a = e.target.closest('a[href^="#"]');
     if (a && !e.metaKey && !e.ctrlKey && !e.shiftKey && !e.altKey) {
       e.preventDefault();
       if (a.classList.contains('brand') || a.classList.contains('navlink')) resetDirectory();
-      if (a.closest('details.toc')) a.closest('details.toc').open = false;
+      if (a.closest('details.toc') && !wideReader.matches) chapters.toc.open = false;
       if (a.closest('#outline')) outline.close();
-      go(a.hash);
+      go(a.hash,{resume:!!a.closest('.resume')});
       return;
     }
     const b = e.target.closest('button');
@@ -470,9 +573,13 @@
           $('#library').scrollIntoView();
           break;
         case 'clear': resetDirectory(); break;
+        case 'beginning':
         case 'top':
+          if (outline.open) outline.close();
+          if (!wideReader.matches && chapters) chapters.toc.open = false;
           changeHash('#' + current.id,true);
           window.scrollTo(0,0);
+          onScroll();
           break;
         case 'close': viewer.close(); break;
         case 'zoom': toggleZoom(); break;
@@ -514,7 +621,20 @@
     previousPrint = null;
   });
   window.addEventListener('scroll', onScroll, {passive:true});
-  window.addEventListener('resize',onScroll);
+  window.addEventListener('resize',() => {
+    // A resize event sees the new line wrapping. Restore the block that
+    // was at the top *before* reflow, including when changing layouts.
+    if (viewportWidth !== innerWidth) {
+      viewportWidth = innerWidth;
+      if (wasWide !== wideReader.matches) {
+        wasWide = wideReader.matches;
+        layoutChapters();
+      }
+      if (viewportAnchor) place(viewportAnchor);
+    }
+    if (chapters) chapters.reveal = true;
+    onScroll();
+  });
   window.addEventListener('pagehide', record);
   document.addEventListener('visibilitychange', () => { if (document.hidden) record(); });
   if ('scrollRestoration' in history) history.scrollRestoration = 'manual';

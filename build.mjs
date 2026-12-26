@@ -52,7 +52,8 @@ ${read('site/symbols.svg')}
       <button class="plain saved" data-action="saved" aria-pressed="false">${icon('save')} <span>我的收藏</span></button>
     </div>
     <div class="reading-tools tools">
-      <a href="#library" class="back" aria-label="返回文章目录">${icon('arrow')} <span>目录</span></a>
+      <a href="#library" class="back" aria-label="返回文章目录">${icon('arrow')} <span>文章列表</span></a>
+      <button type="button" data-action="chapters" aria-label="本文目录" title="本文目录" hidden>${icon('chapters')}<span>目录</span></button>
       <div class="modes" role="group" aria-label="阅读语言">${modes.map(([mode,name])=> `<button data-mode="${mode}" aria-pressed="${mode==='both'}">${name}</button>`).join('')}</div>
       <div class="type-tools">
         <button class="plain" data-action="typography" aria-expanded="false" aria-controls="type-panel" title="排版与打印" aria-label="排版与打印">Aa</button>
@@ -79,8 +80,8 @@ ${read('site/symbols.svg')}
       </div>
       <a href="#${featured.slug}" class="art" aria-label="阅读《${esc(featured.title.zh)}》" tabindex="-1">${plate()}</a>
     </section>
-    <div class="resume" hidden><a href="#"><span>继续阅读</span><b></b><small></small>${icon('arrow')}</a></div>
     <section id="library" aria-label="文章目录">
+      <div class="resume" hidden><a href="#"><span>继续阅读</span><b></b><small></small>${icon('arrow')}</a></div>
       <div class="lib-heading">
         <h2>文章目录 <span id="count" aria-live="polite">${docs.length} 篇</span></h2>
         <div class="filters" role="group" aria-label="按来源筛选"><button data-filter="" aria-pressed="true">全部</button>
@@ -97,7 +98,6 @@ ${read('site/symbols.svg')}
   </div>
   <div id="reader">
     ${docs.map((d,i)=>renderArticle(d,docs[i-1],docs[i+1],bySlug)).join('\n')}
-    ${button('chapters','本文目录','chapters')}
     ${button('top','回到文首','top')}
   </div>
 </main>
