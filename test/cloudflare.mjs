@@ -4,7 +4,6 @@ import { createHash } from 'node:crypto';
 import { readFileSync, readdirSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { root, loadCollection, sources } from '../site/collection.mjs';
-import { needsPlate, plateFile } from '../site/figures.mjs';
 import { esc } from '../site/article.mjs';
 import { readTarget } from '../cloudflare/target.mjs';
 
@@ -20,10 +19,11 @@ const files=Object.entries(assets).filter(([path])=>path!=='/index.html');
 const imagePaths=blocks=>new Set(blocks.flatMap(b=>[b.file,b.poster].filter(Boolean)).map(path=>'/'+path));
 assert.equal(imagePaths(docs.slice(0,15).flatMap(d=>d.blocks)).size,130);
 assert.equal(imagePaths(docs.find(d=>d.slug==='bigger-work').blocks).size,27);
-const translated=blocks.filter(needsPlate);
-const plates=translated.map(b=>'/'+plateFile(b));
-assert.equal(new Set(plates).size,123);
-assert.deepEqual(new Set(files.map(([path])=>path)),new Set([...imagePaths(blocks),...plates]));
+const translated=blocks.filter(b=>b.type==='figure'&&b.rows?.length);
+const formerPngs=translated.map(b=>'/'+b.file.replace(/^assets\//,'assets/bilingual/').replace(/\.\w+$/,'.png'));
+assert.equal(new Set(formerPngs).size,123);
+assert.deepEqual(new Set(files.map(([path])=>path)),imagePaths(blocks));
+assert.equal(files.length,157);
 assert.equal(clips.length,32);
 assert(files.every(([path,f])=>path.startsWith('/assets/') && f.type.startsWith('image/')));
 const staged=readdirSync(resolve(root,'.cf/public'),{recursive:true,withFileTypes:true})
@@ -54,8 +54,12 @@ assert(html.includes('<a class="primary" href="#'+docs.at(-1).slug+'">'));
 assert(html.includes('id="bigger-work-135"'));
 assert.equal((html.match(/<time class="stamp"/g)||[]).length,33);
 assert.deepEqual([...html.matchAll(/data-original="([^"]+)"/g)].map(m=>m[1]),translated.map(b=>b.file));
-assert.deepEqual([...html.matchAll(/<a class="save-image" href="([^"]+)" download="[^"]+\.png"/g)].map(m=>'/'+m[1]),plates);
-assert.deepEqual([...html.matchAll(/<img src="(assets\/bilingual\/[^"]+)"/g)].map(m=>'/'+m[1]),plates);
+assert.deepEqual([...html.matchAll(/class="illustration" data-layout="([^"]+)"/g)].map(m=>m[1]),
+  translated.map(b=>b.file.slice(7).replace('/figure-','/').replace(/\.\w+$/,'')));
+assert.deepEqual([...html.matchAll(/class="save-image" data-filename="([^"]+)"/g)].map(m=>m[1]),
+  translated.map(b=>b.file.slice(7).replace('/','-').replace(/\.\w+$/,'-zh-en.png')));
+assert.equal((html.match(/class="copy-figure"/g)||[]).length,123);
+assert(!html.includes('assets/bilingual/'));
 const rendered=[...html.matchAll(/<a class="online-video" href="([^"]+)" target="_blank" rel="noopener noreferrer"><img src="([^"]+)"/g)];
 assert.deepEqual(rendered.map(([,href,src])=>[href,src]),clips.map(b=>[esc(b.url||b.src),b.poster]));
 const canonical=await request('/index.html','HEAD');
@@ -71,11 +75,12 @@ for (const path of ['/sign-in','/sign-out']) {
 const oldClips=clips.map(b=>'/'+b.poster.replace(/poster-(\d+)\.\w+$/,'clip-$1.mp4'));
 assert.equal(new Set(oldClips).size,32);
 const unavailable=[
+  ...fast ? [formerPngs[0],formerPngs.at(-1)] : formerPngs,
   ...fast ? [oldClips[0],oldClips[5]] : oldClips,
   '/parts/a63084c695b1a154282e4acfebbe4384141c050f3b1d06293d6416bb0b2d4f95.bin',
   '/_headers','/manifest.json','/wrangler.json','/sources.json','/cloudflare/deploy.local.json','/figures/manifest.json'
 ];
-const images=fast ? ['/'+translated[0].file,'/'+clips[0].poster,plates[0],plates.at(-1)].map(p=>[p,assets[p]]) : files;
+const images=fast ? ['/'+translated[0].file,'/'+clips[0].poster,'/'+translated[3].file,'/'+translated.at(-1).file].map(p=>[p,assets[p]]) : files;
 const queue=[
   ...unavailable.map(path=>async()=>assert.equal((await request(path,'HEAD')).status,404,path+' 不能作为站点资源访问')),
   ...images.map(([path,f])=>()=>verify(path,f))
@@ -88,4 +93,4 @@ async function consume(){
   }
 }
 await Promise.all(Array.from({length:online?4:6},consume));
-console.log({origin,anonymous:true,articles:docs.length,videoLinks:clips.length,imagesVerified:images.length,unavailable:unavailable.length});
+console.log({origin,anonymous:true,articles:docs.length,htmlFigures:translated.length,videoLinks:clips.length,imagesVerified:images.length,unavailable:unavailable.length});

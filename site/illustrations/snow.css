@@ -1,0 +1,142 @@
+.illustration .session.snow { display: grid; font: max(1.52cqw,14px)/1.42 var(--art-sans); background: #191919; border: 1px solid #363534 }
+.snow-start { grid-template-columns: .95fr 1fr }
+.snow-threads { grid-template-columns: 19% 46% 35% }
+.snow-split { grid-template-columns: 18% 41% 41% }
+.snow-transfer { grid-template-columns: 18% 44% 38% }
+.snow-editor { grid-template-columns: 20% 80% }
+.snow-nav,.snow-body,.snow-pane,.snow-files,.snow-live,.snow-field { display: flex; flex-direction: column }
+.snow-nav { gap: .62em; background: #202020; padding: .78em .5em; border-right: 1px solid #353535 }
+.snow-nav .ink { padding: .39em .65em }
+.snow-nav .session-muted { margin-top: .65em }
+.snow-nav .snow-profile { margin-top: auto; border-top: 1px solid #424242; padding-top: 1em }
+.snow-profile:before { content: 'S'; padding: .08em .36em; background: #1671bc; border-radius: 50%; margin-right: .55em }
+.snow-shortcuts .ink:before { float: left; margin-right: .62em; color: #c3c3c3 }
+.snow-shortcuts .ink:nth-child(1):before { content: '＋' }
+.snow-shortcuts .ink:nth-child(2):before { content: '⚲'; transform: rotate(-45deg) }
+.snow-shortcuts .ink:nth-child(3):before { content: '▤' }
+.snow-shortcuts .ink:nth-child(4):before { content: '◫' }
+.snow-shortcuts .ink:nth-child(5):before { content: '♧' }
+.snow-shortcuts .ink:nth-child(6):before { content: '•••' }
+.snow-active { background: #ffffff26; border-radius: .42em }
+.snow-pane,.snow-live,.snow-preview { border-left: 1px solid #343434 }
+.snow-body { flex: 1; gap: 1em; padding: 1.38em }
+.snow .session-prompt { margin: .45em 0 .65em auto; max-width: 91% }
+.snow .session-tail { padding: 1em .85em }
+.snow .session-status { gap: .64em; padding-inline: .1em }
+.snow-bar,.snow-url,.snow-file-title,.snow-menu-item,.snow-choice,.snow-pref { display: flex; gap: .72em; align-items: center }
+.snow-bar { padding: .78em 1em; font-size: .94em; border-bottom: 1px solid #323232; min-height: 3.4em; background: #191919 }
+.snow-tools { margin-left: auto; color: #ccc; flex: none }
+.snow-file-title { justify-content: space-between }
+.snow-files { margin: 1.4em; padding: .94em; border: 1px solid #393939; border-radius: .67em; gap: .64em }
+.snow-running { padding: .4em 1.38em }
+.snow-live { justify-content: space-between }
+.snow-live .snow-files { margin-block: 1.4em auto }
+.snow-url { padding: .56em 1em; background: #222; color: #eee }
+.snow-url .ink { margin: auto }
+.snow-refresh { color: #aaa }
+.snow-score { display: flex; background: linear-gradient(160deg,#334a72,#8294b6); color: white; padding: .86em; gap: 1em; text-shadow: 0 1px 4px #0f172f }
+.snow-night .snow-score { background: linear-gradient(130deg,#111534,#49236b 40%,#0d4152) }
+.snow-place { margin-left: auto; text-align: right }
+.race-number,.snow-trick { font: italic 950 1.72em/1.15 var(--art-sans); letter-spacing: -.03em }
+.race-pause { border-radius: 50%; background: #101a35bb; padding: .35em .64em; align-self: flex-start }
+.snow-scene { position: relative; container-type: inline-size; isolation: isolate }
+.snow-speed,.snow-trick { position: absolute; text-align: center; color: white; background: #253044; text-shadow: 0 1px 4px #0007 }
+.snow-trick { top: 68.6%; left: 50%; transform: translateX(-50%); width: max-content; min-width: 38%; padding: .12em .6em; font-size: max(3.3cqw,13px) }
+.snow-speed { right: 2.7%; bottom: 2.5%; width: 18.3%; font-size: max(2.55cqw,11.5px); aspect-ratio: 1; border-radius: 50%; display: grid; place-content: center; border: .52cqw solid #283044; box-shadow: inset 0 0 0 .77cqw #f8cf65 }
+.snow-speed .ink > [lang=zh-CN] { font-size: max(.9em,11.5px); line-height: 1 }
+.snow-night .snow-speed { right: 3.8%; width: 23%; font-size: max(3.18cqw,11.5px) }
+.snow-night .snow-scene { margin-bottom: 1em }
+.snow-jobs .ink,.snow-job { position: relative; padding-left: 1.4em }
+.snow-jobs .ink:before,.snow-job:before { position: absolute; left: 0; content: '╰' }
+.snow-jobs .ink { margin-bottom: .5em }
+.snow-job:before { content: '◌'; color: #bbb }
+.snow-job.done:before,.snow-pr { color: #7bd67b }
+.snow-job.wait:before,.snow-ask { color: #efb453 }
+.snow-pr { margin: -.8em 0 0 1.4em }
+.snow-job .session-muted { margin-top: .3em }
+.snow-job .snow-file-title .session-muted { min-width: 4.2em; text-align: right }
+.illustration .snow-jumps,.snow-views { display: grid; grid-template-columns: repeat(3,1fr); gap: 1.52cqw }
+.illustration .snow-jumps { background: #e4dacb; padding: 2.65cqw; font-size: max(1.89cqw,15px) }
+.snow-shot { border-radius: .79em; overflow: hidden; background: white; box-shadow: 0 0 0 1px #39281412 }
+.snow-caption { padding: .68em .92em }
+.snow-caption .ink + .ink { color: #5b5b58; margin-top: .42em }
+.snow-cameras { background: #10161e }
+.snow-studio { padding: 3cqw }
+.snow-heading { font-size: 1.6em; font-weight: bold; margin-bottom: .36em }
+.snow-views { margin-block: 1.2em .88em; gap: 1.06cqw }
+.snow-views .snow-shot,.snow-sliders { border: 1px solid #2c3645; background: #19202b }
+.snow-views .snow-shot:first-child { box-shadow: 0 0 0 2px #e58c6a }
+.snow-views .snow-caption .ink + .ink { color: #c2ccda }
+.snow-sliders { display: flex; flex-wrap: wrap; align-items: center; padding: .9em; gap: .96em; border-radius: .75em }
+.snow-slider { flex: 1 1 9em }
+.snow-slider .snow-file-title { gap: .32em; font-size: .94em }
+.snow-slider .ink:last-child { white-space: nowrap }
+.snow-range { background: linear-gradient(to right,#e88c69 30%,#5c5d5f 30%); height: .4em; border-radius: 1em; position: relative; margin-top: .75em }
+.snow-range:after { content: ''; position: absolute; top: -.2em; left: 27%; height: .8em; width: .8em; background: #e88c69; border-radius: 100% }
+.snow-copy { background: #e88c69; color: #151414; font-weight: 600; padding: .65em .88em; border-radius: .56em }
+.snow-menus { font-size: max(.91em,13px); display: grid; grid-template-columns: 49% 51%; align-items: start; gap: .15em; margin-inline: -.72em }
+.snow-menu,.snow-picker { background: #303030; border: 1px solid #393939; border-radius: .8em; box-shadow: 0 .42em 1.2em #0004; padding: .29em }
+.snow-menu:nth-child(2) { margin-top: 10em }
+.snow-menu-item,.snow-menu:nth-child(2) > .ink { padding: .38em .52em; gap: .32em }
+.snow-menu-item:nth-child(2),.snow-menu-item:nth-child(5),.snow-menu-item:nth-child(6),.snow-menu-item:nth-child(10),.snow-menu:nth-child(2) > .ink:nth-child(3) { border-top: 1px solid #444 }
+.snow-menu-item:last-child { color: #f29a99 }
+.menu-key { margin-left: auto; color: #c3c3c3; font-size: .9em }
+.snow-choice { margin-block: 1em; padding: .3em }
+.snow-choice > .ink { border-radius: .38em; padding: .25em .5em; background: #414141 }
+.snow-choice .snow-next { margin-left: auto; color: #b8b8b8 }
+.snow-picker { padding: 1.08em }
+.snow-picker .session-muted { margin-top: .4em }
+.illustration .snow-settings { display: block; background: #0d0d0d; padding: 1.8cqw 3.8cqw 4cqw }
+.snow-dialog { border-radius: 1em; overflow: hidden; border: 1px solid #343434; background: #202020; margin-top: .75em }
+.snow-pref-grid { display: grid; grid-template-columns: 21% minmax(0,1fr) }
+.snow-pref-grid .snow-nav { background: #191919 }
+.snow-toggle-list { padding: 0 1.2em 1.5em }
+.snow-field { gap: .45em }
+.snow-pref { padding-block: 1em; justify-content: space-between; border-top: 1px solid #313131 }
+.snow-child { margin-left: 1.4em; border: 0 }
+.snow-switch,.snow-folder { text-align: center; flex: none; font-size: .92em; color: #f2f2f2 }
+.snow-switch { width: 3.4em }
+.snow-switch:before { content: ''; display: block; width: 2.6em; height: 1.42em; margin: 0 auto .24em; background: radial-gradient(circle at .74em 50%,white .57em,transparent .62em),#4b4b4b; border-radius: 1em }
+.snow-on:before { background: radial-gradient(circle at 1.86em 50%,white .57em,transparent .62em),#247adc }
+.snow-folder { padding: .55em; border-radius: .52em; background: #3a3a3a }
+.snow-sleep { padding-block: 2em 1em; font-weight: 650 }
+
+@container illustration (max-width: 830px) {
+  .snow-threads,.snow-transfer,.snow-split { grid-template-columns: 1fr 1fr }
+  .snow-editor,.snow-pref-grid { grid-template-columns: 1fr }
+  .snow-nav { grid-column: 1/-1; display: flex; flex-flow: row wrap; align-items: center; gap: .25em .74em; border-bottom: 1px solid #393939 }
+  .snow-nav .ink { margin: 0; padding: .35em .28em; font-size: 13px }
+  .snow-nav .ink > span { display: inline }
+  .snow-nav .ink > [lang=zh-CN] { margin-left: .35em }
+  .snow-shortcuts,.snow-recent { display: contents }
+  .snow-shortcuts .ink:before { content: none !important }
+  .snow-nav .snow-profile { border-top: none }
+  .snow-body { padding: 1em }
+}
+@container illustration (max-width: 686px) {
+  .snow-start,.snow-threads,.snow-transfer,.snow-split { grid-template-columns: 1fr }
+  .snow-pane,.snow-live,.snow-preview { border: 0; border-top: .38em solid #353535 }
+  .snow-live { padding-bottom: 1.2em }
+  .snow-settings .snow-pref { flex-wrap: wrap }
+  .snow-pref .snow-field { flex: 1 1 12em }
+  .snow-bar { flex-wrap: wrap }
+  .snow-editor .snow-sliders { gap: 1.15em }
+}
+@container illustration (max-width: 550px) {
+  .illustration .snow-jumps,.snow-views { grid-template-columns: 1fr; gap: 1em }
+  .snow-caption .ink { display: inline-block; width: 50%; padding-right: .5em; margin: 0; vertical-align: top }
+  .snow-caption .ink + .ink { margin-top: 0 }
+  .snow-sliders { flex-direction: column; align-items: stretch }
+  .snow-slider { flex: none }
+  .snow-copy { text-align: center }
+  .snow-menus { grid-template-columns: 1fr 1fr }
+  .snow-menu-item { flex-wrap: wrap }
+  .snow-child { margin-left: .6em }
+  .snow-toggle-list { padding-inline: .72em }
+}
+
+@container (max-width: 382px) {
+  .snow-scene .snow-speed { min-width: 67px; right: 2%; bottom: 1.7% }
+  .snow-scene .snow-speed .race-number { font-size: 1.35em }
+  .snow-scene .snow-speed .ink > [lang] { line-height: 1.05; margin: 0; font-size: 11.5px }
+}

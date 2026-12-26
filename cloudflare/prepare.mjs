@@ -3,7 +3,7 @@ import { constants, copyFileSync, existsSync, mkdirSync, readFileSync, rmSync, w
 import { dirname, resolve } from 'node:path';
 import { strict as assert } from 'node:assert';
 import { root, loadCollection, sources } from '../site/collection.mjs';
-import { attachPlates, imageFiles } from '../site/figures.mjs';
+import { downloadName, hasText, imageFiles, layoutKey } from '../site/figures.mjs';
 import { readTarget } from './target.mjs';
 
 assert.equal(process.argv.length,2,'请直接运行 node cloudflare/prepare.mjs');
@@ -20,15 +20,16 @@ mkdirSync(target,{mode:0o700});
 // Stage only the reader and the local illustrations and posters it actually uses.
 const docs = loadCollection();
 assert.deepEqual(docs.map(d=>d.url),sources);
-attachPlates(docs);
 const blocks = docs.flatMap(d=>d.blocks);
 const images = imageFiles(blocks);
 let html = readFileSync(resolve(root,'index.html'),'utf8');
 const paths = pattern => [...html.matchAll(pattern)].map(m=>m[1]);
-const plates = blocks.filter(b=>b.plate);
-assert.deepEqual(paths(/data-original="([^"]+)"/g),plates.map(b=>b.file));
-assert.deepEqual(paths(/<a class="save-image" href="([^"]+)" download=/g),plates.map(b=>b.plate.file));
-assert.deepEqual(new Set([...paths(/<img [^>]*?src="([^"]+)"/g),...plates.map(b=>b.file)]),images);
+const translated = blocks.filter(hasText);
+assert.deepEqual(paths(/data-original="([^"]+)"/g),translated.map(b=>b.file));
+assert.deepEqual(paths(/class="illustration" data-layout="([^"]+)"/g),translated.map(layoutKey));
+assert.deepEqual(paths(/class="save-image" data-filename="([^"]+)"/g),translated.map(downloadName));
+assert.deepEqual(new Set([...paths(/<img [^>]*?src="([^"]+)"/g),...translated.map(b=>b.file)]),images);
+assert(!html.includes('assets/bilingual/'));
 assert(!/<(?:video|audio|source|form|iframe)\b|data-seek=|\/sign-(?:in|out)\b/i.test(html));
 assert(html.includes("media-src 'none'") && html.includes("form-action 'none'"));
 const hashes = [...html.matchAll(/<script>([\s\S]*?)<\/script>/g)]
@@ -64,5 +65,5 @@ const config = {
 };
 writeFileSync(resolve(stage,'manifest.json'),JSON.stringify({hostname,assets},null,2)+'\n');
 writeFileSync(resolve(stage,'wrangler.json'),JSON.stringify(config,null,2)+'\n');
-console.log({articles:docs.length,images:images.size,bilingual:plates.length,videoLinks:blocks.filter(b=>b.type==='video').length,
+console.log({articles:docs.length,images:images.size,htmlFigures:translated.length,videoLinks:blocks.filter(b=>b.type==='video').length,
   totalBytes:Object.values(assets).reduce((n,f)=>n+f.size,0)});

@@ -41,8 +41,10 @@
   const normalize = s => s.toLowerCase().normalize('NFKC').replace(/\s+/g, ' ').trim();
   const say = text => {
     clearTimeout(notifyTimer);
-    $('#feedback').textContent = text;
-    notifyTimer = setTimeout(() => $('#feedback').textContent = '', 1800);
+    const output = viewer.open ? $('.viewer-status',viewer) : $('#feedback');
+    $('#feedback').textContent = $('.viewer-status',viewer).textContent = '';
+    output.textContent = text;
+    notifyTimer = setTimeout(() => output.textContent = '', 2000);
   };
 
   function updateSaved() {
@@ -61,7 +63,8 @@
   const searchable = entries.map(entry => {
     const story = stories.get(entry.dataset.entry);
     const fragments = [$('.entry-text',entry),$('.author',entry),$('time', entry),$('.kind',entry),
-      ...$$('.body .unit .en, .body .unit .zh, .body .literal, .body dt, .body dd, .body .translation summary',story)];
+      ...$$('.body .unit .en, .body .unit .zh, .body .literal, .body dt, .body dd, .body .translation summary',story),
+      ...$$('.illustration .ink > [lang], .illustration .ink.keep',story)];
     return {entry, story, rows:fragments.map(el => {
       const text = ($('.linknotes',el) ? el.firstChild.nodeValue : el.textContent).replace(/\s+/g,' ').trim();
       return {el, id:el.closest('.unit')?.id, text, norm:normalize(text)};
@@ -232,7 +235,13 @@
           mode = 'both'; typographySettings(false);
         }
         const fromResume = !$('.resume').hidden && $('.resume a').hash === location.hash && !match;
-        const row = details && (match.closest('dl > div') || match);
+        const ink = match?.closest('.ink');
+        if (ink) {
+          selectImage(target, 'text');
+          // The line may be inside a horizontally scrollable chart or table.
+          ink.scrollIntoView({block:'nearest',inline:'center'});
+        }
+        const row = ink || (details && (match.closest('dl > div') || match));
         if (row) window.scrollBy(0, row.getBoundingClientRect().top - headerGap());
         else place(fromResume ? positions[next.id] : {id:target.id});
         if (!fromResume) flash(target,row);
@@ -246,75 +255,104 @@
     onScroll();
   }
 
-  // Only one bitmap is mounted per figure. Keep the modal's temporary choice independent
-  // of the article so comparing a tall image with the original cannot move the reader.
+  // Article and modal keep separate choices. The reading surface is never a
+  // button, so selecting or copying a sentence cannot trigger zoom.
   function selectImage(container, version) {
-    const group = $('.figure-tools',container);
+    const original = version === 'original';
+    const layout = $('.illustration',container);
     const img = $('img',container);
-    const choice = $('[data-image="'+version+'"]',group);
-    const src = choice.dataset.original || $('.save-image',group).getAttribute('href');
-    const [width,height] = choice.dataset.size.split(',');
-    for(const el of $$('[data-image]',group))el.setAttribute('aria-pressed',String(el===choice));
-    img.width = Number(width);
-    img.height = Number(height);
-    if(img.getAttribute('src')!==src) img.setAttribute('src',src);
-    if(container===viewer) resetZoom();
+    for (const el of $$('[data-image]', container)) {
+      el.setAttribute('aria-pressed', String(el.dataset.image === version));
+    }
+    layout.hidden = original;
+    ($('.zoom',container) || img).hidden = !original;
+    if (original && !img.hasAttribute('src')) img.src = $('[data-original]',container).dataset.original;
+    if (container === viewer) resetZoom();
   }
   function syncFigures(story) {
-    if(story.dataset.imageMode===mode)return;
-    story.dataset.imageMode=mode;
-    for(const group of $$('.figure-tools',story)){
-      selectImage(group.closest('figure'), mode==='en'?'original':'bilingual');
+    if (story.dataset.imageMode === mode) return;
+    story.dataset.imageMode = mode;
+    for (const el of $$('.illustration',story)) {
+      const fig = el.closest('figure');
+      selectImage(fig,'text');
     }
   }
   function setZoom(expanded) {
     viewer.classList.toggle('expanded',expanded);
-    const plate = viewer.classList.contains('plate-view');
+    const typography = viewer.classList.contains('text-view');
     $('[data-action=zoom]').textContent = expanded
-      ? (plate?'适应宽度':'适应窗口')
-      : (plate && window.innerWidth<=700?'放大阅读':'原始尺寸');
+      ? (typography?'适应宽度':'适应窗口')
+      : (typography?'放大阅读':'原始尺寸');
   }
   function resetZoom() {
-    const plate=!!$('[data-image="bilingual"][aria-pressed=true]',viewer);
-    $('.save-tip',viewer).hidden=true;
-    viewer.classList.toggle('plate-view',plate);
-    setZoom(plate && window.innerWidth<=700);
+    viewer.classList.toggle('text-view',!!$('.illustration:not([hidden])',viewer));
+    setZoom(false);
     $('.stage',viewer).scrollTo(0,0);
   }
   function toggleZoom(event) {
-    const stage=$('.stage',viewer);
-    const img=$('img',stage);
-    const before=img.getBoundingClientRect();
-    const point=event?.target===img;
-    const top=stage.getBoundingClientRect().top;
-    const x=point ? (event.clientX-before.left)/before.width : 0;
-    const y=point ? (event.clientY-before.top)/before.height : stage.scrollTop/Math.max(1,before.height);
+    const stage = $('.stage',viewer);
+    const item = $('.illustration:not([hidden])',stage) || $('img',stage);
+    const before = item.getBoundingClientRect();
+    const point = event?.target === item;
+    const top = stage.getBoundingClientRect().top;
+    const x = point ? (event.clientX-before.left)/before.width : 0;
+    const y = point ? (event.clientY-before.top)/before.height : stage.scrollTop/Math.max(1,before.height);
     setZoom(!viewer.classList.contains('expanded'));
-    stage.scrollTo(point ? img.offsetWidth*x-event.clientX : 0,
-      img.offsetHeight*y-(point ? event.clientY-top : 0));
+    stage.scrollTo(point ? item.offsetWidth*x-event.clientX : 0,
+      item.offsetHeight*y-(point ? event.clientY-top : 0));
   }
   function showFigure(button) {
-    const fig=button.closest('figure');
-    const tools=$('.figure-tools',fig);
-    const img=$('img',fig);
-    const full=$('.stage img',viewer);
-    const options=tools?.cloneNode(true);
+    const fig = button.closest('figure');
+    const options = $('.figure-tools',fig)?.cloneNode(true);
     options?.querySelector('.open-image')?.remove();
+    const layout = $('.illustration',fig)?.cloneNode(true);
+    const img = $('.zoom img',fig).cloneNode();
+    img.hidden = !!layout && !layout.hidden;
+    img.loading = 'eager';
+    img.removeAttribute('width');
+    img.removeAttribute('height');
     $('.viewer-options',viewer).replaceChildren(...(options?[options]:[]));
-    full.alt=img.alt;
-    full.src=img.src;
-    full.removeAttribute('width');
-    full.removeAttribute('height');
-    $('.viewer-title',viewer).textContent=img.alt;
+    $('.stage',viewer).replaceChildren(...(layout?[layout,img]:[img]));
+    $('.viewer-title',viewer).textContent = img.alt;
     viewer.showModal();
     resetZoom();
   }
-  // Some browsers navigate away instead of honoring download for adjacent file:
-  // URLs. Open a full-quality PNG in place so the reader keeps their position.
-  function localSave(link) {
-    if (!viewer.contains(link)) showFigure(link);
-    selectImage(viewer,'bilingual');
-    $('.save-tip',viewer).hidden=false;
+
+  // Use explicit language tags, not innerText, so the result does not depend
+  // on wrapping, CSS visibility, or the presence of the original-image tab.
+  function figureText(layout) {
+    const words = (node,glue) => {
+      if (node.classList.contains('keep')) return node.textContent;
+      return Array.from(node.children)
+        .filter(el => mode === 'both' || el.lang.startsWith(mode))
+        .map(el=>el.textContent).join(glue);
+    };
+    const cell = el => $$('.ink',el).map(item=>words(item,' / ')).join(' ').replace(/\s+/g,' ').trim();
+    const lines = [];
+    for (const el of $$('tr,.ink',layout)) {
+      if (el.tagName === 'TR') lines.push(Array.from(el.cells,cell).join('\t'));
+      else if (!el.closest('tr')) lines.push(words(el,'\n'));
+    }
+    return lines.filter(Boolean).join('\n');
+  }
+  async function exportFigure(button) {
+    const fig = button.closest('figure,dialog');
+    const layout = $('.illustration',fig);
+    button.disabled = true;
+    try {
+      const blob = await renderFigurePng(layout,$('#illustration-styles').textContent);
+      const url = URL.createObjectURL(blob);
+      const link = document.createElement('a');
+      link.download = button.dataset.filename;
+      link.href = url;
+      link.click();
+      setTimeout(()=>URL.revokeObjectURL(url),30000);
+      say('已生成双语 PNG');
+    } catch {
+      say('此浏览器无法导出 PNG，可复制文字或打印为 PDF');
+    } finally {
+      button.disabled = false;
+    }
   }
   function showChapters() {
     const nav = $('.toc nav', current);
@@ -327,7 +365,7 @@
     outline.showModal();
     list.scrollTop = here ? here.offsetTop - list.clientHeight/3 : 0;
   }
-  async function copyPrompt(button) {
+  function copyPrompt(button) {
     const lang = button.dataset.copy;
     const selector = lang === 'literal' ? '.literal' : '.'+lang+',.literal';
     const text = $$('.unit',button.closest('.prompt-set')).map(el => {
@@ -335,9 +373,12 @@
       $('.linknotes',part)?.remove();
       return part.textContent;
     }).join('\n\n');
+    return copyText(text, {en:'已复制英文提示词', zh:'已复制中文提示词', literal:'已复制原文'}[lang]);
+  }
+  async function copyText(text, message) {
     try {
       await navigator.clipboard.writeText(text);
-      say({en:'已复制英文提示词', zh:'已复制中文提示词', literal:'已复制原文'}[lang]);
+      say(message);
     } catch {
       const field = $('textarea',manual);
       field.value = text;
@@ -374,12 +415,6 @@
     if (e.target === outline || e.target === manual) { e.target.close(); return; }
     if (e.target.closest('#viewer .stage img')) { toggleZoom(e); return; }
     if (e.target === $('.stage',viewer)) { viewer.close(); return; }
-    const save=e.target.closest('.save-image');
-    if (save?.protocol==='file:' && !e.metaKey && !e.ctrlKey && !e.shiftKey && !e.altKey) {
-      e.preventDefault();
-      localSave(save);
-      return;
-    }
     const a = e.target.closest('a[href^="#"]');
     if (a && !e.metaKey && !e.ctrlKey && !e.shiftKey && !e.altKey) {
       e.preventDefault();
@@ -392,6 +427,11 @@
     const b = e.target.closest('button');
     if (!b) return;
     if (b.hasAttribute('data-copy')) copyPrompt(b);
+    else if (b.matches('.copy-figure')) {
+      copyText(figureText($('.illustration',b.closest('figure,dialog'))),'已复制图中文字');
+    } else if (b.matches('.copy-code')) {
+      copyText($('code',b.closest('.ink-snippet')).textContent,'已复制代码');
+    } else if (b.matches('.save-image')) exportFigure(b);
     else if (b.hasAttribute('data-image')) selectImage(b.closest('figure,dialog'),b.dataset.image);
     else if (b.matches('.zoom,.open-image')) showFigure(b);
     else if (b.hasAttribute('data-save')) {
@@ -458,7 +498,8 @@
   input.addEventListener('input', filterEntries);
   viewer.addEventListener('close', () => {
     if(viewer.open)return;
-    $('.stage img',viewer).removeAttribute('src');
+    $('.stage',viewer).replaceChildren();
+    $('.viewer-status',viewer).textContent = '';
     $('.viewer-options',viewer).replaceChildren();
   });
   document.addEventListener('toggle', onScroll, true);

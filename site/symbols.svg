@@ -15,4 +15,5 @@
   <symbol viewBox="0 0 24 24" id="plus"><path d="M5 12h14M12 5v14"/></symbol>
   <symbol viewBox="0 0 24 24" id="check"><path d="m4 13 5 5L20 6"/></symbol>
   <symbol viewBox="0 0 24 24" id="download"><path d="M12 3v12m-5-5 5 5 5-5M4 15v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4"/></symbol>
+  <symbol viewBox="0 0 24 24" id="copy"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M15 5V4a1 1 0 0 0-1-1H5a2 2 0 0 0-2 2v10a1 1 0 0 0 1 1h1"/></symbol>
 </svg>

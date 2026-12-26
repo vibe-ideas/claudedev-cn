@@ -1,7 +1,5 @@
 * text=auto eol=lf
 index.html linguist-generated
-assets/bilingual/** linguist-generated
-figures/manifest.json linguist-generated
 *.jpg binary
 *.jpeg binary
 *.png binary

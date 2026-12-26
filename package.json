@@ -15,13 +15,12 @@
   "scripts": {
     "build": "node build.mjs --complete",
     "build:portable": "node build.mjs --complete --portable",
-    "figures": "node figures/build.mjs",
+    "previews": "node site/illustrations/previews.mjs",
     "test": "node --test --test-concurrency=1 test/portable.mjs test/reader.cjs",
     "build:cloudflare": "npm run build && node cloudflare/prepare.mjs",
     "test:cloudflare": "node test/cloudflare.mjs"
   },
   "devDependencies": {
-    "@napi-rs/canvas": "0.1.80",
     "jsdom": "24.1.3",
     "sharp": "0.34.5"
   }

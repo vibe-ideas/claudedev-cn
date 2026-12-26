@@ -1,0 +1,104 @@
+.illustration .tty {
+  --tty-dim: #b2b0aa; background: #1b1b19; color: #e3e1d8; padding: 2.25cqw;
+  font: max(1.54cqw,14px)/1.42 var(--art-mono); font-variant-ligatures: none;
+}
+.tty > * + * { margin-top: 1.1em }
+.tty .tty-dim,.tty-section,.tty-tree,.tty-info { color: var(--tty-dim) }
+.tty .tty-dim + .ink,.tty .tty-step + .tty-step,.tty-tree .ink + .ink { margin-top: .52em }
+.tty-prompt { background: #383838; color: #fff; padding: .18em .6em .18em 1.32em }
+.tty-prompt:before,.tty-input:before { content: '❯'; float: left; margin-left: -1.1em; color: #bababa }
+.tty-command,.tty-reply,.tty-bash,.tty-auto { position: relative; margin-left: 1.25em }
+.tty-command:before,.tty-reply:before,.tty-bash:before,.tty-auto:before { content: '●'; position: absolute; left: -1.17em; color: #62c470 }
+.tty-reply:before { color: white }
+.tty-operation > .ink:not(.tty-command) { margin: .2em 0 .2em 2.6em }
+.tty-operation > .ink:nth-child(2):before { content: '└'; float: left; margin-left: -1.45em; color: #aaa }
+.tty-bash { display: flex; align-items: center; gap: .5em }
+.tty-bash > .ink { font-weight: 650; flex: none }
+.tty-bash .ink-snippet { flex: 1; display: flex; align-items: center; background: transparent; padding: 0; gap: .48em }
+.tty-bash .ink-snippet .copy-code { order: 1; flex: none; margin: 0 0 0 auto; color: #ccc; padding: .24em .44em }
+.tty-key,.tty-waiting > .ink:first-child { color: #b9c2ff }
+.tty-sequence { padding-left: 1.12em }
+.tty-step { display: grid; grid-template-columns: 7.7em 1fr; gap: .42em }
+.tty-yellow,.tty-auto { color: #ffd643 }
+.tty-auto:before { content: '▸'; color: inherit }
+.tty-input { border-block: 1px solid #888; padding: .63em .3em .63em 1.25em; margin-top: 2.1em }
+.tty-cursor { width: .68em }
+.tty-welcome,.tty-change,.tty-actions,.tty-header,.tty-steps,.tty-weather,.tty-reminder { display: flex; align-items: center; gap: 1em }
+.tty-crab { position: relative; flex: none; width: 4.3em; height: 3.3em; margin: 0 .78em; background: #d97755; clip-path: polygon(10% 0,90% 0,90% 36%,100% 36%,100% 56%,90% 56%,90% 78%,84% 78%,84% 100%,78% 100%,78% 78%,73% 78%,73% 100%,67% 100%,67% 78%,32% 78%,32% 100%,26% 100%,26% 78%,21% 78%,21% 100%,15% 100%,15% 78%,10% 78%,10% 56%,0 56%,0 36%,10% 36%) }
+.tty-crab i { position: absolute; background: #111; left: 24%; top: 20%; width: 5%; height: 20% }
+.tty-crab i + i { left: auto; right: 24% }
+.tty-section { padding-left: 1.18em }
+.tty-section > .ink,.tty-action { color: #f1efe9 }
+.tty-task { display: grid; grid-template-columns: 24% 1fr 5.12em; align-items: start; gap: .8em; margin-top: .48em }
+.tty-task > .ink:first-child { padding-left: 1.12em }
+.tty-task > .ink:first-child:before { content: '✳'; float: left; margin-left: -1.12em }
+.tty-task > .ink:last-child { text-align: right }
+.tty .tty-task .ink { margin-top: 0 }
+.tty-review > .ink:first-child:before,.tty-waiting > .ink:first-child:before { color: #ffc421 }
+.tty-done > .ink:first-child:before { color: #55c160 }
+.tty-tree { margin: .35em 0 .35em 2em; border-left: 1px solid #aaa; padding-left: 1em; color: #ebe9e0 }
+.tty-tree .ink:before { content: '─'; float: left; margin-left: -1.05em; color: #aaa }
+.tty-weather,.tty-actions,.tty-change { flex-wrap: wrap; gap: .62em 1.4em }
+.tty-weather { margin-top: .52em }
+.tty-aqua,.tty-spark { color: #35c6dc }
+.tty .tty-weather .ink,.tty .tty-change .ink { margin-top: 0 }
+.illustration .tty-mod { background: #18181b; color: #ddd; --tty-dim: #b7b7b8; padding-top: 0 }
+.tty-header { margin: 0 -2.25cqw 2em; background: #27282b; padding: .62em .86em; color: #c0c0c3; font-size: .94em }
+.tty-header .ink { text-align: center; flex: 1 }
+.tty-radius .tty-status { margin-bottom: 6em }
+.tty-radius .tty-header { margin-bottom: 5em }
+.tty-radius .tty-status .tty-dim { padding-left: 1.28em }
+.tty-alert { border: 1px solid #ffda41; padding: .68em 1.12em; margin-top: .44em }
+.tty-alert .tty-yellow,.tty-danger { font-weight: 680 }
+.tty-alert .tty-change,.tty-changed,.tty-actions { margin-block: .72em }
+.tty-danger { color: #fe82a1 }
+.tty-changed { padding-left: 1.1em }
+.tty-diff .ink-snippet { background: none; padding: .18em 0 }
+.tty-diff .ink-snippet .copy-code { margin: 0 0 .36em auto }
+.tty-diff .tty-edit > .tty-dim { margin-left: 2.56em }
+.tty-diff .tty-edit .ink-snippet { margin-left: 2.55em }
+.tty-diff .ink-snippet code { line-height: 1.33 }
+.tty-diff .ink-snippet code span { box-decoration-break: clone; -webkit-box-decoration-break: clone }
+.tty-diff .syntax-del { background: #680000; color: #ffd4d4 }
+.tty-diff .syntax-ins { background: #005900; color: #f0fff1 }
+.tty-replay { padding: 1.18em; border: 1px solid #bbb }
+.tty-frame { padding: .85em; border: 1px solid #e667c1 }
+.tty-frame .tty-change { justify-content: space-between }
+.tty-steps { gap: .7em; margin-block: .5em; color: #bbb }
+.tty-pink { color: #f27bce }
+.tty-frame .syntax-ins { background: none; color: #6fcd96 }
+.tty-frame .syntax-del { background: none; color: #f57b9b }
+.tty-next,.tty-active { background: #ddd; color: #18181b; padding-inline: .48em }
+.tty-active { background: #3cc3d8 }
+.illustration .remctl-window { background: radial-gradient(circle at top left,#215cca,transparent 46%),radial-gradient(circle at 100% 6%,#6f38c5,transparent 42%),radial-gradient(circle at bottom right,#a8395d,transparent 43%),radial-gradient(circle at bottom left,#7e4b11,transparent 32%),#181a37; padding: 5cqw 6cqw; font-size: max(1.5cqw,14px) }
+.remctl { border-radius: .86em; overflow: hidden; background: #292d38; box-shadow: 0 .95em 2em #0005; color: #f9f8f6; --tty-dim: #c1c4cc }
+.remctl .tty-header { margin: 0 }
+.remctl .tty-header .ink { text-align: left }
+.remctl-body { padding: 1em }
+.remctl-logo { background: linear-gradient(#8dbf58 20%,#ffbe45 20% 40%,#de8647 40% 60%,#d95159 60% 80%,#9f58a3 80%); width: fit-content; margin-block: .34em; font: 950 3.7em/1 var(--art-mono); letter-spacing: .05em; background-clip: text; color: transparent }
+.tty-commands { display: grid; grid-auto-flow: column; grid-template-rows: repeat(8,auto); grid-template-columns: 1fr 1fr; gap: .54em 1.32em }
+.tty-entry { display: grid; grid-template-columns: 44% 1fr; gap: .35em }
+.tty-info { margin-block: 1.7em }
+.tty-due { margin: 1.52em 0 .42em; font-weight: 650 }
+.tty-due:first-child { color: #f09b65 }
+.tty-reminder { align-items: start; gap: .52em; margin-block: .43em }
+.tty-reminder:before { content: '[ ]'; color: #afb2b9; white-space: pre }
+.tty-number { color: #87cdfa; flex: none }
+.tty-reminder:nth-child(3n) .tty-number { color: #ef9a62 }
+.tty-reminder.daily .tty-number { color: #f67da0 }
+.tty-reminder > .tty-dim { margin-left: auto; text-align: right }
+@container illustration (max-width: 740px) {
+  .tty-commands { grid-template-columns: 1fr; grid-template-rows: none; grid-auto-flow: row; gap: .75em }
+  .tty-reminder { flex-wrap: wrap; gap: .24em .56em; margin-bottom: 1em }
+  .tty-reminder > .tty-dim { text-align: left; margin: 0 }
+  .tty-reminder:before { display: none }
+  .tty .tty-bash { display: block }
+  .tty-radius .tty-header,.tty-radius .tty-status { margin-bottom: 2em }
+  .illustration .remctl-window { padding: 2cqw }
+  .tty-diff .tty-edit .ink-snippet,.tty-diff .tty-edit > .tty-dim { margin-left: .55em }
+  .tty-section { padding-left: .52em }
+  .tty-task { grid-template-columns: 1fr 5em; gap: .26em .7em; margin-block: .75em }
+  .tty-task > .ink:nth-child(2) { grid-column: 1/3; grid-row: 2; margin-left: 1.12em }
+  .tty-replay,.tty-frame { padding: .66em }
+}
+.tty .ink,.tty .ink > span,.tty .ink-snippet pre code { white-space: break-spaces }

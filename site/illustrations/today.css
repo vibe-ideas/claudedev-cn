@@ -1,0 +1,63 @@
+.illustration .today { background: #f9f9f9; padding: 2.7cqw; font-size: max(1.43cqw,14px); line-height: 1.38 }
+.today-window { border-radius: 1em; background: #fff; box-shadow: 0 1em 2.8em #0002; border: 1px solid #ddd; overflow: hidden }
+.today-project { display: grid; grid-template-columns: 1.45fr 1fr }
+.today-column { display: flex; flex-direction: column }
+.today-column + .today-column { border-left: 1px solid #ddd }
+.today-top,.today-reply { display: flex; align-items: center; gap: 1em; padding: .7em 1em; border-bottom: 1px solid #ddd }
+.today-top { min-height: 4.75em }
+.today-tab { box-shadow: 0 .1em .4em #0002; padding: .28em .8em; border-radius: .58em; color: #1d6cc3 }
+.today-body { padding: 1em }
+.today-body > .ink { margin-bottom: 1em }
+.today-body .today-badge,.today-wait,.today-button { border-radius: 2em; padding: .28em .9em; width: fit-content }
+.today-badge { background: #227cda; color: white; margin-inline: auto }
+.today-wait { background: #fcf5e4; color: #775415; border: 1px solid #e9d8b3 }
+.today-heading { font-weight: 600; font-size: 1.22em }
+.today-changes tr > * { padding: .58em .32em }
+.today-changes tr > :first-child { width: 7% }
+.today-changes tr > :nth-child(2) { width: 49% }
+.today-changes tr:last-child > * { border: 0 }
+.change-refs { display: flex; flex-wrap: wrap; gap: .2em .54em }
+.change-ref { text-decoration: underline; text-underline-offset: .2em; text-decoration-color: #bbb }
+.change-ref:before { content: '⑂'; color: #3c9345; padding-right: .2em }
+.today-done,.today-step,.today-outputs { color: #606060 }
+.today-done:before { content: '›'; float: left; margin-right: .6em }
+.today-step { padding-left: 1.4em }
+.today-step:before { content: '◉'; float: left; margin-left: -1.4em }
+.today-step.todo:before { content: '○' }
+.today-card { padding: .8em; margin: 0 0 1em 1.4em; border-radius: .72em; border: 1px solid #ddd }
+.today-button { color: #fff; background: #191919; margin-top: .66em; border-radius: .55em }
+.today-outputs { background: #f4f4f4; border-radius: .6em; margin: auto .8em .75em; padding: .6em }
+.today-outputs .ink + .ink { background: #fff; padding: .3em .58em }
+.today-reply { margin: auto .8em .6em; border: 1px solid #ddd; border-radius: .82em; padding: .6em; color: #616161 }
+.today-outputs + .today-reply { margin-top: 0 }
+.today-reply .app-audio { margin-left: auto }
+.today-model { margin: 0 .96em .66em auto; text-align: right }
+.illustration .cloud-menu { font-size: clamp(16px,3.65cqw,34px); background: linear-gradient(#fff 4%,#d8d8d8 4%,#f8f8f8 4.5%,white 20%); padding: 7cqw 8cqw; line-height: 1.18 }
+.cloud-options { background: white; margin-top: 1.6cqw; padding: .74em 1.14em; border-radius: 1.02em; box-shadow: 0 .4em 1.5em #0002,0 0 0 1px #0002 }
+.cloud-toggle,.cloud-option { display: flex; align-items: center; gap: .6em }
+.cloud-toggle { padding: .36em .66em; width: fit-content; background: #ddd; border-radius: .55em }
+.cloud-option { margin-top: .8em }
+.cloud-menu .ink-art { width: 1.2em; flex: none }
+.cloud-title,.cloud-caret,.cloud-hint { color: #646464 }
+.cloud-title,.cloud-hint { font-size: .91em }
+.cloud-check,.cloud-option .cloud-caret,.cloud-hint,.shell-tab { margin-left: auto }
+.cloud-check { color: #187aff }
+.cloud-hint { max-width: 53% }
+.illustration .verify { padding: 4cqw 6cqw 6cqw; font-size: max(2.08cqw,14px) }
+.verify .today-top { min-height: auto; padding: .48em .9em; font-weight: bold; font-size: .84em; color: #4a4a4a }
+.verify-shell { padding: .46em .72em; font: 1em/1.3 var(--art-mono) }
+.verify-command:before { content: 'cli $ '; color: #555 }
+.verify-shell .ink-snippet { padding: .25em 0; background: transparent }
+.verify-shell .ink-snippet pre code { line-height: 1.3 }
+.verify-prompt { margin-top: .8em }
+.verify-notes { border-top: 1px solid #ddd; padding: .8em 1em; color: #373737; background: #fafafa; font-size: max(.88em,14px) }
+.verify-notes .translation-note + .translation-note { margin-top: .4em }
+[data-mode=en] .verify-notes { display: none }
+@container illustration (max-width: 760px) {
+  .today-project { grid-template-columns: 1fr }
+  .today-column + .today-column { border-left: 0; border-top: .6em solid #f2f2f2 }
+  .today-top { gap: .6em }
+  .today-top .app-navigation,.today-top .app-more { display: none }
+  .today-changes tr > :first-child { width: 9% }
+  .illustration .verify { padding: 2cqw }
+}

@@ -7,7 +7,6 @@
 .npmrc
 *.log
 cloudflare/*.local.json
-assets/bilingual/**/*.png.new
 Claude译读-离线版.html
 node_modules/
 .DS_Store

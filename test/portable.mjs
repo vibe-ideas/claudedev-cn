@@ -4,8 +4,9 @@ import { resolve } from 'node:path';
 import { test } from 'node:test';
 import { root, read, loadCollection } from '../site/collection.mjs';
 import { portablePage } from '../site/portable.mjs';
+import { previewPath } from '../site/figures.mjs';
 
-test('单文件版内嵌全部原图、封面和下载文件，按原文顺序逐字节核对',()=>{
+test('单文件版内嵌全部原图、封面和 HTML 图文，按原文顺序逐字节核对',()=>{
   const docs=loadCollection();
   const page=portablePage(read('index.html'),docs);
   assert(!/\b(?:href|src|data-original)="assets\//.test(page));
@@ -16,8 +17,7 @@ test('单文件版内嵌全部原图、封面和下载文件，按原文顺序�
     if(b.poster) expected.push(['src',b.poster]);
     if(b.type!=='figure') continue;
     if(b.rows?.length) {
-      const png=b.file.replace('assets/','assets/bilingual/').replace(/\.\w+$/,'.png');
-      expected.push(['data-original',b.file],['href',png]);
+      expected.push(['data-original',b.file]);
     } else {
       expected.push(['src',b.file]);
     }
@@ -33,5 +33,24 @@ test('单文件版内嵌全部原图、封面和下载文件，按原文顺序�
     seen.add(path);
   }
   assert.equal(index,expected.length);
-  assert.equal(seen.size,280);
+  assert.equal(seen.size,157);
+  assert.equal((page.match(/class="illustration" data-layout=/g)||[]).length,123);
+  assert.equal((page.match(/class="save-image" data-filename=/g)||[]).length,123);
+  assert(!page.includes('assets/bilingual/'));
+});
+
+test('图文版的散点、插画和游戏场景使用本地内嵌的底图，切换原图仍可查看原始分辨率',()=>{
+  const html=read('index.html');
+  const bg=[
+    ...['dots','planets','leverage'].map(name=>previewPath('assets/software-singularity/'+name+'.png')),
+    ...['02','04','07','11'].map(n=>'assets/building-apps/figure-'+n+'.jpg')
+  ];
+  const matches=[...html.matchAll(/ style="--art:url\(data:image\/(\w+);base64,([A-Za-z0-9+/=]+)\)"/g)];
+  assert.equal(matches.length,bg.length);
+  for(const [index,path] of bg.entries()){
+    const [,type,encoded]=matches[index];
+    assert.equal(type,path.endsWith('.webp')?'webp':'jpeg',path);
+    assert(Buffer.from(encoded,'base64').equals(readFileSync(resolve(root,path))),path);
+  }
+  assert(!/url\(['"]?(?:assets\/|https?:)/.test(html));
 });

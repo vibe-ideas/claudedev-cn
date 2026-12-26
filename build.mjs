@@ -1,13 +1,12 @@
 import { writeFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { loadCollection, sources, root, read } from './site/collection.mjs';
-import { attachPlates } from './site/figures.mjs';
+import { styles } from './site/illustrations/index.mjs';
 import { portablePage } from './site/portable.mjs';
 import { renderArticle, esc, icon, bookmark, serial, dateLabel, external } from './site/article.mjs';
 import { plate, brand } from './site/art.mjs';
 
 const docs = loadCollection();
-attachPlates(docs);
 const bySlug = new Map(docs.map(doc => [doc.slug,doc]));
 // The newest translation is appended so existing numbers and reading links stay stable.
 const featured = docs.at(-1);
@@ -40,6 +39,7 @@ const html = `<!DOCTYPE html>
 <title>Claude 译读 · 中英双语文库</title>
 <link rel="icon" href="data:image/svg+xml,${encodeURIComponent(brand.replace('<svg ','<svg xmlns="http://www.w3.org/2000/svg" ').replaceAll('currentColor','#d34e28'))}">
 <style>${read('site/style.css')}</style>
+<style id="illustration-styles">${styles.map(name=>read('site/illustrations/'+name+'.css')).join('\n')}</style>
 <script>document.documentElement.classList.add('js');try{const theme=localStorage.getItem('yidu:theme'); if(theme) document.documentElement.dataset.theme=theme;}catch{}</script>
 </head>
 <body>
@@ -106,17 +106,18 @@ ${read('site/symbols.svg')}
   <nav></nav>
 </dialog>
 <dialog id="manual-copy" class="popup" aria-labelledby="copy-label">
-  <header><b id="copy-label">请手动复制选中的提示词</b>${button('close','关闭','dismiss')}</header>
-  <textarea readonly aria-label="提示词"></textarea>
+  <header><b id="copy-label">请手动复制选中的文字</b>${button('close','关闭','dismiss')}</header>
+  <textarea readonly aria-label="待复制的文字"></textarea>
 </dialog>
 <dialog id="viewer" aria-label="查看插图">
   <div class="viewer-tools"><span class="viewer-title"></span><div class="viewer-options"></div>
     <button data-action="zoom">原始尺寸</button>${button('close','关闭图片','close')}</div>
-  <div class="save-tip" role="status" hidden>右键或长按下方双语图，选择「图片另存为」即可保存 PNG。</div>
-  <div class="stage"><img alt=""></div>
+  <div class="viewer-status" role="status" aria-live="polite"></div>
+  <div class="stage"></div>
 </dialog>
 <div role="status" id="feedback" aria-live="polite"></div>
-<script>${read('site/app.js')}</script>
+<script>${read('site/export.js')}
+${read('site/app.js')}</script>
 </body>
 </html>
 `;

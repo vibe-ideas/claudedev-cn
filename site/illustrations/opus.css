@@ -1,0 +1,40 @@
+.illustration .opus-chart { padding: 1.5cqw; background: #faf9f6; font-size: max(2.05cqw,14px) }
+.opus-frame { border: 1px solid var(--ink-rule) }
+.opus-key { display: grid; grid-template-columns: auto 1fr; gap: 2.5cqw; align-items: baseline; padding: 2cqw 2.6cqw; font-size: 1.05em; line-height: 1.55; color: #63635d; border-top: 1px solid var(--ink-rule) }
+.opus-key .keep,.accuracy-axis,.link-model { font: max(.82em,12px) var(--art-mono); color: #363735 }
+.opus-frame .chess { padding: 2cqw 2.5cqw 3cqw }
+.chess tr > * { padding: .38em .55em; vertical-align: middle }
+.chess tr > :first-child { width: 49% }
+.chess tr > :not(:first-child) { text-align: center }
+.chess thead th { font-size: .9em; color: #494943; border-color: #d9d9d6; font-weight: normal }
+.chess tbody td { font-size: 2.3em; font-weight: 500 }
+.chess tbody td:nth-child(2) { color: #bc5e39 }
+.chess tbody tr:last-child > * { border: none }
+.accuracy { padding: 3cqw }
+.accuracy-row { display: grid; grid-template-columns: 15% 1fr; align-items: center; padding-bottom: 2.4cqw; font-size: .96em }
+.accuracy-row > .keep { font-weight: 560 }
+.accuracy-bar { display: flex; gap: 1.2cqw; align-items: center }
+.accuracy-bar i { background: #b46545; height: 1.4em }
+.accuracy-row + .accuracy-row i { background: #918f88 }
+.accuracy-axis { margin-left: 15%; border-top: 1px solid var(--ink-rule); display: flex; justify-content: space-between; padding: 1cqw 0 0 }
+.thousand { display: grid; grid-template-columns: repeat(2,1fr); gap: 5cqw; padding: 2cqw }
+.link-plot { --square: #444542 }
+.link-plot:nth-child(2) { --square: #bf6238 }
+.link-model { text-transform: uppercase; letter-spacing: .06em }
+.link-squares { aspect-ratio: 40/25; margin: 1.4cqw 0; background: linear-gradient(to right,var(--cream) 14%,transparent 14%) left top / 2.5% 100%, linear-gradient(to bottom,var(--cream) 14%,transparent 14%) left top / 100% 4%, var(--square) }
+.link-time { font: 2.15em var(--art-mono); color: var(--square) }
+.link-runs,.run-dots { display: flex; align-items: center }
+.link-runs { gap: .7em; margin-top: .7em }
+.run-dots { gap: .32em }
+.run-dots i { border: 1px solid; width: .53em; height: .53em; border-radius: 50% }
+.run-dots .hit { color: #bf6238; background: currentColor }
+@container illustration (max-width:540px) {
+  .link-runs { flex-direction: column; align-items: start }
+  .link-time { font-size: 1.65em }
+  .accuracy-row { grid-template-columns: 5em 1fr }
+  .accuracy-axis { margin-left: 6em }
+  .opus-key { grid-template-columns: 1fr; padding: 1em }
+  .chess tr > :first-child { width: 37% }
+  .chess tr > * { padding: .4em .12em }
+  .chess tbody td { font-size: 1.56em }
+}

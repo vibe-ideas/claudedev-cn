@@ -1,0 +1,45 @@
+.illustration :is(.scatter,.cosmos,.leverage) { padding: 0; background: #fff; font-family: var(--art-serif); text-align: center }
+.scatter-window { overflow-x: auto; scrollbar-width: thin; scrollbar-color: #8b898578 transparent }
+.scatter-plot { position: relative; min-width: 910px; height: 37.7em; font: max(13px,1.4285714cqw)/1 var(--art-serif); color: #292724 }
+.dot-field { position: absolute; left: 7.714286%; width: 90.285714%; top: 0 }
+.scatter-cue { position: absolute; display: grid; align-items: center; justify-content: center; background: white; white-space: nowrap }
+.scatter-cue .ink { background: #fff; white-space: nowrap; width: max-content; padding: .04em .06em; letter-spacing: -.024em }
+.scatter-cue.focus { color: #111 }
+.scatter-cue.focus .ink { font-size: 1.13em }
+.scatter-cue.focus .ink > span { line-height: 1; white-space: nowrap }
+[data-mode=both] .scatter-cue.focus .ink > [lang="zh-CN"] { font-size: .91em; margin-top: .06em }
+[data-mode=both] .scatter-cue.focus .ink { color: inherit; font-size: 1em }
+[data-mode=both] .scatter-cue.focus:nth-last-child(27) .ink { transform: translateY(-.83em) }
+[data-mode=both] .scatter-cue.focus:nth-last-child(26) .ink { transform: translateY(-.12em) }
+[data-mode=both] .scatter-cue.focus:last-child .ink { transform: translateY(-.74em) }
+.scatter-tick,.scatter-year,.scatter-axis,.scatter-caption { position: absolute; color: #595750 }
+.scatter-tick { right: 92.8%; transform: translateY(-50%) }
+.scatter-tick .ink,.scatter-year .ink { font-size: .94em }
+.scatter-year { top: 33.8em; transform: translateX(-50%) }
+.scatter-axis { top: 46%; left: 1.9%; transform: translate(-50%,-50%) rotate(-90deg); width: max-content }
+.scatter-caption { top: 35.1em; left: 52.5%; width: max-content; transform: translateX(-50%) }
+.scatter-caption .ink { text-align: center }
+[data-mode=both] .scatter-plot .ink > [lang=zh-CN] { margin: 0; line-height: 1.16; font-size: .93em }
+.illustration .cosmos { padding-top: 2.3cqw; line-height: 1.12 }
+.cosmos-title { font-size: max(2.3cqw,17px) }
+.orbits { margin-block: 1cqw }
+.planet-pair { display: grid; grid-template-columns: 1fr 1fr; gap: 3cqw; padding: 0 6cqw }
+.planet-count { font-size: max(3.06cqw,19px); letter-spacing: -.035em }
+.planet-label-text,.tree-date { color: #55534c; margin-top: .3em; font-size: max(1.74cqw,14px) }
+.sun { position: relative; background: #ffcc93; color: #3f1e06; margin-top: 2cqw; padding-bottom: 4cqw }
+.sunrise { mask-image: linear-gradient(black 75%,transparent); background-color: #fff }
+.sun .planet-label { margin-top: -.3em; position: relative }
+.sun .planet-count { font-size: max(4.1cqw,22px) }
+.sun .planet-label-text { font-size: max(2.15cqw,15px); color: inherit }
+.tree-captions { display: grid; grid-template-columns: 16% 18.5% 25.5% 38%; padding: .6cqw 0 3cqw }
+.tree-label { font-size: max(2.2cqw,16px) }
+@container illustration (max-width: 680px) {
+  .tree-captions { grid-template-columns: 20% 24% 26% 30%; padding: .45em .4em .8em; line-height: 1.22 }
+  .tree-label { font-size: 14px }
+  .tree-date { font-size: 13px }
+  .planet-pair { padding: 0 2cqw }
+}
+@media print {
+  .scatter-plot { min-width: 0; font-size: 1.4285714cqw }
+  [data-mode=both] .scatter-plot .ink > [lang="zh-CN"] { font-size: .92em }
+}

@@ -1,0 +1,51 @@
+/* Each figure is an independent container. Units track its column, including
+   the modal, the print layout and a standalone export. */
+.illustration {
+  --coal: #151514; --cream: #faf9f5; --coral: #da7856; --sienna: #b14d27;
+  --art-serif: Georgia, "Times New Roman", "Songti SC", "Noto Serif SC", SimSun, serif;
+  --art-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, "PingFang SC", "Microsoft YaHei", sans-serif;
+  --art-mono: "SFMono-Regular", Menlo, Consolas, "Liberation Mono", monospace;
+  position: relative; isolation: isolate; width: 100%; container: illustration / inline-size;
+  color: var(--coal); color-scheme: light; text-align: left; overflow-wrap: anywhere;
+  font: 400 16px/1.4 var(--art-sans); font-variant-numeric: tabular-nums;
+  border-radius: 6px; box-shadow: 0 0 0 1px #85786130;
+  -webkit-user-select: text; user-select: text; cursor: text;
+}
+.illustration *,.illustration *::before,.illustration *::after { box-sizing: border-box; min-width: 0 }
+.illustration ::selection { background: #ffdd89; color: #141410 }
+.illustration .sheet {
+  --pad: clamp(14px,4cqw,60px); --gap: clamp(10px,1.8cqw,26px);
+  --soft-ink: #53524d; --ink-rule: #d7d5cd;
+  border-radius: inherit; background: var(--cream); padding: var(--pad);
+  font-size: clamp(14px,1.87cqw,25px); line-height: 1.38;
+}
+.illustration .coal { color: #fffdf8; background: var(--coal); --soft-ink: #d1cfc5; --ink-rule: #4e4d48 }
+.illustration .ink,.illustration .ink > span { display: block; white-space: pre-wrap }
+.illustration .ink > [lang="zh-CN"] { font-family: var(--art-sans); line-height: 1.55; letter-spacing: .008em }
+[data-mode="zh"] .illustration .ink > [lang=en],
+[data-mode="en"] .illustration .ink > [lang="zh-CN"] { display: none }
+[data-mode="both"] .illustration .ink > [lang="zh-CN"] { margin-top: .18em; font-size: max(.91em,13px); opacity: .88 }
+.illustration .ink em { color: var(--sienna); font-style: normal }
+.illustration .coal .ink em { color: #ee885f }
+.illustration .ink-art { display: block; width: 100%; overflow: visible; height: auto }
+.illustration [aria-hidden=true] { pointer-events: none; -webkit-user-select: none; user-select: none }
+.illustration .ink-photo { background: var(--art) no-repeat }
+.illustration .ink-arrow { display: flex; align-items: center; align-self: center; width: 100%; min-width: .7em }
+.ink-arrow:before { content: ""; width: 100%; border-bottom: 1px solid }
+.ink-arrow:after { content: ""; width: .42em; height: .42em; border: solid; border-width: 1px 1px 0 0; transform: rotate(45deg); margin-left: -.4em }
+.ink-arrow.down { width: 1.3em; margin: 1em auto; transform: rotate(90deg) }
+.illustration .ink-snippet { position: relative; border-radius: .4em; background: #0001; padding: 1em }
+.illustration .ink-snippet pre,.illustration .ink-snippet pre code {
+  margin: 0; padding: 0; font: 1em/1.55 var(--art-mono); white-space: pre-wrap; overflow-wrap: anywhere; tab-size: 2;
+}
+.ink-snippet .copy-code {
+  display: block; margin: -.25em 0 .45em auto; border-radius: .36em; border: 1px solid #83817a77;
+  color: inherit; padding: .3em .62em; background: transparent; cursor: pointer;
+  font: 500 max(.75em,12px)/1.4 var(--art-sans); -webkit-user-select: none; user-select: none;
+}
+.ink-snippet .copy-code:hover { background: #9993 }
+.illustration .ink.hit-line { outline: 3px solid #dd793f; outline-offset: 2px; border-radius: 2px; background: #ffc25b4f }
+@media print {
+  .illustration { print-color-adjust: exact; -webkit-print-color-adjust: exact; box-shadow: none }
+  .ink-snippet .copy-code { display: none }
+}

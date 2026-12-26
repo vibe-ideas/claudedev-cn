@@ -1,0 +1,111 @@
+.illustration .ink-cover {
+  display: grid; grid-template-columns: 1fr 1.06fr; gap: 4%; align-items: center;
+  padding: 5.7cqw 6.3cqw; min-height: 40cqw; font: 1.95cqw/1.2 var(--art-serif);
+}
+.illustration .rust { background: #da7855 }
+.illustration .rust .ink em { color: #fffaf4 }
+.cover-title { font-size: 5.7cqw; line-height: 1.015; letter-spacing: -.025em; text-wrap: balance }
+.cover-title:after { content: ""; display: block; height: 2px; width: 7cqw; background: var(--coral); margin-top: .42em }
+.rust .cover-title:after { background: var(--coal) }
+[data-mode=both] .cover-title .ink > [lang="zh-CN"] { font: 550 max(2.6cqw,15px)/1.4 var(--art-sans); margin-top: .65em }
+[data-mode=zh] .cover-title .ink > [lang="zh-CN"] { font-family: var(--art-serif); line-height: 1.24 }
+.cover-title .cover-intro { font-size: max(.48em,13px); font-style: italic; margin-bottom: .42em; letter-spacing: 0 }
+.mods .cover-intro { color: var(--sienna) }
+[data-mode=both] .cover-intro.ink > [lang="zh-CN"] { font-size: max(1.8cqw,13px) }
+.cover-visual .cover-caption { font-size: 2.3cqw; margin-top: 1.6cqw }
+.cover-visual .cover-small { font: max(1.45cqw,12px)/1.34 var(--art-mono); margin-top: .6em }
+.cover-dial { position: relative; margin: 3.5em 1em 3.8em; font: max(1.5cqw,12px)/1.08 var(--art-mono) }
+.cover-dial .ink { position: absolute; width: max-content; text-align: center; transform: translateX(-50%) }
+.cover-dial .ink:nth-child(2) { left: 8%; top: 99% }
+.cover-dial .ink:nth-child(3) { left: 12%; bottom: 69%; background: #141413; color: white; border-radius: 2em; padding: .23em .7em }
+.cover-dial .ink:nth-child(4) { left: 50%; bottom: 99% }
+.cover-dial .ink:nth-child(5) { left: 86%; bottom: 70% }
+.cover-dial .ink:nth-child(6) { left: 92%; top: 99% }
+.cover-stairs { font: max(1.65cqw,12px)/1.25 var(--art-mono); display: grid; gap: .42em }
+.cover-stairs .ink { margin-left: auto; background: #22211f; border: 1px solid #514f4d; padding: .45em .8em; border-radius: .42em; width: 100% }
+.cover-stairs .ink:nth-child(1) { width: 50% }
+.cover-stairs .ink:nth-child(2) { width: 60% }
+.cover-stairs .ink:nth-child(3) { width: 70%; background: var(--coral); color: #121211; border-color: transparent }
+.cover-stairs .ink:nth-child(4) { width: 80% }
+.cover-stairs .ink:nth-child(5) { width: 90% }
+.ink-cover.snow { position: relative; overflow: hidden }
+.snow .cover-visual { position: absolute; bottom: 0; right: 0; width: 48% }
+.cover-pages { display: grid; grid-template-columns: repeat(4,1fr); gap: 1.2cqw }
+.paper-page { background: #252523; color: #5d5d58; border: 1px solid #393936; border-radius: .45cqw; padding: 1.3cqw 1cqw; aspect-ratio: .78 }
+.paper-page:nth-child(7) { background: var(--coral); color: var(--coal) }
+.paper-page i,.cover-lines i { display: block; height: .55cqw; background: currentColor; border-radius: 1em; margin-bottom: 1cqw }
+.paper-page i:last-child { width: 62% !important }
+.cover-mults { display: flex; align-items: baseline; justify-content: space-between; color: #e68057 }
+.cover-mults .ink { font-size: 2.9cqw; text-align: center }
+.cover-mults .ink:nth-child(2) { font-size: 4cqw }
+.cover-mults .ink:nth-child(3) { font-size: 5.6cqw }
+.cover-mults .ink:nth-child(4) { font-size: 8cqw }
+[data-mode=both] .cover-mults .ink > [lang="zh-CN"] { font-size: max(1.8cqw,12px) }
+.cover-history { display: grid; grid-template-columns: repeat(5,1fr); position: relative; font-size: max(1.87cqw,13px); text-align: center }
+.cover-history:before { content:""; position: absolute; top: 50%; width: 80%; height: 2px; background: currentColor; left: 10% }
+.cover-history .ink { position: relative; display: flex; flex-direction: column; justify-content: start; padding-top: 1.4em; margin-top: 8em; min-height: 8em }
+.cover-history .ink:not(:first-child,:last-child) { color: var(--sienna) }
+.cover-history .ink:nth-child(even) { justify-content: end; margin: 0 0 8em; padding: 0 0 1.4em }
+.cover-history .ink:before { content:""; position: absolute; top: calc(-.52em + 1px); left: calc(50% - .52em); width: 1.04em; height: 1.04em; background: currentColor; border-radius: 50% }
+.cover-history .ink:nth-child(even):before { top: auto; bottom: calc(-.52em - 1px) }
+.cover-history .ink:last-child:before { background: var(--cream); border: 2px solid }
+.cover-exams { display: flex; justify-content: space-between; margin-top: 2cqw }
+.exam { text-align: center; font-size: max(1.93cqw,12px) }
+.exam .ink-art { width: 8cqw; margin: 0 auto 1em; color: var(--coral) }
+.cover-org { text-align: center }
+.cover-org > .ink { background: var(--coral); padding: .6em; border-radius: .45em; width: 37%; margin: auto; position: relative }
+.cover-org > .ink:after { content: ""; position: absolute; height: 4.5cqw; top: 100%; left: 50%; border-left: 1px solid }
+.org-team { padding-top: 4.5cqw; margin-top: 4.5cqw; display: grid; grid-template-columns: repeat(4,1fr); gap: 4%; position: relative }
+.org-team:before { content: ""; position: absolute; left: 11%; right: 11%; top: 0; border-top: 1px solid }
+.org-team .ink { font: max(1.65cqw,12px)/1.3 var(--art-mono); border: 1px solid; padding: .7em .1em; background: #fff; border-radius: .55em; position: relative }
+.org-team .ink:before { content: ""; position: absolute; height: calc(4.5cqw + 1px); left: 50%; bottom: 100%; border-left: 1px solid }
+.over .cover-lines { color: #e2dfd3 }
+.over .cover-lines i { height: .8cqw; background: linear-gradient(currentColor 40%,#777469 41% 56%,currentColor 57%); margin-bottom: 1.55cqw }
+.prompt-goal,.mods-demo { font: max(1.78cqw,12px)/1.35 var(--art-mono); background: white; border: 1px solid var(--coral); border-radius: .5em; padding: .75em }
+.mods-demo { font-size: max(1.55cqw,12px); border-color: #ddd9cd; border-radius: .86em; padding: 1em }
+.mods-upper { display: grid; grid-template-columns: 2fr 1fr; gap: .8em; color: #e9e5da; margin-bottom: .8em }
+.mods-upper .ink { text-align: center; color: #1a1514; padding: 1em .1em; background: #fae8df; border: 1px dashed var(--coral); border-radius: .44em }
+.mods-demo > .ink { padding: .45em .8em; border-radius: .4em; background: var(--coral) }
+.mods-demo .mods-command { background: transparent; border: 1px solid #cac8be; margin-block: .6em }
+.mods-demo > .ink:last-child { background: linear-gradient(var(--coral),var(--coral)) right center/22% .4em no-repeat }
+.review .cover-title { font-size: 8.3cqw }
+.review .cover-intro { font-size: .335em }
+.cover-visual .spiral { width: 82%; margin: auto }
+.cover-cloud { position: relative }
+.cloud-cmd { position: absolute; top: 61%; left: 50%; transform: translateX(-50%); font: max(1.5cqw,12px)/1.2 var(--art-mono); white-space: nowrap !important }
+.illustration .pangram { background: white; color: #393a3b; padding: 3.2cqw; font-size: max(2.6cqw,14px) }
+.pan-title { font-weight: 620; font-size: 1.33em }
+.pan-bar,.pan-scores,.pan-stat { display: flex; align-items: baseline }
+.pan-bar { border-radius: 2em; overflow: hidden; margin: 2.4cqw 0 }
+.pan-bar i { height: 1.82cqw }
+.pan-scores { gap: 5%; font-size: .94em; margin-bottom: 3cqw }
+.pan-stat { gap: .26em; position: relative }
+.pan-stat:before { content: ""; display: block; width: .72em; height: .72em; border-radius: 50%; flex: 0 0 auto }
+.pan-stat:before,.pan-bar i { background: #777 }
+.pan-stat:nth-child(2):before,.pan-bar i:nth-child(2) { background: #b6b6b6 }
+.pan-stat:nth-child(3):before,.pan-bar i:nth-child(3) { background: #00c970 }
+.pan-stat .keep { font-weight: 650 }
+.pan-comment { color: #626363; font-size: 1.13em }
+.pangram .pan-comment.ink em { color: inherit; text-decoration: underline }
+@container illustration (max-width: 620px) {
+  .illustration .ink-cover:not(.snow,.review) { grid-template-columns: auto; gap: 6cqw; padding: 7cqw 8cqw }
+  .ink-cover .cover-title { font-size: 7.8cqw }
+  .cover-title:after { width: 14cqw }
+  .cover-visual { font-size: max(3.5cqw,13px) }
+  .cover-visual .cover-caption { font-size: max(4.75cqw,15px) }
+  .cover-pages { gap: 2cqw }
+  .paper-page { padding: 2.2cqw }
+  .paper-page i,.cover-lines i { height: 1cqw; margin-bottom: 1.8cqw }
+  .cover-mults .ink { font-size: 6cqw }
+  .cover-mults .ink:nth-child(2) { font-size: 8cqw }
+  .cover-mults .ink:nth-child(3) { font-size: 11cqw }
+  .cover-mults .ink:nth-child(4) { font-size: 16cqw }
+  .cover-history .ink { min-height: 10em; margin-top: 10em }
+  .cover-history .ink:nth-child(even) { margin-bottom: 10em }
+  .exam .ink-art { width: 14cqw }
+  .ink-cover.snow .cover-title { font-size: 6cqw }
+  .ink-cover.review .cover-intro { font-size: 4.6cqw }
+  .pan-scores { gap: .8em; flex-wrap: wrap }
+  .pan-stat:before { width: .52em; height: .52em }
+  .cover-stairs .ink:nth-child(2) { width: 68% }
+}

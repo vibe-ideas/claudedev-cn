@@ -25,5 +25,5 @@ assert.equal(deployment.assets.directory,'./public');
 assert.deepEqual(deployment.routes,[{pattern:hostname,custom_domain:true}]);
 const account=JSON.parse(run('wrangler',['whoami','--json'],true));
 assert(account.accounts.some(a=>a.id===accountId),'当前 Wrangler 用户无权使用配置中的 Cloudflare 账号');
-run('wrangler',['deploy','--config',config,'--message','Public bilingual library with original video links']);
+run('wrangler',['deploy','--config',config,'--message','Selectable bilingual HTML illustrations with on-demand PNG export']);
 run(process.execPath,['--use-env-proxy','test/cloudflare.mjs','--online','--fast']);

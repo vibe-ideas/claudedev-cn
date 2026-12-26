@@ -1,0 +1,60 @@
+.illustration .ink-grid { padding: 2.6cqw; font-size: max(1.98cqw,15px); line-height: 1.28 }
+.ink-table { overflow-x: auto; scrollbar-width: thin; scrollbar-color: #918d8266 transparent; padding: 1px; max-width: 100% }
+.ink-table:focus-visible { outline-offset: 2px }
+.ink-table table { border-spacing: 0; border-collapse: collapse; width: 100%; text-align: left; font: inherit; color: inherit; table-layout: fixed }
+.ink-table th,.ink-table td { padding: .65em; font: inherit; text-align: left; vertical-align: top; border-bottom: 1px solid var(--ink-rule) }
+.ink-table thead th { border-bottom: 1px solid; font-weight: 550 }
+.ink-table .token { display: inline-block; padding: .16em .32em; background: #eeeae1; border-radius: .24em; font: .86em/1.4 var(--art-mono) }
+.ink-table .grid-note { font-size: .9em; margin-top: .7em; color: var(--soft-ink) }
+.illustration .ruled { background: white; font-family: Arial, var(--art-sans) }
+.ruled :is(th,td) { border: 1px solid #2d2d2d; padding: .48em .55em }
+.ruled thead th { font-weight: bold }
+.ink-table.cols-2 table { min-width: 20em }
+.ink-table.cols-3 table { min-width: 31em }
+.ink-table.cols-4 table { min-width: 35em }
+.ink-table.cols-5 table { min-width: 50em; font-size: max(1.68cqw,14px) }
+.levels .ink-table th:first-child { width: 16% }
+.levels .cols-5 th:first-child { width: 12% }
+.levels .cols-5 th:nth-child(2) { width: 28% }
+.levels .cols-5 th:nth-child(3) { width: 16% }
+.illustration .sand { background: #f0efe9; padding: .85cqw; font-size: max(2.2cqw,15px) }
+.sand .ink-table table { border: 1px solid var(--ink-rule) }
+.sand .ink-table thead th { font: 400 .82em/1.26 var(--art-mono); text-transform: uppercase; letter-spacing: .06em; color: #63615b; border-color: var(--ink-rule) }
+.sand .ink-table tbody th,.sand.models .ink-table tr td:nth-child(2) { color: #55524b }
+.sand .ink-table tr > * { padding: .7em 1em }
+.sand .ink-table tr > :first-child { width: 17% }
+.sand.models .ink-table tr > :first-child { width: 34% }
+.sand.models .ink-table tr > :nth-child(2) { width: 24% }
+.sand.weather .ink-table tr > * { width: 50% }
+.weather .weather-icon { display: flex; gap: .4em }
+.illustration .ink-grid.manual { padding: 5cqw; font-size: max(2cqw,15px) }
+.manual .grid-title { font: 4.5cqw/1.12 var(--art-serif); letter-spacing: -.03em; margin-bottom: .85em }
+.manual .ink-table thead th { color: var(--sienna); border-color: var(--coal); font-size: .86em; font-weight: normal }
+.manual .ink-table tr > * { padding: 1em 1em 1em 0 }
+.manual .ink-table tr > :nth-child(1) { width: 48% }
+.manual .ink-table tr > :nth-child(2) { width: 20% }
+.manual.paths .ink-table tr > :nth-child(1) { width: 28% }
+.manual.paths .ink-table tr > :nth-child(2) { width: 40% }
+.manual.paths .ink-table .token { font-size: max(.78em,12px) }
+.manual.verdicts .ink-table tr > :nth-child(1) { width: 23% }
+.manual.verdicts .ink-table tr > :nth-child(2) { width: 31% }
+.manual .ink-table tbody tr:last-child > *,.ice .ink-table tbody tr:last-child > * { border: none }
+.illustration .ink-grid.ice { background: #1b1b19; padding: 3cqw; font-size: max(2.25cqw,15px) }
+.ice .ink-table tr > * { padding: .8em 1em .8em 0; vertical-align: middle }
+.ice .ink-table tr > :first-child { width: 32% }
+.ice .ink-table tr > :nth-child(2) { width: 17% }
+.ice .ink-table thead th { color: #c7c4bc; border-color: #77746f; font-weight: normal; vertical-align: bottom }
+.ice .ink-table tbody th { font-weight: 580 }
+.ice .ink-table .token { background: #2e2e2b; margin-top: .22em }
+.remote .ink-table tr > * { vertical-align: top }
+.remote .ink-table tr > :first-child { width: 24% }
+.remote .ink-table tr > :nth-child(2) { width: 35% }
+@container illustration (max-width: 600px) {
+  .manual .grid-title { font-size: 6cqw }
+  .ink-table:not(.cols-2) { background: linear-gradient(90deg,transparent 95%,#8881); padding-bottom: .6em }
+}
+@media print {
+  .ink-table { overflow: visible }
+  .ink-table table { min-width: 0 !important; font-size: 10pt !important }
+  .ink-table tr { break-inside: avoid }
+}

@@ -212,19 +212,19 @@ figure.figure:has(.figure-tools) {
   width: var(--figure-width);
   margin-inline: calc((100% - var(--figure-width)) / 2);
 }
-.figure-tools,.figure-switch,.save-image,.open-image { display: flex; align-items: center }
+.figure-tools,.figure-switch,.save-image,.copy-figure,.open-image { display: flex; align-items: center }
 .figure-tools { gap: 20px; justify-content: space-between; font: 500 14px/1.25 var(--sans) }
 .figure > .figure-tools { margin-bottom: 10px }
 .figure-switch { padding: 3px; background: var(--tint); border-radius: 9px }
 .figure-switch button { padding: 0 14px; height: 32px; color: var(--muted); border-radius: 7px }
 .figure-switch button[aria-pressed=true] { background: var(--panel); color: var(--ink); box-shadow: 0 1px 3px #1918061c }
-.figure-switch button:hover,.save-image:hover,.open-image:hover { color: var(--accent) }
-.open-image { margin-left: auto }
-.save-image,.open-image { gap: 6px; min-height: 38px; white-space: nowrap; color: var(--soft) }
-.save-image .icon,.open-image .icon { width: 17px; height: 17px }
-:root:not(.js) :is(.figure-switch,.open-image) { display: none }
-.figure-tools + .zoom { box-shadow: 0 0 0 1px #837a6a24 }
-.figure-tools + .zoom,.figure-tools + .zoom img { width: 100% }
+.figure-switch button:hover,.save-image:hover,.copy-figure:hover,.open-image:hover { color: var(--accent) }
+.copy-figure { margin-left: auto }
+.save-image,.copy-figure,.open-image { gap: 0; min-height: 38px; white-space: nowrap; color: var(--soft) }
+.save-image .icon,.copy-figure .icon,.open-image .icon { margin-right: 5px; width: 17px; height: 17px }
+:root:not(.js) :is(.figure-tools,.copy-code) { display: none }
+.illustration + .zoom { box-shadow: 0 0 0 1px #837a6a24 }
+.illustration + .zoom,.illustration + .zoom img { width: 100% }
 .zoom img:not([src]) { display: none }
 img { max-width: 100%; height: auto; display: block }
 .zoom { display: block; position: relative; width: fit-content; max-width: 100%; background: var(--tint); cursor: zoom-in; margin: 0 auto; border-radius: 5px; overflow: hidden }
@@ -267,21 +267,22 @@ figcaption { margin: 9px 0; display: flex; justify-content: space-between; align
 .popup textarea { display: block; width: calc(100% - 40px); margin: 0 20px 20px; border: 1px solid var(--rule); border-radius: 5px; background: var(--tint); color: var(--ink); padding: 1em; font: 15px/1.7 var(--sans); height: 42svh }
 #viewer { position: fixed; inset: 0; width: 100%; max-width: 100%; height: 100%; max-height: 100%; padding: 0; border: 0; background: #141513f2; color: #fff }
 #viewer[open] { display: flex; flex-direction: column }
-.save-tip { padding: 10px 16px; text-align: center; line-height: 1.55; font-size: 14px; color: #ffe0bf; background: #302723 }
+.viewer-status:not(:empty) { position: fixed; left: 50%; bottom: 18px; transform: translateX(-50%); z-index: 2; border-radius: 8px; padding: 10px 16px; font-size: 14px; color: #fff8e9; background: #252421; pointer-events: none; width: max-content; max-width: 95% }
 #viewer::backdrop { background: #141513 }
 .viewer-tools { flex: none; height: 62px; padding: 0 20px; gap: 20px; font-size: 14px }
 .viewer-title { flex: 1; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis }
 .viewer-options:empty { display: none }
 .viewer-options .figure-tools { gap: 20px }
 .viewer-options .figure-switch { background: #373836 }
-.viewer-options .figure-switch button,.viewer-options .save-image { color: #ecece6 }
+.viewer-options .figure-switch button,.viewer-options .save-image,.viewer-options .copy-figure { color: #ecece6 }
 .viewer-options .figure-switch [aria-pressed=true] { background: #fffef8; color: #282a25 }
 .viewer-tools > button { white-space: nowrap; min-height: 40px }
 .viewer-tools [data-action=close] { color: #fff }
 #viewer .stage { display: flex; width: 100%; flex: 1; min-height: 0; overflow: auto; overscroll-behavior: contain; padding: 0 20px 20px }
-.stage img { display: block; margin: auto; max-height: 100%; width: auto; object-fit: contain; cursor: zoom-in }
-#viewer.plate-view:not(.expanded) img { flex: none; width: min(100%, 1160px); max-height: none }
-#viewer.expanded img { max-width: none; max-height: none; flex: none; cursor: zoom-out }
+.stage > img { display: block; margin: auto; max-height: 100%; width: auto; object-fit: contain; cursor: zoom-in }
+#viewer .stage > .illustration { flex: none; width: min(100%,1160px); margin: auto }
+#viewer.expanded .stage > .illustration { width: max(1480px,126%) }
+#viewer.expanded .stage > img { max-width: none; max-height: none; flex: none; cursor: zoom-out }
 @media (max-width: 700px) {
   #viewer .viewer-tools { gap: 10px; padding-inline: 10px; font-size: 13px }
   #viewer .viewer-title { display: none }
@@ -289,8 +290,8 @@ figcaption { margin: 9px 0; display: flex; justify-content: space-between; align
   #viewer .viewer-options:empty { display: block }
   #viewer .viewer-options .figure-tools { gap: 12px; font-size: 13px }
   #viewer .figure-switch button { padding-inline: 10px }
-  #viewer .save-image .icon { display: none }
-  #viewer.plate-view.expanded img { width: 860px }
+  #viewer.expanded .stage > .illustration { width: 960px }
+  .figure-tools button > span,#viewer .figure-tools .icon { display: none }
 }
 body:has(dialog[open]) { overflow: hidden }
 #feedback:not(:empty) { position: fixed; bottom: 24px; left: 50%; transform: translateX(-50%); background: var(--ink); color: var(--paper); border-radius: 6px; padding: 10px 20px; white-space: nowrap; font-size: 14px; pointer-events: none }
@@ -393,11 +394,12 @@ body:has(dialog[open]) { overflow: hidden }
   .unit.figure.spotlight { outline-offset: 4px }
   .figure > .figure-tools { gap: 12px; font-size: 13px }
   .figure-switch button { padding-inline: 10px }
-  .open-image,.save-image { gap: 4px }
+  .figure-tools .icon { margin-right: 3px }
   #viewer .stage { padding: 0 0 12px }
 }
 @media (max-width: 365px) {
   .figure > .figure-tools { gap: 8px }
+  .figure-tools .icon { display: none }
   .figure-switch button { padding-inline: 7px }
   #viewer .viewer-options .figure-tools { gap: 7px }
   #viewer .figure-switch button { padding-inline: 6px }

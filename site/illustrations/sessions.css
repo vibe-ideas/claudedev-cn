@@ -1,0 +1,119 @@
+.illustration .session {
+  --desktop-rule: #333333; --secondary: #b2b1ae; --window: #191919;
+  background: var(--window); color: #f4f3ee; padding: 0;
+  font: max(1.88cqw,15px)/1.47 var(--art-sans); color-scheme: dark;
+}
+.session-window { display: flex; flex-direction: column }
+.session-bar,.traffic,.session-status,.session-input,.session-actions,.file-change,.setting-line,.schedule-options {
+  display: flex; align-items: center; gap: .95em;
+}
+.session-bar { border-bottom: 1px solid var(--desktop-rule); padding: .85em 1.5em; font-size: max(.87em,13px); color: #dfded9 }
+.traffic { gap: .42em; flex: none }
+.traffic i { width: .84em; height: .84em; border-radius: 50%; background: #ff5e58 }
+.traffic i:nth-child(2) { background: #ffbd44 }
+.traffic i:nth-child(3) { background: #25c942 }
+.app-navigation,.app-more,.app-panes,.app-audio { color: #b0b0ad; flex: none }
+.app-heading > span,.illustrative > span,.session-status .ink > span,.session-input .ink > span,.session-actions .ink > span { display: inline-block !important }
+[data-mode=both] :is(.app-heading,.illustrative,.session-status .ink,.session-input .ink,.session-actions .ink) > [lang="zh-CN"] { margin: 0 0 0 .55em }
+[data-mode=en] .illustration .ink > [lang="zh-CN"],[data-mode=zh] .illustration .ink > [lang=en] { display: none !important }
+.app-more { margin-right: auto; letter-spacing: .15em }
+.illustrative { background: #fefdfb; color: #151515; border-radius: 2em; padding: .32em .88em; width: fit-content; line-height: 1.26 }
+.session-content { display: flex; flex-direction: column; gap: 1em; padding: 3.6cqw 5.3cqw 6.5cqw; flex: auto }
+.session-prompt { margin: 0 0 2.9cqw auto; max-width: 83%; width: fit-content; background: #262625; border-radius: .84em; padding: .85em 1em }
+.session-command { color: #88bffe }
+.session .ink > [lang="zh-CN"] { color: inherit; line-height: 1.52 }
+[data-mode=both] .session .ink > [lang="zh-CN"] { opacity: .87; margin-top: .32em }
+.session-muted,.session-notice { color: var(--secondary); font-size: .94em }
+.session-line.session-muted:after { content: " ›"; opacity: .7 }
+.session-muted.session-line:after { display: none }
+.session-strong { font-weight: 600 }
+.session-bullet { position: relative; margin-left: 1.2em }
+.session-bullet:before { content: "•"; position: absolute; left: -1em }
+.session-quote { border-left: .21em solid #474747; padding-left: 1em }
+.session-notice { padding-left: 1.25em; margin-top: 1.7em; position: relative }
+.session-notice:before { content: "△"; color: #f09888; position: absolute; left: -.15em }
+.session-notice > .ink + .ink { margin-top: .42em }
+.session-shell { color: #adda8a; font: .94em/1.5 var(--art-mono); padding-block: 1em; border-block: 1px solid var(--desktop-rule); margin: .8em 0 }
+.blocked-command,.file-changes { border: 1px solid #2d2d2d; border-radius: .82em; padding: .95em }
+.blocked-command .translation-note { margin-bottom: .6em }
+.file-changes { padding: 0; border-radius: .48em }
+.file-change { padding: .57em .9em; border-bottom: 1px solid #2a2a29; font: .9em/1.45 var(--art-mono) }
+.file-change:last-child { border-bottom: 0 }
+.file-change:before { content: "‹›"; color: var(--secondary) }
+.file-change .delta { font-size: .93em; color: #9cdb89 }
+.diff-bar { margin-left: auto; height: .4em; width: 3.5em; background: #299846 }
+.diff-bar.file-0 { width: 1.7em; background: linear-gradient(to right,#299846 60%,#dd7165 60%) }
+.diff-bar.file-1 { width: 1.2em; background: linear-gradient(to right,#299846 40%,#dd7165 40%) }
+.session-table { --ink-rule: #353533 }
+.session-table tr > :first-child { width: 42% }
+.session-table thead th { border-color: var(--ink-rule) }
+.session-table tbody tr > * { border: 0 }
+.session-tail { padding: 0 2.6cqw 1.58cqw; margin-top: auto }
+.session-input { padding: .75em 1.06em; color: #c7c6c3; border: 1px solid #494948; background: #30302f; border-radius: .95em; font-size: .95em }
+.app-audio { margin-left: auto }
+.session-status { padding: .83em .75em .15em; font-size: max(.82em,12px); gap: 1.1em; flex-wrap: wrap }
+.session-status > :first-child:before { content: "◈ "; margin-right: .25em }
+.session-status > :nth-last-child(2) { margin-left: auto }
+.model-toggle { position: relative; width: 1.86em; height: .68em; background: #494949; border-radius: 2em }
+.model-toggle:before { content: ""; background: #5ca0ee; display: block; border-radius: 100%; width: .68em; height: .68em }
+.session-modal { padding: .95em; border: 1px solid #393938; border-radius: .95em; background: #202020; box-shadow: 0 .55em 2.3em #0004 }
+.session-modal > .ink + .ink,.session-choice > .ink + .ink { margin-top: .65em }
+.session-question { display: block; padding: .1em 2.6em 1em 0; position: relative }
+.session-question:after { content: "⌄　×"; color: var(--secondary); position: absolute; top: .1em; right: 0 }
+.session-choice,.other-answer,.answer-field { display: block; border-radius: .45em; padding: .75em .95em; background: #2b2b2b; margin-bottom: .32em }
+.answer-field { background: #3c3c3c; color: #dfdfda; padding: .62em .9em; margin-top: .58em }
+.session-actions { justify-content: flex-end; margin-top: 1.15em; gap: .58em; font-size: max(.94em,13px); flex-wrap: wrap }
+.demo-btn { width: fit-content; padding: .54em .82em; border-radius: .42em; background: #424241 }
+.session-actions > .demo-btn:last-child { color: #bbb; background: #373736 }
+.move .session-window { background: #0e0e0e; border-radius: inherit }
+.move .session-bar,.move .session-tail,.move .session-prompt,.move .session-content > .ink { opacity: .72 }
+.move .session-modal { background: #303030; width: min(79%,33em); margin: 0 auto; padding: 1.7em }
+.move .demo-btn:last-child,.schedule .demo-btn:last-child { background: #eee; color: #222 }
+.illustration .schedule { background: #101010; padding: 2.5cqw; font-size: max(1.73cqw,14px) }
+.schedule .session-modal { padding: 3.7cqw; background: #303030 }
+.schedule .session-strong { font-size: 1.33em }
+.setting-name { display: block; margin-top: 1.6em !important }
+.schedule .answer-field { margin-bottom: 1.2em; color: #f9f8f2 }
+.schedule-model { text-align: right; color: #d1d1cd; font-size: .9em }
+.setting-line { margin-top: 1.4em; gap: .8em; justify-content: space-between }
+.schedule-options { gap: .4em; flex-wrap: wrap }
+.select-illustration { background: #444; padding: .42em 1.35em .42em .6em; border-radius: .45em; position: relative }
+.select-illustration:after { content: "⌄"; position: absolute; top: .22em; right: .4em }
+.setting-warning,.advanced-settings { font-size: .93em; color: #deddd7; padding: 1em 0 1.26em; border-bottom: 1px solid #494949 }
+.setting-warning:before { content: "⚠ "; color: #edbf7b }
+.schedule .session-muted { font-size: .86em }
+.schedule .illustrative { margin-right: auto }
+.schedule .session-actions { margin-top: 2em }
+.illustration .two-panes { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); font-size: max(1.56cqw,14px) }
+.two-panes .session-content { padding: 2.65cqw }
+.two-panes .session-bar { padding: .73em 1em; gap: .65em }
+.two-panes .session-status { gap: .6em }
+.two-panes .diff-pane { border-left: 1px solid #3e3e3e; padding-bottom: 1.4em }
+.diff-pane .file-changes { background: #242424 }
+.diff-pane > .ink { margin: 1em 1.4em }
+.diff-pane .illustrative { margin: 2em 1.4em 0 auto }
+.illustration .listing { padding: 0; background: transparent }
+.illustration .listing code { display: block; line-height: 1.5 }
+.illustration .listing code > span { display: inline; -webkit-box-decoration-break: clone; box-decoration-break: clone }
+.illustration .diff-listing { padding: .8em .9em; font-size: max(.92em,12px); font-family: var(--art-mono) }
+.illustration .syntax-ins { background: #28412a; color: #b3e3ad }
+.illustration .syntax-del { background: #4c2828; color: #ffc6be }
+.illustration .syntax-note { color: var(--secondary,#b5b4ac) }
+.illustration .syntax-strong { color: #ffaf87 }
+@container illustration (max-width: 755px) {
+  .illustration .two-panes { grid-template-columns: 1fr }
+  .two-panes .diff-pane { border: 0; border-top: 1px solid #555 }
+  .session-prompt { max-width: 95% }
+  .session-status { gap: .75em }
+  .move .session-modal { width: 100% }
+  .schedule-options { display: grid; grid-template-columns: 1fr 1fr; gap: .7em }
+}
+@container illustration (max-width: 520px) {
+  .session-bar { padding: .8em 1em; gap: .68em }
+  .app-navigation,.app-panes,.app-audio { display: none }
+  .session-status > :nth-last-child(2) { margin-left: 0 }
+  .session-tail { padding: 0 4cqw 4cqw }
+  .schedule-options { font-size: 13px }
+  .schedule .session-actions .illustrative { margin-right: auto; flex-basis: 100%; width: auto; text-align: center }
+  .move .session-modal { padding: 1em }
+}
