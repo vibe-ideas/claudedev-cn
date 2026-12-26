@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" class="icons">
+  <symbol viewBox="0 0 24 24" id="search"><circle cx="10.5" cy="10.5" r="7.5"/><path d="m16 16 5 5"/></symbol>
+  <symbol viewBox="0 0 24 24" id="save"><path d="M5 4a1 1 0 0 1 1-1h12a1 1 0 0 1 1 1v17l-7-4.6L5 21Z"/></symbol>
+  <symbol viewBox="0 0 24 24" id="moon"><path d="M20.9 13.25A9 9 0 1 1 10.75 3.1 7.3 7.3 0 0 0 20.9 13.25Z"/></symbol>
+  <symbol viewBox="0 0 24 24" id="sun"><circle r="4.4" cx="12" cy="12"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.42 1.42m11.16 11.16L19 19M5 19l1.42-1.42M17.58 6.42 19 5"/></symbol>
+  <symbol viewBox="0 0 24 24" id="arrow"><path d="M3 12h17m-6.5-6.5L20 12l-6.5 6.5"/></symbol>
+  <symbol viewBox="0 0 24 24" id="external"><path d="m5 19 14-14M7 5h12v12"/></symbol>
+  <symbol viewBox="0 0 24 24" id="play"><path d="M6 4.5v15L19 12Z" fill="currentColor"/></symbol>
+  <symbol viewBox="0 0 24 24" id="close"><path d="M5 5l14 14M19 5 5 19"/></symbol>
+  <symbol viewBox="0 0 24 24" id="expand"><path d="M4 10V4h6m4 0h6v6m0 4v6h-6m-4 0H4v-6"/></symbol>
+  <symbol viewBox="0 0 24 24" id="top"><path d="M12 21V5m-6.5 6.5L12 5l6.5 6.5"/></symbol>
+  <symbol viewBox="0 0 24 24" id="chapters"><path d="M7 6h14M7 12h14M7 18h14M3 6h.1M3 12h.1M3 18h.1"/></symbol>
+  <symbol viewBox="0 0 24 24" id="print"><path d="M6 9V3h12v6M6 17H3V9h18v8h-3M6 14h12v7H6Zm11-2.5h.5"/></symbol>
+  <symbol viewBox="0 0 24 24" id="minus"><path d="M5 12h14"/></symbol>
+  <symbol viewBox="0 0 24 24" id="plus"><path d="M5 12h14M12 5v14"/></symbol>
+  <symbol viewBox="0 0 24 24" id="check"><path d="m4 13 5 5L20 6"/></symbol>
+</svg>

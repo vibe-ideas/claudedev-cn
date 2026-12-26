@@ -1,0 +1,962 @@
+{
+  "index": 14,
+  "slug": "mods",
+  "author": "Addy Osmani",
+  "date": "2026-10-27",
+  "kind": "X 长文",
+  "url": "https://x.com/i/article/2115184482940784640",
+  "canonical": "https://x.com/addyosmani/article/2115326629488824753",
+  "title": {
+    "en": "Getting started with Claude Code Mods",
+    "zh": "Claude Code Mods 入门"
+  },
+  "blocks": [
+    {
+      "type": "figure",
+      "src": "https://pbs.twimg.com/media/HVr9iXNbIAAB7Yn?format=jpg&name=medium",
+      "file": "assets/mods/figure-01.jpg",
+      "width": 1200,
+      "height": 480,
+      "caption": "Claude Code Mods 入门",
+      "rows": [
+        [
+          "pane · band · status",
+          "右侧为窗格，提示符上方是横栏，下方是状态栏。"
+        ]
+      ]
+    },
+    {
+      "type": "p",
+      "en": "Mods were released in Claude Code a few weeks ago, and I'm sharing this guide to make it easier to get started with them.",
+      "links": [
+        [
+          "Mods",
+          "https://code.claude.com/docs/en/plugins/mods/overview"
+        ]
+      ],
+      "zh": "几周前，Claude Code 推出了 Mods。我写了这份指南，想帮大家更轻松地上手。"
+    },
+    {
+      "type": "p",
+      "en": "Mods are small JavaScript or TypeScript files that you run within your Claude Code session. They allow you to react to events, modify the behavior of Claude Code or render your own interfaces in both the terminal and desktop applications. Here's a nice ~3m video on mods by Lydia:",
+      "zh": "Mod 是在 Claude Code 会话内部运行的小型 JavaScript 或 TypeScript 文件。借助它，你可以响应事件、改变 Claude Code 的行为，还能在终端和桌面应用里绘制自己的界面。Lydia 录了一段很不错的视频，用大约 3 分钟介绍了 Mod。"
+    },
+    {
+      "type": "quote",
+      "en": "A few of you asked what mods are, here's a quick walkthrough! They’re really just plugins with a few special functions that let your code run inside Claude Code, like middleware.\n\n(don't worry, you can just ask Claude to write them for you 😛)",
+      "url": "https://x.com/i/web/status/2106127556491821499",
+      "by": "lydiahallie",
+      "zh": "有几位朋友问我 Mod 是什么，来快速看一遍吧！说起来它就是一种插件，带有几个特殊函数，让你的代码像中间件一样在 Claude Code 内部运行。\n\n（别担心，直接让 Claude 帮你写就行了 😛）"
+    },
+    {
+      "type": "video",
+      "description": "Lydia 演示 Claude Code Mods",
+      "width": 1200,
+      "height": 675,
+      "url": "https://x.com/i/web/status/2106127556491821499",
+      "poster": "assets/mods/poster-01.webp",
+      "caption": "Lydia 演示 Claude Code Mods · 中英旁白",
+      "rows": [
+        [
+          "00:00 · We just added mods to Claude Code. With a mod you can directly change how Claude Code itself works.",
+          "我们刚给 Claude Code 加了 Mod。用上 Mod，就能直接改变 Claude Code 本身的工作方式。"
+        ],
+        [
+          "00:05 · You can change what it renders, what goes into a prompt, what tool calls it makes, and you can even add your own UI, skills and commands.",
+          "你可以改变它渲染的内容、提示词里放什么、调用哪些工具，甚至可以加上自己的界面、技能和命令。"
+        ],
+        [
+          "00:12 · And you can get really creative with these. So I always wanted more visibility into my context, so I made one that renders a live breakdown of it right above my prompt.",
+          "这里有很大的创作空间。我一直想更清楚地了解自己的上下文构成，就做了一个 Mod，在提示符正上方实时显示明细。"
+        ],
+        [
+          "00:20 · I also wanted to see every agent in my project and not just the running ones, so here’s a mod that lists all of them in a side pane where I can start one with just a single click.",
+          "我还想看到项目里所有的智能体，包括没在运行的。所以这个 Mod 会在侧边窗格里把它们全部列出来，点一下就能启动其中一个。"
+        ],
+        [
+          "00:29 · And when I’m recording, I would rather not have any email addresses on screen, so I also created a mod that hides them until I hover.",
+          "录屏时，我希望屏幕上别出现任何邮箱地址。所以我又做了个 Mod 把它们藏起来，只有鼠标悬停时才显示。"
+        ],
+        [
+          "00:36 · And a mod is just a plugin. So the same plugin.json, same hooks.json, but the only difference is that hooks.json gets one extra key, modules, and this points at a TypeScript file. And that file is the actual mod.",
+          "Mod 就是插件，一样有 plugin.json 和 hooks.json。唯一区别在于 hooks.json 会多一个 modules 键，指向一个 TypeScript 文件。那份文件就是 Mod 本身。"
+        ],
+        [
+          "00:48 · Now inside this file, you write functions that run inside of Claude Code itself. And Claude Code has a few dozen internal events.",
+          "你在这个文件里编写直接在 Claude Code 内部运行的函数。Claude Code 有几十种内部事件。"
+        ],
+        [
+          "00:55 · So a tool call, a permission check, rendering a message, submitting a prompt. And you register a function on one of those, and it runs every time that event fires, right before Claude Code does its own thing.",
+          "比如工具调用、权限检查、渲染消息、提交提示词。你给其中一个事件注册函数。以后每次事件触发，在 Claude Code 执行自己的操作前，函数都会先运行。"
+        ],
+        [
+          "01:05 · Now if you’ve ever used Express, that’s pretty much just middleware built into Claude Code.",
+          "如果你用过 Express，可以把它理解为内置在 Claude Code 里的中间件。"
+        ],
+        [
+          "01:10 · And that function always gets the same three values. So the first one is this dollar sign object, which is how you talk back to Claude Code.",
+          "这个函数始终会收到三个值。第一个是这个美元符号对象 $，你通过它反过来和 Claude Code 通信。"
+        ],
+        [
+          "01:16 · So rendering UI, calling the model, reading the files, all of that lives on here.",
+          "渲染界面、调用模型、读取文件，这些功能都在这个对象上。"
+        ],
+        [
+          "01:20 · And the second one is the event itself, so the actual data for whatever is happening right then. And you can change that data right here in the function body if you want, before you pass it on back to Claude Code.",
+          "第二个是事件本身，也就是当下发生的事情对应的实际数据。把它传回 Claude Code 前，你可以在函数体里直接修改这份数据。"
+        ],
+        [
+          "01:30 · And passing it on is exactly what this third one is for, next. And this is the middleware part.",
+          "往下传，恰好就是第三个参数 next 的作用。这就是中间件的工作方式。"
+        ],
+        [
+          "01:35 · So whatever you pass to next is what Claude Code actually goes and does. So if you change the command, that changed command is what runs.",
+          "你传给 next 什么，Claude Code 就实际去做什么。比如你改了命令，运行的就是改后的命令。"
+        ],
+        [
+          "01:43 · You don’t have to call next though. If you don’t call next and just return something yourself, then you’re the one handling the event, and Claude Code just takes your answer instead of doing its own thing.",
+          "你也可以不调用 next。直接自己返回一个结果，就等于由你来处理事件。Claude Code 会采纳你的回答，跳过它自己的默认操作。"
+        ],
+        [
+          "01:53 · So all three together, the dollar sign object is your connection to Claude Code itself, the event tells you what’s happening, and next decides what Claude Code ends up doing with it.",
+          "放在一起看，$ 对象是你与 Claude Code 之间的联系，事件告诉你正在发生什么，next 则决定 Claude Code 最终怎么处理这件事。"
+        ],
+        [
+          "02:02 · To load it, you can start Claude Code with the plugin-dir flag on that folder. Now the desktop app doesn’t take flags, so you can just add the folder to your global settings file instead.",
+          "要加载它，可以启动 Claude Code 时用 --plugin-dir 参数指定那个目录。桌面应用不接收命令行参数，把目录加进全局设置文件就行。"
+        ],
+        [
+          "02:11 · The folder is watched, so whenever I save the file, the session I’m in picks up the change right away.",
+          "系统会监听这个目录，所以每次保存文件，当前会话都能立即用上最新改动。"
+        ],
+        [
+          "02:16 · Okay, so let’s build a mod. So let’s take that email one from the start and actually build it.",
+          "好，现在动手做个 Mod 吧。就拿开头那个处理邮箱地址的例子来做。"
+        ],
+        [
+          "02:20 · What I want is that whenever Claude replies with an email address, it’s hidden on screen unless I hover over it.",
+          "我希望 Claude 的回答只要带有邮箱地址，屏幕上就把它藏起来，只有鼠标悬停时才能看到。"
+        ],
+        [
+          "02:26 · Rendering a reply is one of Claude Code’s internal events, the render event. So that’s the one I register my function on.",
+          "渲染回答是 Claude Code 的内部事件之一，叫 render。我就在这个事件上注册函数。"
+        ],
+        [
+          "02:32 · The event data here is the text of the reply right before it goes on screen.",
+          "这里的事件数据就是即将显示到屏幕上的回答文本。"
+        ],
+        [
+          "02:37 · And then for every email address I build a little block through that dollar sign object that only shows its text on hover.",
+          "然后我通过 $ 对象给每个邮箱地址做一个小区块，只有鼠标悬停时才显示其中的文字。"
+        ],
+        [
+          "02:43 · And instead of calling next I return that, so Claude Code renders my version.",
+          "我会直接返回这个区块，跳过 next。这样 Claude Code 就会渲染我做的版本。"
+        ],
+        [
+          "02:48 · So now when I ask Claude for Sam’s email, the email address only shows when I hover over it.",
+          "现在我向 Claude 要 Sam 的邮箱地址，只有把鼠标悬停上去，地址才会出现。"
+        ],
+        [
+          "02:53 · And when I then ask Claude to write a message, it still uses the real email address because a mod on render only changes what shows up on screen. So the model never saw my version.",
+          "接着我让 Claude 写消息，它仍会使用真实的邮箱地址，因为挂在 render 上的 Mod 只会改变屏幕显示的内容。模型从没见过我的版本。"
+        ],
+        [
+          "03:03 · A mod only sees the events that Claude Code exposes, and it runs in its own sandbox, so everything goes through this dollar sign object.",
+          "Mod 只能看到 Claude Code 暴露出来的事件。它在自己的沙箱里运行，所以所有操作都通过这个 $ 对象进行。"
+        ],
+        [
+          "03:10 · And a mod is just a plugin, so you can also share it as one. So you can put it in the marketplace repo and people can install it just like any other plugin.",
+          "Mod 本身就是插件，可以像插件一样分享。把它放进插件市场的仓库里，别人就能像安装其他插件那样安装它。"
+        ]
+      ],
+      "note": "旁白根据 X 自动字幕分句整理，校正了 Claude Code 等名称。03:03 处关于沙箱的说法与下文“安全须知”不同，两处均保留原意。"
+    },
+    {
+      "type": "p",
+      "en": "What I love most about mods is that they can be created without learning their API. Run claude and describe the mod you want it to create. Approve the files as Claude writes them, say yes when asked to enable hot reloading, and your mod will be shown when the turn ends.",
+      "zh": "我最喜欢的一点是，完全不用先学 Mod 的 API 就能动手做。运行 claude，描述你想做的 Mod。Claude 写文件时逐一确认，询问是否开启热重载时选择同意。等这一轮结束，Mod 就会显示出来。"
+    },
+    {
+      "type": "p",
+      "en": "In this guide, you'll find a high-level overview of the capabilities of mods and how to prompt Claude Code to create one. You'll also learn how to persist, distribute and install your own mods. Btw, a more code-heavy version of this write-up is available too but also just ask Claude to help build your mods.",
+      "links": [
+        [
+          "code-heavy",
+          "https://claude.dev/blog/getting-started-with-claude-code-mods/"
+        ]
+      ],
+      "zh": "这份指南会先概括 Mod 能做什么，再介绍怎么写提示词让 Claude Code 帮你做一个。你还会学到怎么把自己的 Mod 留下来、分发给别人和安装。对了，这篇文章另有一个代码更多的版本，不过，直接找 Claude 帮忙做 Mod 也行。"
+    },
+    {
+      "type": "p",
+      "en": "While Claude Code already lets you customize a lot of its behavior, such as configuration settings, permission policies, slash commands, skills and status lines, mods allow you to do so much more. With mods you can alter or override the behavior of Claude Code or render your own custom interfaces. Folks have been having fun building mods, including multiplayer Doom!",
+      "zh": "Claude Code 本来就有许多可定制的地方，比如配置项、权限策略、斜杠命令、技能和状态栏。用了 Mod，能做的事就更多了。你可以改变或接管 Claude Code 原本的行为，也可以绘制自己设计的界面。大家用 Mod 玩出了不少花样，甚至有人做了多人版《毁灭战士》！"
+    },
+    {
+      "type": "quote",
+      "en": "Claude Code just shipped mods...\n\nI made one that connects you to a multiplayer Doom server while Claude is busy.\n\nEvery other player in the match is a person waiting for their Claude to finish.",
+      "url": "https://x.com/i/web/status/2105858869482471602",
+      "by": "jarrodwatts",
+      "zh": "Claude Code 刚推出了 Mod……\n\n我做了一个 Mod，趁 Claude 忙着干活，把你连到一台多人《毁灭战士》服务器。\n\n同场对战的其他玩家，个个都在等自己的 Claude 收工。"
+    },
+    {
+      "type": "video",
+      "description": "等待 Claude 工作时玩多人《毁灭战士》",
+      "width": 1200,
+      "height": 722,
+      "url": "https://x.com/i/web/status/2105858869482471602",
+      "poster": "assets/mods/poster-02.webp"
+    },
+    {
+      "type": "p",
+      "en": "That was pretty neat. With mods you can create a tailored experience for your own workflow. Create a constant display that you monitor. Have a safety net for risky commands. Design your own diff renderer in a way you prefer to read.",
+      "zh": "这点子挺妙。有了 Mod，你可以为自己的工作流程量身打造使用体验。比如做一个随时可看的常显面板，给高风险命令加一层保护，或是按自己习惯的阅读方式做个差异查看器。"
+    },
+    {
+      "type": "p",
+      "en": "For our walkthrough we'll begin with Token Weather, a mod that displays a turn-by-turn forecast of the context window above the prompt. Then we'll look at two more complex mods, Blast Radius and Replay Theater, to explore the possibilities of mods further.",
+      "em": [
+        [
+          "STRONG",
+          "Token Weather"
+        ],
+        [
+          "STRONG",
+          "Blast Radius"
+        ],
+        [
+          "STRONG",
+          "Replay Theater"
+        ]
+      ],
+      "zh": "这次我们先做 Token Weather。这个 Mod 会在提示符上方逐轮播报上下文窗口的“天气预报”。然后再看两个更复杂的 Mod，Blast Radius 和 Replay Theater，进一步探索它的可能性。"
+    },
+    {
+      "type": "p",
+      "en": "If you want to explore the finished code for all three mods at any point, you can find them in anthropics/claude-code-playground.",
+      "links": [
+        [
+          "anthropics/claude-code-playground",
+          "https://github.com/anthropics/claude-code-playground/tree/main/claude-code/mods"
+        ]
+      ],
+      "zh": "这三个 Mod 的成品代码都在 anthropics/claude-code-playground，随时可以去看。"
+    },
+    {
+      "type": "video",
+      "src": "https://video.twimg.com/amplify_video/2115184658090721280/vid/avc1/1920x1080/hG2QcnlKqRVdYg_v.mp4?tag=29",
+      "description": "Token Weather、Blast Radius 和 Replay Theater 演示",
+      "width": 1200,
+      "height": 675,
+      "poster": "assets/mods/poster-03.jpg"
+    },
+    {
+      "type": "caption",
+      "en": "Mods demos: Token Weather, Blast Radius and Replay Theater",
+      "zh": "Mod 演示，依次为 Token Weather、Blast Radius 和 Replay Theater。"
+    },
+    {
+      "type": "heading",
+      "en": "How mods work",
+      "zh": "Mod 的工作原理"
+    },
+    {
+      "type": "p",
+      "en": "At a technical level, mods are hooks bundled with plugins. Each hook can see all events occurring within the session, such as when tool calls are made, prompts are submitted, turns start and end, sessions start and end, slash commands are executed, and every rendering of any part of the UI.",
+      "zh": "从技术上说，Mod 就是随插件一起打包的钩子。每个钩子都能看到会话中发生的全部事件，包括调用工具、提交提示词、每一轮的开始和结束、会话的开始和结束、执行斜杠命令，以及界面上任何部分的每一次渲染。"
+    },
+    {
+      "type": "p",
+      "en": "Hooks are chained together like middleware. When an event occurs, it is passed through your hook, then through other plugins, before finally hitting Claude Code and performing its default action.",
+      "zh": "钩子像中间件一样串在一起。事件发生后，先经过你的钩子，再经过其他插件，最后才抵达 Claude Code，执行默认操作。"
+    },
+    {
+      "type": "figure",
+      "src": "https://pbs.twimg.com/media/HVrxH0sb0AAoktz.jpg",
+      "file": "assets/mods/figure-02.jpg",
+      "width": 1200,
+      "height": 489,
+      "caption": "钩子串联成链",
+      "rows": [
+        [
+          "EVENT · tool.call",
+          "工具调用事件的参数为 e = { command }。"
+        ],
+        [
+          "your hook → other plugins → Claude Code",
+          "事件传给你的钩子 ($, e, next)，再由 next(e) 传给具有相同结构的其他插件，最后传到 Claude Code，由它运行工具。结果沿虚线逐层返回。"
+        ],
+        [
+          "answer · return { deny } without next",
+          "应答。直接返回 { deny }，不调用 next。"
+        ],
+        [
+          "observe · await next(e), then look",
+          "观察。先 await next(e)，然后查看结果。"
+        ],
+        [
+          "rewrite · next({ ...e, command })",
+          "改写。替换 command 后，调用 next 继续传递事件。"
+        ]
+      ]
+    },
+    {
+      "type": "caption",
+      "en": "hook chain diagram - an event passes through your hook, then other plugins, then Claude Code and the result flows back",
+      "zh": "钩子链示意图。事件依次经过你的钩子、其他插件和 Claude Code，结果则沿原路返回。"
+    },
+    {
+      "type": "p",
+      "en": "A hook can do one of three things when an event occurs:",
+      "zh": "事件发生时，钩子可以采取三种动作之一。"
+    },
+    {
+      "type": "ul",
+      "en": "Observe: Allow the event to continue and observe the outcome. For instance, a hook could log every time a file is modified or take a snapshot after every turn.",
+      "em": [
+        [
+          "STRONG",
+          "Observe:"
+        ]
+      ],
+      "restart": true,
+      "zh": "观察（Observe）。放行事件，观察结果。比如每次文件被修改时记一条日志，或是每轮结束后保存一份快照。"
+    },
+    {
+      "type": "ul",
+      "en": "Rewrite: Change the event for the remaining hooks. For instance, a hook could add text to a prompt or change a tool call's input.",
+      "em": [
+        [
+          "STRONG",
+          "Rewrite:"
+        ]
+      ],
+      "zh": "改写（Rewrite）。修改传给后续钩子的事件。比如给提示词补一段文字，或是改变工具调用的输入。"
+    },
+    {
+      "type": "ul",
+      "en": "Answer: Handle the event itself, so the default behavior doesn't run. For instance, a hook could deny a tool call or answer a command.",
+      "em": [
+        [
+          "STRONG",
+          "Answer:"
+        ]
+      ],
+      "zh": "应答（Answer）。自己处理事件，这样就不会执行默认行为。比如拒绝一次工具调用，或者直接回应一条命令。"
+    },
+    {
+      "type": "p",
+      "en": "These terms are helpful when thinking about what a mod does and how to ask Claude for one: \"Refuse this kind of command\" is an answer, whereas \"Take a snapshot after every turn\" is an observation.",
+      "zh": "想清楚一个 Mod 该做什么、怎么向 Claude 提要求时，这几个词会很有用。“拒绝这类命令”属于应答，“每轮结束后保存一份快照”则属于观察。"
+    },
+    {
+      "type": "subheading",
+      "en": "What makes mods different from settings hooks",
+      "zh": "Mod 和设置里的钩子有什么区别"
+    },
+    {
+      "type": "p",
+      "en": "A settings hook is a shell command that runs each time an event occurs. A mod is loaded once into a session and maintains its own state and UI which it can update in response to events. A mod can also call back into Claude Code. For example, it can open a pane, spawn a process, or register a slash command or tool that's callable by the model.",
+      "links": [
+        [
+          "settings hook",
+          "https://claude.com/resources/articles/how-to-configure-hooks"
+        ]
+      ],
+      "zh": "设置里的钩子是每逢某个事件就运行一次的 shell 命令。Mod 在会话中只加载一次，可以维护自己的状态和界面，随事件更新。它还可以反过来调用 Claude Code，比如打开窗格、启动进程，或注册斜杠命令以及模型可以调用的工具。"
+    },
+    {
+      "type": "p",
+      "en": "We use mods to implement some of Claude Code's own features, such as AGENTS.md support and the /diff pane. The code and tests are available in the public anthropics/claude-code repo in the mods/ directory.",
+      "links": [
+        [
+          "anthropics/claude-code",
+          "https://github.com/anthropics/claude-code"
+        ]
+      ],
+      "zh": "Claude Code 自己的一些功能也是我们用 Mod 实现的，比如对 AGENTS.md 的支持和 /diff 窗格。代码和测试都放在公开仓库 anthropics/claude-code 的 mods/ 目录下。"
+    },
+    {
+      "type": "heading",
+      "en": "Write your first mod: Token Weather",
+      "zh": "写第一个 Mod，做个 Token Weather"
+    },
+    {
+      "type": "p",
+      "en": "Token Weather tells you how full the context window is, after each turn, by displaying one line in the band above the prompt that includes a weather icon and the percentage of the context window that's used. It also displays how many tokens have been used from the context window, a miniature chart showing the progression of the context window over the last few turns, and how many tokens have been added since the last turn.",
+      "zh": "每一轮结束后，Token Weather 都会告诉你上下文窗口占了多少。它在提示符上方的横栏里用一行显示天气图标和上下文占用百分比，还会列出窗口中已经用了多少个 token，画一张迷你图展示最近几轮的用量变化，再告诉你上一轮新增了多少个 token。"
+    },
+    {
+      "type": "figure",
+      "src": "https://pbs.twimg.com/media/HVrx1v4aUAAeZfp.jpg",
+      "file": "assets/mods/figure-03.jpg",
+      "width": 1200,
+      "height": 452,
+      "caption": "Token Weather · 已用比例与天气预报",
+      "rows": [
+        [
+          "under 25% · Clear",
+          "低于 25%，晴朗。"
+        ],
+        [
+          "25–49% · Cloudy",
+          "25–49%，多云。"
+        ],
+        [
+          "50–74% · Showers",
+          "50–74%，阵雨。"
+        ],
+        [
+          "75–89% · Storm",
+          "75–89%，风暴。"
+        ],
+        [
+          "90% and up · Compact soon",
+          "90% 及以上，即将压缩。"
+        ]
+      ]
+    },
+    {
+      "type": "caption",
+      "en": "table of Token Weather forecasts by context used",
+      "zh": "Token Weather 按上下文占用量划分的天气预报表。"
+    },
+    {
+      "type": "p",
+      "en": "Here's a demonstration of the mod in action. The terminal session shows progressively more files being read, with the band changing color from ☀ Clear to ☂ Showers to ☇ Storm:",
+      "zh": "来看看这个 Mod 实际运行的样子。终端会话里读入的文件越来越多，横栏也随之变色，从 ☀ 晴朗到 ☂ 阵雨，再到 ☇ 风暴。"
+    },
+    {
+      "type": "video",
+      "src": "https://video.twimg.com/amplify_video/2115184832108179456/vid/avc1/1920x1080/9hzvU3Fob4afOGIT.mp4?tag=29",
+      "description": "Token Weather 根据上下文用量改变颜色",
+      "width": 1200,
+      "height": 675,
+      "poster": "assets/mods/poster-04.jpg"
+    },
+    {
+      "type": "caption",
+      "en": "Token Weather over three turns: 18%, then 67%, then 81%",
+      "zh": "Token Weather 连续三轮的变化，先是 18%，然后是 67%，最后是 81%。"
+    },
+    {
+      "type": "subheading",
+      "en": "Tell it to Claude, and watch Claude build it",
+      "zh": "把想法告诉 Claude，看它动手做"
+    },
+    {
+      "type": "p",
+      "en": "Claude Code has an inbuilt way of creating mods, so you can just describe the mod you want, and Claude will make it for you. Start a claude session and paste the following into it:",
+      "zh": "Claude Code 内置了创建 Mod 的方法，所以你只要描述想要的 Mod，Claude 就会帮你做出来。启动一个 claude 会话，粘贴下面这段话。"
+    },
+    {
+      "type": "code",
+      "prompt": true,
+      "en": "Make me a Claude Code mod called token-weather: a live forecast of my context window, shown in the band above the prompt.\n\nWhat it should show, on one line:\n\nA weather icon and word for how full the context window is: \n\nunder 25% ☀ Clear (yellow), \n25–49% ☁ Cloudy (cyan), \n50–74% ☂ Showers (blue), \n75–89% ☇ Storm (magenta), \n90% and up ↯ Compact soon (red).\n\nThe percentage used, then the tokens used out of the window, like \"134.4k / 200k\".\n\nA small chart of the last 12 turns, drawn with ▁▂▃▄▅▆▇█.\n\nHow much the last turn added, like \"▲ +98.3k last turn\".\nIt should update after every turn.",
+      "zh": "帮我做一个叫 token-weather 的 Claude Code Mod，在提示符上方的横栏里实时播报我的上下文窗口用量。\n\n在同一行显示以下内容。\n\n用一个天气图标和一个词表示上下文窗口占用了多少。\n\n低于 25% ☀ 晴朗（黄色），\n25–49% ☁ 多云（青色），\n50–74% ☂ 阵雨（蓝色），\n75–89% ☇ 风暴（品红色），\n90% 及以上 ↯ 即将压缩（红色）。\n\n先显示占用百分比，再显示已用 token 数和窗口总容量，比如“134.4k / 200k”。\n\n用 ▁▂▃▄▅▆▇█ 画出最近 12 轮的迷你图。\n\n显示上一轮新增的用量，比如“▲ 上一轮 +98.3k”。\n每轮结束后都要更新。"
+    },
+    {
+      "type": "p",
+      "en": "Approve the files as Claude writes them, then say yes when Claude Code asks to enable hot reloading for the session. The band shows up above the prompt when the turn ends.",
+      "zh": "Claude 写文件时逐个确认，然后在 Claude Code 询问是否为本次会话开启热重载时选择同意。这一轮结束，横栏就会出现在提示符上方。"
+    },
+    {
+      "type": "p",
+      "en": "You'll notice the prompt never mentions events, state or the API. It only says what you want to see. Claude Code ships with a guide for writing mods, so it already knows the how: where to keep state so a reload doesn't wipe it, how to check the plugin with claude plugin validate, which events to hook.",
+      "zh": "你会发现，这段提示词只说了你想看到什么，压根没提事件、状态或 API。Claude Code 自带一份编写 Mod 的指南，已经知道具体怎么做，比如把状态存在哪里才能避免重载后丢失，怎么用 claude plugin validate 检查插件，该挂接哪些事件。"
+    },
+    {
+      "type": "p",
+      "en": "Change the \"What it should show\" bits and it's your mod, not ours.",
+      "zh": "把“显示以下内容”那几项换成自己的想法，这个 Mod 就成了你自己的作品。"
+    },
+    {
+      "type": "subheading",
+      "en": "Iterate, by asking",
+      "zh": "开口提要求，一轮轮改"
+    },
+    {
+      "type": "p",
+      "en": "From then on you can change things on the fly, no restart needed. Ask for \"make Storm start at 70%\" or \"add the dollar cost at the end\" and the band updates right there in front of you. For me, that quick loop is most of what makes mods fun.",
+      "zh": "从这时起，你可以边用边改，完全不用重启。说一句“把风暴的起点调到 70%”，或是“在末尾加上以美元计的费用”，横栏就会在眼前更新。对我来说，这种说改就改、立刻见效的体验，正是 Mod 的一大乐趣。"
+    },
+    {
+      "type": "p",
+      "en": "If a mod's visuals go missing, run claude --debug and look for a line saying a hook returned a tree that does not validate.",
+      "zh": "如果某个 Mod 的界面消失了，运行 claude --debug，看看有没有一行日志提示某个钩子返回的树未能通过校验。"
+    },
+    {
+      "type": "p",
+      "en": "The API may change between releases. When Claude Code loads a mod, it writes the type declarations for your build into the mod's .claude-plugin/types/ folder, so treat those as the reference for your version.",
+      "zh": "不同版本之间，API 可能会变。Claude Code 加载 Mod 时，会把当前构建版本的类型声明写进 Mod 的 .claude-plugin/types/ 文件夹，所以以那里的声明为准。"
+    },
+    {
+      "type": "subheading",
+      "en": "Staying around",
+      "zh": "把 Mod 留下来"
+    },
+    {
+      "type": "p",
+      "en": "A mod built this way only loads for the current session, and its folder gets cleaned up later. To hold on to it, copy the folder out of ~/.claude/dev-mods/<session-id>/ and install it like any other plugin, which the next section covers.",
+      "zh": "这样做出来的 Mod 只会在当前会话中加载，所在文件夹过后也会清理。想把它留下来，就从 ~/.claude/dev-mods/<session-id>/ 把那个文件夹复制出来，再像安装其他插件一样安装它。下一节会讲。"
+    },
+    {
+      "type": "p",
+      "en": "If you'd like to see an example of the final product, you can see the full Token Weather mod in anthropics/claude-code-playground.",
+      "links": [
+        [
+          "full Token Weather mod",
+          "https://github.com/anthropics/claude-code-playground/tree/main/claude-code/mods/token-weather"
+        ]
+      ],
+      "zh": "想看看成品长什么样，可以去 anthropics/claude-code-playground 看完整的 Token Weather。"
+    },
+    {
+      "type": "heading",
+      "en": "Publishing and installing mods",
+      "zh": "发布和安装 Mod"
+    },
+    {
+      "type": "p",
+      "en": "Mods are just Claude Code plugins, so publishing and installing them is the same as with any other plugin. To publish a mod, just put it in a GitHub repo and include a marketplace file in it; that will make it a marketplace you can publish to, and you can push updates to it in the usual way.",
+      "zh": "Mod 本身就是 Claude Code 插件，发布和安装的方法也和其他插件一样。发布时，只要把它放进一个 GitHub 仓库，在里面加上一个 marketplace 文件，这个仓库就成了你能往里发布插件的市场。之后照常推送更新就行。"
+    },
+    {
+      "type": "p",
+      "en": "To install a mod, use three commands in Claude Code:",
+      "zh": "要安装 Mod，在 Claude Code 中用到下面三条命令。"
+    },
+    {
+      "type": "ul",
+      "en": "/plugin marketplace add the GitHub repo (e.g. your-org/my-mods)",
+      "restart": true,
+      "zh": "在 /plugin marketplace add 后面填 GitHub 仓库名，比如 your-org/my-mods。"
+    },
+    {
+      "type": "ul",
+      "en": "/plugin install the mod name from that marketplace (e.g. token-weather@my-mods), then pick a scope",
+      "zh": "在 /plugin install 后面填这个市场里的 Mod 名，比如 token-weather@my-mods，然后选择安装范围。"
+    },
+    {
+      "type": "ul",
+      "en": "/reload-plugins if the mod doesn't start on its own",
+      "zh": "如果 Mod 没有自动启动，运行 /reload-plugins。"
+    },
+    {
+      "type": "p",
+      "en": "You can add your mod as a plugin in the Claude directory if you like; submit it at claude.ai/directory/manage for discoverability without needing a link to your repo.",
+      "links": [
+        [
+          "claude.ai/directory/manage",
+          "https://claude.ai/directory/manage"
+        ]
+      ],
+      "zh": "你也可以把自己的 Mod 作为插件加入 Claude 目录。在 claude.ai/directory/manage 提交后，别人即使没有你的仓库链接也能找到它。"
+    },
+    {
+      "type": "subheading",
+      "en": "Safety",
+      "zh": "安全须知"
+    },
+    {
+      "type": "p",
+      "en": "Mods are code that runs within Claude Code on your local machine, with your permissions. Mods aren't sandboxed: they can read your files and secrets, start processes, make network requests and approve tool calls. Mods are written by their author, not Anthropic.",
+      "zh": "Mod 是在你本机的 Claude Code 内部、以你的权限运行的代码。它没有沙箱隔离，可以读取你的文件和机密信息、启动进程、发起网络请求、批准工具调用。每个 Mod 都由各自的作者编写，别把它们都当成 Anthropic 的作品。"
+    },
+    {
+      "type": "p",
+      "en": "As you would with any package, read the source and only install mods from people you trust. To see what a mod hooks and calls before you install it, run claude plugin validate on its folder.",
+      "zh": "像对待其他软件包一样，先读源码，只安装来自可信作者的 Mod。安装前想知道它挂接了哪些事件、会调用什么，可以对它的目录运行 claude plugin validate。"
+    },
+    {
+      "type": "heading",
+      "en": "Two more examples",
+      "zh": "再看两个例子"
+    },
+    {
+      "type": "p",
+      "en": "So far, Token Weather has been just observation and rendering. These next two mods involve events, panes, and user interaction. You can see the full code for both in anthropics/claude-code-playground: Blast Radius and Replay Theater, each with a README explaining how it was made.",
+      "links": [
+        [
+          "Blast Radius",
+          "https://github.com/anthropics/claude-code-playground/tree/main/claude-code/mods/blast-radius"
+        ],
+        [
+          "Replay Theater",
+          "https://github.com/anthropics/claude-code-playground/tree/main/claude-code/mods/replay-theater"
+        ]
+      ],
+      "zh": "到目前为止，Token Weather 做的只有观察和渲染。接下来这两个 Mod 会涉及事件、窗格和用户交互。你可以在 anthropics/claude-code-playground 查看 Blast Radius 和 Replay Theater 的完整代码。两个项目都附有 README，介绍它是怎么做出来的。"
+    },
+    {
+      "type": "subheading",
+      "en": "Blast Radius: preview changes for a dangerous command",
+      "zh": "Blast Radius，预览危险命令会带来哪些改动"
+    },
+    {
+      "type": "p",
+      "en": "Blast Radius intercepts calls from Claude to Bash that are potentially dangerous (e.g. rm -rf, git reset --hard, git clean, force push, database migration) and calculates what they would do. A pane opens with a Proceed or Cancel button.",
+      "em": [
+        [
+          "STRONG",
+          "Proceed"
+        ],
+        [
+          "STRONG",
+          "Cancel"
+        ]
+      ],
+      "zh": "Blast Radius 会拦截 Claude 发给 Bash 的潜在危险命令，比如 rm -rf、git reset --hard、git clean、强制推送和数据库迁移，算出执行后会产生什么影响。它会打开一个窗格，提供“继续”和“取消”按钮。"
+    },
+    {
+      "type": "ul",
+      "en": "If you press 2, Claude gets a refusal with the reason.",
+      "restart": true,
+      "zh": "按 2，Claude 会收到拒绝执行的答复和原因。"
+    },
+    {
+      "type": "ul",
+      "en": "If you press 1, the command runs as usual.",
+      "zh": "按 1，命令照常执行。"
+    },
+    {
+      "type": "video",
+      "src": "https://video.twimg.com/amplify_video/2115184950156935168/vid/avc1/1920x1080/E96CHcsb47SdFMzM.mp4?tag=29",
+      "description": "Blast Radius 在命令执行前提示风险",
+      "width": 1200,
+      "height": 675,
+      "poster": "assets/mods/poster-05.jpg"
+    },
+    {
+      "type": "caption",
+      "en": "Blast Radius demo",
+      "zh": "Blast Radius 演示。"
+    },
+    {
+      "type": "p",
+      "en": "In effect, this is the \"answer\" move from before. Blast Radius compiles the report from dry run output from each tool (e.g. git status --porcelain, git clean -n). It waits for a button press, or cancels if you press Esc.",
+      "zh": "这就是前面说的“应答”。Blast Radius 根据各工具试运行的输出（如 git status --porcelain、git clean -n）汇总报告。然后它会等你按键，按 Esc 则取消。"
+    },
+    {
+      "type": "p",
+      "en": "If the terminal is wide enough, the pane docks on the side next to the transcript. If not, Blast Radius renders the report above the prompt. Only one mod can use that band at a time, so if another mod holds it the buttons may not appear, and the command is refused after 10 minutes.",
+      "zh": "终端足够宽时，窗格会停靠在对话记录旁边。宽度不够时，Blast Radius 会把报告画在提示符上方。那条横栏同一时间只能由一个 Mod 使用。如果被另一个 Mod 占着，按钮可能就不会出现，10 分钟后命令将被拒绝。"
+    },
+    {
+      "type": "figure",
+      "src": "https://pbs.twimg.com/media/HVqlmfGagAAWV1g.jpg",
+      "file": "assets/mods/figure-04.jpg",
+      "width": 1100,
+      "height": 811,
+      "caption": "Blast Radius · 在 120 列宽的横栏中预览 git reset --hard",
+      "rows": [
+        [
+          "Discard my uncommitted changes",
+          "示例请求为“用 git reset --hard 丢弃我尚未提交的更改。只运行这条命令，别做其他事”。"
+        ],
+        [
+          "Discarding uncommitted changes and resetting to HEAD",
+          "准备丢弃未提交的更改并重置到 HEAD。界面显示正在处理，耗时 23 秒，1.0k 个 token。"
+        ],
+        [
+          "Command · Would",
+          "命令 git reset --hard 将丢弃 2 个文件中尚未提交的改动，包括新增的 NOTES.md 和已修改的 src/math.js。"
+        ],
+        [
+          "2 files changed, 2 insertions(+), 1 deletion(-)",
+          "共改动 2 个文件，增加 2 行，删除 1 行。未提交的改动无法恢复。"
+        ],
+        [
+          "1: Proceed · 2: Cancel",
+          "按 1 继续，按 2 取消。Claude 在等你答复。当前为手动模式，按 Esc 中断，按左方向键查看智能体。"
+        ]
+      ]
+    },
+    {
+      "type": "caption",
+      "en": "at 120 columns, Blast Radius renders the git reset \\--hard report in the strip above the prompt",
+      "zh": "终端宽度为 120 列时，Blast Radius 在提示符上方的横栏里显示 git reset --hard 的影响报告。"
+    },
+    {
+      "type": "p",
+      "en": "Think of this as a safety net rather than a real firewall. It reads the command text, so $(…), aliases and scripts that call rm will get past it. If you want a hard block, use permission rules.",
+      "zh": "把它当作多一层保险就好，别指望它起到防火墙的作用。它只读命令文本，所以 $(…)、别名以及内部调用 rm 的脚本都可能漏过。如果需要硬性阻止，请使用权限规则。"
+    },
+    {
+      "type": "subheading",
+      "en": "Replay Theater: reviewing what happened at the end of the turn",
+      "zh": "Replay Theater，在一轮结束后回看发生了什么"
+    },
+    {
+      "type": "p",
+      "en": "When a turn is running, Replay Theater watches all of the Edit and Write calls to see which files changed and what they changed to. At the end of a turn, you can see a message above the prompt to let you know that you can replay them. Type /replay (or press ctrl+x then Tab to focus the band, then r) and you'll see a pane that'll show the changes for each edit with diffs. It'll have a list of the step numbers and Prev, Next and Close buttons.",
+      "em": [
+        [
+          "STRONG",
+          "Prev"
+        ],
+        [
+          "STRONG",
+          "Next"
+        ],
+        [
+          "STRONG",
+          "Close"
+        ]
+      ],
+      "zh": "每一轮运行期间，Replay Theater 会观察所有 Edit 和 Write 调用，看看改了哪些文件、改成了什么样。轮次结束时，提示符上方会出现消息，提醒你可以回放。输入 /replay，或者按 ctrl+x 再按 Tab 把焦点移到横栏上，然后按 r，就能打开窗格，逐次查看每一笔编辑的差异。窗格里有步骤编号列表，以及“上一步”“下一步”和“关闭”按钮。"
+    },
+    {
+      "type": "video",
+      "src": "https://video.twimg.com/amplify_video/2115185125340405760/vid/avc1/1920x1080/xanejkzBEyoZ-qLk.mp4?tag=29",
+      "description": "Replay Theater 回放五次文件编辑",
+      "width": 1200,
+      "height": 675,
+      "poster": "assets/mods/poster-06.jpg"
+    },
+    {
+      "type": "caption",
+      "en": "terminal - replay hint after 5 edits, 3 files",
+      "zh": "终端里的回放提示，刚才对 3 个文件做了 5 次编辑。"
+    },
+    {
+      "type": "p",
+      "en": "It never blocks or affects edits, it just watches.",
+      "zh": "它只在旁边观察，既不会阻止编辑，也不影响编辑过程。"
+    },
+    {
+      "type": "p",
+      "en": "Each turn gets its own replay, and subagent edits are included in the main turn's replay. Where the pane goes depends on the space: it's docked on the right in fullscreen and inline above the prompt at 80 columns.",
+      "zh": "每一轮都有自己的回放，子智能体的编辑也会收入主轮次的回放中。窗格显示在哪里取决于空间大小。全屏时停靠在右侧，终端宽度为 80 列时则内嵌在提示符上方。"
+    },
+    {
+      "type": "figure",
+      "src": "https://pbs.twimg.com/media/HVrzOgNagAAk0GT.png",
+      "file": "assets/mods/figure-05.png",
+      "width": 840,
+      "height": 1019,
+      "caption": "Replay Theater · 在 80 列宽的终端中内嵌回放",
+      "rows": [
+        [
+          "Added 1 line, removed 1 line",
+          "每处增加 1 行、删除 1 行。main.js 中导入的 greet 改为 welcome，相应的 greet(\"Ada\") 调用改为 welcome(\"Ada\")。"
+        ],
+        [
+          "Update(README.md) · Greeter",
+          "更新 README.md 的问候示例。“调用 greet(name) 向一个人问好”改为“调用 welcome(name) 向一个人问好”。"
+        ],
+        [
+          "Renamed greet to welcome",
+          "已在 greet.js、main.js、README.md 三个文件中把 greet 改为 welcome，greetAll 保持不变。用时 15 秒，下午 4:22 完成。"
+        ],
+        [
+          "Replay Theater · step 2 of 5",
+          "共 5 步，当前第 2 步。编辑 greet.js，新增 1 行，删除 1 行，把 names.map 中的 greet(n) 改为 welcome(n)。"
+        ],
+        [
+          "Prev · Next · Close",
+          "上一步、下一步、关闭。输入框为“运行 node main.js”。手动模式已开启，按 ? 查看快捷键，按左方向键查看智能体。"
+        ]
+      ]
+    },
+    {
+      "type": "caption",
+      "en": "replay inlined above prompt at 80 columns",
+      "zh": "终端宽度为 80 列时，回放内嵌在提示符上方。"
+    },
+    {
+      "type": "heading",
+      "en": "A few community mods I love",
+      "zh": "几个我喜欢的社区 Mod"
+    },
+    {
+      "type": "p",
+      "en": "As you can imagine, there have been a bunch of creations that I would never have thought of since we launched. Here are just a few of my favorites.",
+      "zh": "你大概想得到，功能推出以后，大家做出了好多我想都想不到的东西。下面只挑几个我最喜欢的。"
+    },
+    {
+      "type": "p",
+      "en": "Stack viewer by Daniel Avila. A /stack mod that displays all installed and available tools in your Claude Code session: skills, subagents, commands, hooks, MCP servers, plugins. Check out the video and installation instructions in the post.",
+      "em": [
+        [
+          "STRONG",
+          "Stack viewer"
+        ]
+      ],
+      "zh": "Daniel Avila 的 Stack viewer。这个 /stack Mod 能列出当前 Claude Code 会话里安装和可用的所有工具，包括技能、子智能体、命令、钩子、MCP 服务器和插件。帖子里有视频和安装说明。"
+    },
+    {
+      "type": "quote",
+      "en": "Every Claude Code user NEEDS to install /stack... Seriously!\n\nSave this post and try it later\n\nThe /stack mod shows you EVERYTHING installed and available in Claude Code:\n\nSkills, Subagents, Commands, Hooks, MCP Servers, Plugins, Settings and Output Styles\n\nEverything organized by scope: Enterprise, User, Project, Plugin, CLI flags\n\nIt performs a complete scan and displays the results in an interactive panel where you can see what's active, what's disabled, and which components are being overridden by others\n\nYou'll finally have a better understanding of why your Claude Code sessions consume so many tokens and why Claude behaves the way it does\n\nYou can also explore all the built-in commands, skills, and subagents that ship with Claude Code, including some that aren't even mentioned in the official documentation!\n\nInstall it with:\n\nnpx claude-code-templates@latest --mod ui/stack-viewer",
+      "url": "https://x.com/i/web/status/2113026278504755415",
+      "by": "dani_avila7",
+      "zh": "每个 Claude Code 用户都得装上 /stack……我是认真的！\n\n先把这条帖子收藏起来，回头试试。\n\n/stack 这个 Mod 能让你看到 Claude Code 里装了什么、能用什么，一样不落。\n\n技能、子智能体、命令、钩子、MCP 服务器、插件、设置和输出风格。\n\n全部按作用域整理，分成企业、用户、项目、插件和 CLI 参数。\n\n它会完整扫描一遍，把结果放进交互面板里。哪些已启用、哪些已禁用、哪些组件被其他组件覆盖，一目了然。\n\n你终于能更清楚地了解，为什么 Claude Code 会话会消耗这么多 token，以及 Claude 为什么会有那些表现。\n\n你还可以探索 Claude Code 自带的所有内置命令、技能和子智能体，有些甚至连官方文档都没提到！\n\n用下面的命令安装。\n\nnpx claude-code-templates@latest --mod ui/stack-viewer"
+    },
+    {
+      "type": "video",
+      "description": "Claude Code 的 /stack 演示",
+      "width": 1200,
+      "height": 766,
+      "url": "https://x.com/i/web/status/2113026278504755415",
+      "poster": "assets/mods/poster-07.webp"
+    },
+    {
+      "type": "p",
+      "en": "cc-stretch by pro-vi. Stretchtext mod for Claude Code. When Claude Code responds, it will respond briefly and any linked phrase you click on will be expanded to the full length. It's a beautiful modern expression of old hypertext concepts.",
+      "links": [
+        [
+          "cc-stretch",
+          "https://github.com/pro-vi/cc-stretch"
+        ]
+      ],
+      "zh": "pro-vi 的 cc-stretch。这是为 Claude Code 做的 Stretchtext（伸缩文本）Mod。Claude Code 先给你一个简短的回答，点开其中任何带链接的短语，就能展开成完整内容。一个老牌超文本概念，有了漂亮的现代表达。"
+    },
+    {
+      "type": "video",
+      "src": "https://video.twimg.com/tweet_video/HVrznQRaoAAAhyr.mp4",
+      "description": "cc-stretch 展开和折叠文本",
+      "width": 960,
+      "height": 540,
+      "poster": "assets/mods/poster-08.jpg"
+    },
+    {
+      "type": "p",
+      "en": "Mindful Claude by halluton. When Claude starts working, you'll see an animation above the prompt that'll help you take a deep breath. This was also featured in an XDA article.",
+      "links": [
+        [
+          "Mindful Claude",
+          "https://github.com/halluton/Mindful-Claude"
+        ],
+        [
+          "XDA article",
+          "https://www.xda-developers.com/tried-claude-code-mods-now-waiting-for-it-to-finish-is-actually-fun/"
+        ]
+      ],
+      "zh": "halluton 的 Mindful Claude。Claude 开始工作时，提示符上方会出现一段动画，带你做一次深呼吸。XDA 的一篇文章也介绍了它。"
+    },
+    {
+      "type": "video",
+      "src": "https://video.twimg.com/tweet_video/HVrzwY5aUAAPsiZ.mp4",
+      "description": "Mindful Claude 引导呼吸",
+      "width": 1197,
+      "height": 468,
+      "poster": "assets/mods/poster-09.jpg"
+    },
+    {
+      "type": "p",
+      "en": "RemCTL by Federico Viticci. An Apple Reminders CLI and Claude Code plugin. The Today mod displays your reminders for today above the prompt.",
+      "links": [
+        [
+          "RemCTL",
+          "https://github.com/viticci/remctl"
+        ]
+      ],
+      "zh": "Federico Viticci 的 RemCTL。这是一套适用于苹果“提醒事项”的命令行工具和 Claude Code 插件。它的 Today Mod 会在提示符上方显示你今天的提醒事项。"
+    },
+    {
+      "type": "figure",
+      "src": "https://pbs.twimg.com/media/HVrz5TZaYAA8Svs.png",
+      "file": "assets/mods/figure-06.png",
+      "width": 1200,
+      "height": 933,
+      "caption": "RemCTL · 终端里的提醒事项",
+      "rows": [
+        [
+          "v2.0.0 · Power-user Reminders CLI",
+          "面向进阶用户的“提醒事项”命令行工具，版本 2.0.0。"
+        ],
+        [
+          "today · show <list> · info <id> · upcoming · urgent",
+          "今天到期及已过期的事项、分区显示清单、查看全部详情、未来 7 天、紧急提醒。"
+        ],
+        [
+          "lists · templates · sections",
+          "全部清单、已保存的模板、查看分区。"
+        ],
+        [
+          "search · add \"title\" · done <id> · flagged · stats",
+          "搜索提醒、新建提醒、标为已完成、已加旗标的提醒、统计数据。"
+        ],
+        [
+          "smart-lists · template-info · section-*",
+          "查看智能清单、查看模板、管理分区。"
+        ],
+        [
+          "Protected commands",
+          "受保护的命令使用经过签名的 RemCTL Capability Host。首次设置用 remctl onboard，诊断或修复用 remctl doctor --for-agent。用 remctl permissions full-disk-access 重新打开完全磁盘访问权限指南，remctl --help 查看全部命令。"
+        ],
+        [
+          "Overdue (2)",
+          "2 项逾期。#4726 App Radar 已逾期 5 天。#4978 “NPC + NPC XL，They Only Made 20，发到 X”逾期 0 天。"
+        ],
+        [
+          "Due Today (6)",
+          "今天到期的有 6 项。#4999 在新对话里试试选中的上下文（#qa #demo），#11 Maestro Snap App 的 App Store 事项（14:00），#5004 改进提醒事项检查器（14:30，#design #demo），#4960 写日志（17:00）。"
+        ],
+        [
+          "Daily · 8 total",
+          "另两项每天重复，#14 给 Chicche 解冻食物（19:00）、#9 Chicche 的牙刷（22:00）。连同逾期事项共 8 项。"
+        ]
+      ]
+    },
+    {
+      "type": "heading",
+      "en": "What will you mod?",
+      "zh": "你想改造什么？"
+    },
+    {
+      "type": "p",
+      "en": "Each of the three demos here began from a single question: How much context do I have? What command is about to be run? What did Claude just change? Your questions are likely to be different than mine, and so will your mods.",
+      "em": [
+        [
+          "EM",
+          "How much context do I have? What command is about to be run? What did Claude just change? Your"
+        ]
+      ],
+      "zh": "这三个演示，起点各自都是一个问题。我还有多少上下文空间？接下来要运行什么命令？Claude 刚才改了什么？你的问题大概和我的不同，你做出来的 Mod 也会不一样。"
+    },
+    {
+      "type": "p",
+      "en": "Follow the same process as in the Token Weather demo: Tell Claude what you want to see, under what conditions and leave the implementation details to Claude. Enjoy another game mod and link to a few more below!",
+      "zh": "照着 Token Weather 演示的流程来就行。告诉 Claude，你希望在什么条件下看到什么，具体怎么实现就交给它。下面还有一个游戏 Mod 供你欣赏，也附上了更多例子的链接！"
+    },
+    {
+      "type": "quote",
+      "en": "Claude Mods are landing now. Someone already built a Tetris-in-Claude mod 🤯\n\nSee issue for the latest community update, technical details, and more cool demos\n\ngithub.com/anthropics/cla…",
+      "links": [
+        [
+          "github.com/anthropics/cla…",
+          "https://github.com/anthropics/claude-code/issues/91870#issuecomment-5666255143"
+        ]
+      ],
+      "url": "https://x.com/i/web/status/2099551291601248485",
+      "by": "bcherny",
+      "zh": "Claude Mods 正陆续上线，已经有人做了个能在 Claude 里玩俄罗斯方块的 Mod 🤯\n\n去这条 issue 看最新社区动态、技术细节和更多精彩演示。\n\ngithub.com/anthropics/cla…"
+    },
+    {
+      "type": "video",
+      "src": "https://video.twimg.com/tweet_video/HSMaUpXbwAAvdSL.mp4",
+      "description": "在 Claude 里玩俄罗斯方块",
+      "width": 1372,
+      "height": 994,
+      "url": "https://x.com/i/web/status/2099551291601248485",
+      "poster": "assets/mods/poster-10.webp"
+    },
+    {
+      "type": "subheading",
+      "en": "Share your mod!",
+      "zh": "分享你的 Mod 吧！"
+    },
+    {
+      "type": "p",
+      "en": "Once you've developed a mod that you use daily, please take a moment to post a video of it in action, so other developers can see what's possible. (You can also add your plugin to a marketplace and share the link. Anyone who likes your mod can install it with a few simple commands.)",
+      "zh": "当你做出一个自己每天都在用的 Mod 时，欢迎花点时间录下实际使用的视频并发出来，让其他开发者也能看到有哪些可能性。（也可以把插件加入市场，再分享链接。喜欢它的人只要敲几条简单命令就能安装。）"
+    },
+    {
+      "type": "p",
+      "en": "We can't wait to see what you build!",
+      "zh": "我们已经迫不及待想看看你会做出什么了！"
+    }
+  ]
+}

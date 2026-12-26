@@ -1,0 +1,24 @@
+{
+  "name": "claudedev-cn",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Claude 译读 · 支持离线阅读的中英双语文库",
+  "license": "SEE LICENSE IN LICENSE",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/vibe-ideas/claudedev-cn.git"
+  },
+  "homepage": "https://yidu.bread333.fun/",
+  "engines": {
+    "node": ">=22.0.0"
+  },
+  "scripts": {
+    "build": "node build.mjs --complete",
+    "test": "node --test test/reader.cjs",
+    "build:cloudflare": "npm run build && node cloudflare/prepare.mjs",
+    "test:cloudflare": "node test/cloudflare.mjs"
+  },
+  "devDependencies": {
+    "jsdom": "24.1.3"
+  }
+}

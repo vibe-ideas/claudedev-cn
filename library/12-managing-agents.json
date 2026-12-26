@@ -1,0 +1,863 @@
+{
+  "index": 12,
+  "slug": "managing-agents",
+  "author": "Addy Osmani",
+  "date": "2026-11-07",
+  "kind": "X 长文",
+  "url": "https://x.com/i/article/2118901185377964033",
+  "canonical": "https://x.com/addyosmani/article/2119332146485891501",
+  "title": {
+    "en": "Your coding agents made you a manager",
+    "zh": "编程智能体让你当上了管理者"
+  },
+  "blocks": [
+    {
+      "type": "figure",
+      "src": "https://pbs.twimg.com/media/HWfhdJTasAAa-X_?format=jpg&name=medium",
+      "file": "assets/managing-agents/figure-01.jpg",
+      "width": 1200,
+      "height": 480,
+      "caption": "你与智能体的关系",
+      "rows": [
+        [
+          "Your coding agents made you a manager",
+          "编程智能体让你当上了管理者。"
+        ],
+        [
+          "you → agent × 4",
+          "图中你在上方，同时管理下方的 4 个智能体。"
+        ]
+      ]
+    },
+    {
+      "type": "p",
+      "en": "The skills for managing agents are pretty much the skills for managing a team, and you don't need to be a manager to learn them.",
+      "em": [
+        [
+          "EM",
+          "The skills for managing agents are pretty much the skills for managing a team, and you don't need to be a manager to learn them."
+        ]
+      ],
+      "zh": "管智能体需要的本事，跟带团队大同小异。你不用坐上管理岗位，也能学会这些本事。"
+    },
+    {
+      "type": "p",
+      "en": "If you're spending all day with a coding agent, you are managing. You're repeatedly selecting tasks, writing instructions, delegating, following up, evaluating results, and deciding what ships. The engineers who get the most out of agents aren't necessarily the ones who are best at prompt engineering. They're the ones who learned how to manage, intentionally or otherwise.",
+      "zh": "如果你整天都在和编程智能体打交道，那你已经在做管理了。你一遍遍地挑选任务、编写说明、分派工作、跟进进度、评估结果、决定哪些东西可以上线。最能用好智能体的工程师，未必是最擅长提示词工程的人。他们往往是那些有意无意间学会了管理的人。"
+    },
+    {
+      "type": "p",
+      "en": "This might be an unwelcome idea. Many of the engineers I admire took an individual contributor (IC) career path because they want to stay close to the work. They've seen friends become managers and disappear into their calendars. But I'm not telling you to become a manager like that. I'm using \"management\" in a specific sense: producing good outcomes by enabling others' work. And I'm certainly not saying agents are a substitute for managers or colleagues.",
+      "zh": "这个说法听起来可能不太讨喜。我欣赏的很多工程师之所以走个人贡献者（IC）这条职业道路，就是因为他们想离实际工作近一点。他们眼看着朋友当上经理，从此就淹没在满满当当的日程表里了。我没打算劝你当那样的经理。这里说的“管理”有很具体的含义，就是帮助别人把工作做好，借此取得好结果。我当然也没说智能体可以取代经理或同事。"
+    },
+    {
+      "type": "p",
+      "en": "Every gripe you have about bad managers is a bug report for interacting with agents. Think about handoffs. If you’ve experienced a bad one you may have got an ask that felt vague, lacked context or just had expectations shift a lot. The good news for ICs is that since you’ve been on the receiving end of handoffs for years, you might know what a good one looks like.",
+      "zh": "你对糟糕经理的每一条抱怨，都可以当作一份跟智能体打交道时的 bug 报告。想想交接工作这件事。碰上一次糟糕的交接，你接到的要求可能含糊不清，缺少背景，又或是对方的期望变来变去。对 IC 来说，好消息是你接了这么多年的活儿，很可能早就知道，好的交接是什么样子。"
+    },
+    {
+      "type": "p",
+      "en": "I've written before that your coding agents need a manager. I've also written about the quiet risk of delegation, cognitive surrender. This piece compares good engineering managers' practices with what we've learned from using and creating Claude Code. The sections are roughly ordered by impact, so that the most high-leverage habit comes first.",
+      "links": [
+        [
+          "your coding agents need a manager",
+          "https://addyosmani.com/blog/coding-agents-manager/"
+        ],
+        [
+          "cognitive surrender",
+          "https://addyosmani.com/blog/cognitive-surrender/"
+        ]
+      ],
+      "zh": "我以前写过，你的编程智能体需要一个管理者。我也写过委派工作时那种不易察觉的风险——把独立思考也让渡出去。这篇文章会把优秀工程经理的做法，与我们开发和使用 Claude Code 积累的经验放在一起看。各节大致按影响大小排序，最能放大工作成效的习惯排在最前面。"
+    },
+    {
+      "type": "heading",
+      "en": "Give it a way to check its work",
+      "zh": "给它一个自查的办法"
+    },
+    {
+      "type": "p",
+      "en": "Best practice: Provide the agent with a mechanism to validate its work, like a test suite, build, or screenshot, and have it show you the results as proof.",
+      "em": [
+        [
+          "STRONG",
+          "Best practice:"
+        ]
+      ],
+      "zh": "推荐做法。给智能体一套能验证自己工作的机制，比如测试套件、构建流程或截图，让它把结果展示出来作为证据。"
+    },
+    {
+      "type": "p",
+      "en": "Anti-pattern: Taking \"looks done\" as confirmation. This forces you to do all the validation, becoming the agent's test suite.",
+      "em": [
+        [
+          "STRONG",
+          "Anti-pattern:"
+        ]
+      ],
+      "zh": "常见误区。把“看起来做完了”当成确认。这样一来，所有验证工作都落到你身上，你成了智能体的测试套件。"
+    },
+    {
+      "type": "p",
+      "en": "Ask an experienced manager how they can be confident their team is producing good work without reading everything, and they'll talk about guardrails. CI, code review, dashboards, on-call, etc. Inexperienced managers who don't build guardrails end up validating everything themselves, and within a quarter they're the bottleneck. The same is true for agents. As the Claude Code best-practices guide explains, agents stop when the work looks done. If there's no validation, \"looks done\" is the only validation the agent has. Providing a mechanism to validate the work allows the agent to do the work, run the validator, see the failure, and correct it on its own. For a UI change, this can mean actually opening the page in a browser and iterating until it works and looks good.",
+      "links": [
+        [
+          "Claude Code best-practices guide",
+          "https://code.claude.com/docs/en/best-practices"
+        ]
+      ],
+      "zh": "问一位有经验的经理，不逐件过目，怎么知道团队交出来的活儿靠得住？他会谈到各种保障措施，比如 CI、代码评审、监控看板和值班机制。没经验的经理如果不建立这些机制，最终只好样样亲自验证。不到一个季度，自己就成了瓶颈。用智能体也是一样。Claude Code 最佳实践指南里提到，智能体觉得工作看起来完成了，就会停手。如果没有验证手段，“看起来做完了”就是它唯一的判断依据。给了它验证机制，它就能干完活、运行检查、看到失败，再自己修正。对于一处界面改动，这可能意味着真的在浏览器里打开页面，反复改到既好用又好看。"
+    },
+    {
+      "type": "p",
+      "en": "The validation mechanism can be almost anything, as long as it's something that yields a definitive pass/fail result. Think tests, build exit codes, linters, diff scripts, and screenshots. The guide notes that the command that runs these validations is the single most useful line you can have in your CLAUDE.md, the instructions file the agent starts each session with. Once you have the validation mechanism, here are some ways you can bring it into your workflow:",
+      "zh": "几乎什么都能用来做验证，只要它能明确告诉你通过还是失败。可以是测试、构建退出码、静态检查工具、差异比对脚本，也可以是截图。指南提到，执行这些验证的命令，是 CLAUDE.md 里最有用的一行。每次会话开始时，智能体都会读取这份指令文件。有了验证机制，你可以用下面几种方式把它纳入工作流程。"
+    },
+    {
+      "type": "ul",
+      "en": "Ask. \"Run the auth tests after, and continue until they pass.\"",
+      "em": [
+        [
+          "STRONG",
+          "Ask."
+        ]
+      ],
+      "restart": true,
+      "zh": "直接提出要求。“做完后运行身份验证相关的测试，继续做，直到全部通过。”"
+    },
+    {
+      "type": "ul",
+      "en": "Set a goal. With /goal, a separate model runs a condition check after every turn, which is most useful when doing long background work.",
+      "em": [
+        [
+          "STRONG",
+          "Set a goal."
+        ]
+      ],
+      "zh": "设定目标。使用 /goal，另一个模型会在每轮结束后检查条件是否满足。长时间在后台工作时特别有用。"
+    },
+    {
+      "type": "ul",
+      "en": "Enforce. A Stop hook can prevent the turn from completing until the typecheck passes.",
+      "em": [
+        [
+          "STRONG",
+          "Enforce."
+        ]
+      ],
+      "zh": "强制执行。可以用 Stop 钩子拦住会话，在类型检查通过之前不允许这一轮结束。"
+    },
+    {
+      "type": "ul",
+      "en": "Have it reviewed. /code-review sends the diff to a new subagent (which didn't see your conversation) for review, like how authors don't approve their own PRs.",
+      "em": [
+        [
+          "STRONG",
+          "Have it reviewed."
+        ]
+      ],
+      "zh": "交给别人评审。/code-review 会把代码差异交给一个没看过你们对话的新子智能体来审，就像我们不让作者批准自己的 PR 一样。"
+    },
+    {
+      "type": "p",
+      "en": "You can even control the scope of the review. If you ask it to find problems, it will always find something. But if you ask it to find correctness issues and ignore style, it will do that. This is how good managers learn to ask for feedback, as well. Most of the functionality in the Claude Code toolkit is all about tightening this loop. Skills, hooks, subagents, and MCP all exist to bridge the gap between doing the work and validating the work, so your focus is only on the things the agent couldn't validate. This is what experienced engineering managers do.",
+      "zh": "你甚至可以控制评审范围。叫它找问题，它总能找出点什么。让它只看正确性、略过风格，它也会照办。好的管理者也会学着这样征求反馈。Claude Code 工具箱里的大部分功能都在设法缩短这个循环。技能、钩子、子智能体和 MCP，都在缩短从动手做到验证结果之间的距离，让你只需关注智能体自己验证不了的事情。有经验的工程经理做的就是这种事。"
+    },
+    {
+      "type": "heading",
+      "en": "Set clear context",
+      "zh": "把背景交代清楚"
+    },
+    {
+      "type": "p",
+      "en": "Best practice: Provide a clear summary of what the agent can't know by inspecting the repo, including: the task's objective and why it's important, constraints, out-of-scope items, and success criteria.",
+      "em": [
+        [
+          "STRONG",
+          "Best practice:"
+        ]
+      ],
+      "zh": "推荐做法。把智能体翻遍仓库也没法知道的事情讲清楚。任务目标是什么，为什么重要，有哪些约束，哪些不在范围内，怎样才算成功。"
+    },
+    {
+      "type": "p",
+      "en": "Anti-pattern: Passing a one-line task, while the real expectations live in your head, or padding the brief with things the agent would discover by reading the code.",
+      "em": [
+        [
+          "STRONG",
+          "Anti-pattern:"
+        ]
+      ],
+      "zh": "常见误区。只丢过去一句任务描述，真正的期望全留在自己脑子里。或者反过来，在说明里塞满智能体读代码就能发现的东西。"
+    },
+    {
+      "type": "p",
+      "en": "Effective managers provide clear descriptions of the desired outcome, constraints, and objectives. They articulate what the work should accomplish, but give the person doing the work the freedom to figure out how to do it. In the military, they call it commander's intent. At Netflix, they call it \"context, not control.\"",
+      "zh": "称职的管理者会清楚地交代期望的结果、约束和目标。他们把要达成的效果讲明白，再让做事的人自己决定怎么做。军队里把这叫作“指挥官意图”。在 Netflix，有句话叫“靠提供上下文来带团队，别靠管控”。"
+    },
+    {
+      "type": "p",
+      "en": "The challenge of working with agents is that it's hard to know what context the agent is missing. The first thing a coding agent does on every task is read your code. Current models are fantastic at picking up on your folder structure, conventions, and test set-up much faster than you could describe them.",
+      "zh": "和智能体一起工作，难就难在你不知道它还缺哪些背景。编程智能体接到每个任务，第一件事就是读你的代码。今天的模型很擅长弄清目录结构、项目惯例和测试环境，比你开口描述快得多。"
+    },
+    {
+      "type": "p",
+      "en": "Before you write anything down, think about what the agent can figure out on its own. If the agent can read it in your code, and it would actually go read it, you don't need to say anything. Spend your words on the parts that are not in the repo - e.g. a meeting decision, someone's internal process for deploying, why this task is important, and what it means to be done this time.",
+      "zh": "下笔之前，先想一想哪些事智能体自己就能弄明白。如果有件事能从代码里读出来，而且它确实会去读，你就不用再说了。把笔墨留给那些仓库里没写的东西，比如会上做的决定、某位同事在内部部署服务的流程、为什么要做这项任务，以及这一回做到什么地步才算完成。"
+    },
+    {
+      "type": "p",
+      "en": "Let's take the example of a vague task, \"make the dashboard faster\", and turn it into a prompt. The numbers here are just for example.",
+      "zh": "拿一个模糊的任务“让看板快一点”来举例，把它改写成一条提示词。下面的数字仅作示范。"
+    },
+    {
+      "type": "code",
+      "prompt": true,
+      "en": "Get p95 load time for the /team dashboard under 2s for orgs with 10k+ members.\n\nWhy: enterprise admins open it daily, and slow loads are their top support ticket.\n\nConstraints: no schema changes; keep the API response shape.\n\nOut of scope: UI changes; caching the whole page.\nCheck: run scripts/perf/team.sh and show before and after numbers.",
+      "em": [
+        [
+          "CODE",
+          "Get p95 load time for the /team dashboard under 2s for orgs with 10k+ members.\n\nWhy: enterprise admins open it daily, and slow loads are their top support ticket.\n\nConstraints: no schema changes; keep the API response shape.\n\nOut of scope: UI changes; caching the whole page.\nCheck: run scripts/perf/team.sh and show before and after numbers."
+        ]
+      ],
+      "zh": "对于成员数在 1 万及以上的组织，把 /team 看板的加载时间 p95 降到 2 秒以下。\n\n原因是企业管理员每天都要开这个页面，加载慢是他们提交支持工单最多的问题。\n\n约束是不能改 schema，必须保持 API 响应结构不变。\n\n修改 UI 和缓存整页都不在这次的范围内。\n验证时运行 scripts/perf/team.sh，给出改动前后的数字。",
+      "language": "bash"
+    },
+    {
+      "type": "p",
+      "en": "You don't need to do this for every task. If you're doing discovery work, it's totally fine to write a generic prompt. You'll just refine a little more as you go. If you're not ready to write a prompt, have the agent interview you until it could write the spec, save that spec to a file, and then start a new session with the agent to build from that. You can use that spec to review against later.",
+      "zh": "不是所有任务都要写到这个程度。还在探索时，给个笼统的提示完全没问题，边做边细化就行。如果还没准备好写提示词，可以让智能体采访你，问到它能写出规格说明为止。把说明存进文件，另开一个会话，让智能体照着实现。以后评审，也可以拿这份说明来对照。"
+    },
+    {
+      "type": "p",
+      "en": "You might also need to give your agent access to other tools, like your issue tracker, error dashboard, or team chat. Treat your agent the same way you'd treat a new hire on your team. If it's a CLI tool it already knows about, like gh, you often won't need to tell it anything.",
+      "zh": "你还可能需要让智能体使用其他工具，比如问题跟踪系统、错误监控看板或团队聊天工具。就把它当成刚进团队的新同事。对于 gh 这类它已经熟悉的命令行工具，你往往一句话都不用多说。"
+    },
+    {
+      "type": "heading",
+      "en": "Make every correction compound",
+      "zh": "让每次纠正都能在以后继续起作用"
+    },
+    {
+      "type": "p",
+      "en": "Best practice: When you correct the same thing more than once, document it in the team's CLAUDE.md or turn it into a shared skill. Over time, check if newer models reduce the need for these corrections.",
+      "links": [
+        [
+          "CLAUDE.md",
+          "http://claude.md/"
+        ]
+      ],
+      "em": [
+        [
+          "STRONG",
+          "Best practice:"
+        ]
+      ],
+      "zh": "推荐做法。同一件事纠正了不止一次，就把它写进团队的 CLAUDE.md，或者做成共享技能。过一段时间再看看，换了新模型，这些纠正是否还有必要。"
+    },
+    {
+      "type": "p",
+      "en": "Anti-pattern: Manually correcting the same thing every session or relying on tacit knowledge that only exists on your own machine.",
+      "em": [
+        [
+          "STRONG",
+          "Anti-pattern:"
+        ]
+      ],
+      "zh": "常见误区。每个会话都靠人纠正同一件事，或者依赖只存在于自己电脑上的隐性知识。"
+    },
+    {
+      "type": "p",
+      "en": "Teams that maximize the value of CLAUDE.md update it semi often and write down lessons learned from mistakes worth preventing. Some teams even mention @claude in code reviews, turning feedback into a permanent policy. Keep CLAUDE.md concise. Here are the types of things that belong in it:",
+      "links": [
+        [
+          "@claude",
+          "https://x.com/claude"
+        ]
+      ],
+      "zh": "最能发挥 CLAUDE.md 价值的团队，隔一阵子就会更新它，写下那些值得避免重犯的错误带来的教训。有些团队甚至会在代码评审里提及 @claude，把反馈直接变成长久生效的规则。CLAUDE.md 要简练。下面这些内容值得写进去。"
+    },
+    {
+      "type": "ul",
+      "en": "How to verify something (exact commands)",
+      "restart": true,
+      "zh": "怎样验证某件事，写出确切命令。"
+    },
+    {
+      "type": "ul",
+      "en": "Misleading areas of the code",
+      "zh": "代码里容易让人误解的地方。"
+    },
+    {
+      "type": "ul",
+      "en": "Decisions that don't exist in the repo",
+      "zh": "仓库里找不到的决定。"
+    },
+    {
+      "type": "ul",
+      "en": "Anything you've corrected twice",
+      "zh": "任何你已经纠正过两次的事。"
+    },
+    {
+      "type": "p",
+      "en": "These are all examples of the compounding nature of written information. It outlasts people changing teams and models getting replaced.",
+      "zh": "这些例子说明，写下来的信息能不断积累价值。哪怕人换了团队、模型换了版本，文字还在。"
+    },
+    {
+      "type": "heading",
+      "en": "Let it decide, and enforce only what can't bend",
+      "zh": "让它自己判断，只强制执行没有商量余地的规则"
+    },
+    {
+      "type": "p",
+      "en": "Best practice: Let the agent decide by default and only use hard enforcement (e.g. hooks, deny rules) for the few things that must always or never happen.",
+      "em": [
+        [
+          "STRONG",
+          "Best practice:"
+        ]
+      ],
+      "zh": "推荐做法。默认让智能体自己决定。只有极少数必须始终做到或绝对不能做的事，才用硬性机制来约束，比如钩子和拒绝规则。"
+    },
+    {
+      "type": "p",
+      "en": "Anti-pattern: You write rules in ALL CAPS, define hooks for optional preferences, or keep habits from older models long after newer models outgrew them.",
+      "em": [
+        [
+          "STRONG",
+          "Anti-pattern:"
+        ]
+      ],
+      "zh": "常见误区。把规则写成全大写字母，为可有可无的偏好设置钩子，或者新模型早就不需要了，你还沿用对付旧模型的习惯。"
+    },
+    {
+      "type": "p",
+      "en": "Andy Grove's High Output Management describes this as task-relevant maturity: the level of supervision should depend on a person's history of performance in that specific task, not their overall capability.",
+      "em": [
+        [
+          "EM",
+          "High Output Management"
+        ]
+      ],
+      "zh": "安迪·格鲁夫在《高产出管理》里用“任务相关成熟度”来解释这件事。该监督到什么程度，要看一个人以往在这项具体任务上的表现，不能只看他的总体能力。"
+    },
+    {
+      "type": "p",
+      "en": "An old piece of advice for new managers says the same thing: give people a little more latitude than you're comfortable with while backing them up and holding them accountable.",
+      "zh": "给新经理的一条老建议说的也是同样的道理。让人拥有比你觉得放心的程度再多一点的自主权，同时在背后支持他们，也让他们对结果负责。"
+    },
+    {
+      "type": "p",
+      "en": "Claude Code takes this and makes it explicit: prompts, CLAUDE.md, and skills are requests that the model can consider and choose to act on; hooks, deny rules, and managed settings are requirements that are always enforced. In most cases, you want the agent to make the call. There are often cases where the model, looking at real code, is better placed to judge if a guideline applies than a rule you set ahead of time. Use enforcement to set hard requirements such as \"never edit the generated client\" or \"always run the license-header script.\" In particular, new terminal and VS Code sessions start in auto mode, with a classifier that will filter out unsafe behaviors like deploying to production or force pushing over someone's work.",
+      "zh": "Claude Code 把这种区分摆到了明面上。提示词、CLAUDE.md 和技能是请求，模型可以权衡后决定是否照做。钩子、拒绝规则和托管设置属于始终强制执行的要求。大多数时候，你应该让智能体自己拿主意。看着真实代码的模型，往往比你事先定下的规则更能判断某条指引是否适用。硬性机制留给“绝不编辑生成的客户端代码”“始终运行许可证头脚本”这样的要求。特别是，新建的终端和 VS Code 会话从自动模式开始，分类器会过滤掉一些不安全的行为，比如部署到生产环境，或是强制推送、覆盖别人的工作。"
+    },
+    {
+      "type": "p",
+      "en": "The guide's advice has two sides. If you're putting more emphasis on a CLAUDE.md line and the agent still isn't picking it up, it should be a hook. If a hook is expressing a preference instead of a requirement, it should be removed in favor of letting the agent call the shots. It's like your team deciding to retire a process that is no longer useful. This also means adjusting when you have a new model. The guide keeps a list of habits you can stop: ALL CAPS directions, \"think harder\" (effort is a setting now), and \"don't be lazy.\" With current models, these tend to lead to over-enforced rules and overwork. With agents, over-process is the new micromanagement.",
+      "zh": "指南给的建议有两面。如果你一再加重 CLAUDE.md 里某句话的语气，智能体还是注意不到，就该把它变成钩子。如果一个钩子表达的只是一项偏好，就该撤掉，让智能体自己判断。这跟团队决定淘汰一套已经没用的流程一样。换了新模型，也要跟着调整。指南列出了一些可以放下的习惯，比如用全大写字母下指令，要求“再用力想想”（现在思考深度有专门的设置），还有“别偷懒”。对今天的模型，这些说法往往会让它把规则执行得过头，做太多无用功。面对智能体，流程定得太多，就是另一种事无巨细的干预。"
+    },
+    {
+      "type": "heading",
+      "en": "Plan before it builds",
+      "zh": "先做好计划，再开始实现"
+    },
+    {
+      "type": "p",
+      "en": "Best practice: Set an agreed-upon plan before the agent starts coding, read for underlying assumptions, and partition tasks into non-overlapping parallel work.",
+      "em": [
+        [
+          "STRONG",
+          "Best practice:"
+        ]
+      ],
+      "zh": "推荐做法。智能体动手写代码之前，就计划达成一致。读计划时留心它暗含的假设，把任务拆成彼此不重叠、能并行推进的工作。"
+    },
+    {
+      "type": "p",
+      "en": "Anti-pattern: Allowing multiple agents to tackle overlapping tasks simultaneously, then spending the afternoon resolving merge conflicts and duplicated decisions.",
+      "em": [
+        [
+          "STRONG",
+          "Anti-pattern:"
+        ]
+      ],
+      "zh": "常见误区。让多个智能体同时处理范围重叠的任务，结果一下午都耗在解决合并冲突和梳理重复决策上。"
+    },
+    {
+      "type": "p",
+      "en": "A good workflow here is to first enter plan mode and iterate on your plan until you have the right one, then delegate the coding. With a good plan, the model can often build it all in a single pass. For larger tasks, use a second session to look through the plan as a staff engineer would; it's a design review, which is the cheapest place to catch a wrong turn. When reviewing the plan, look for underlying assumptions (in a 1:1 this would be asking, \"What are you unsure about?\").",
+      "zh": "一个好用的流程是先进计划模式，反复打磨出合适的方案，然后再把编码交出去。计划够好时，模型往往一遍就能把东西做出来。较大的任务可以另开一个会话，让它像资深技术骨干那样审一遍方案。这相当于做设计评审，在这个阶段发现方向走错了，代价最低。审计划时要找出隐含假设，换成一对一谈话，你会问：“哪些地方你还没把握？”"
+    },
+    {
+      "type": "p",
+      "en": "Decomposition is increasingly being delegated to agents. /batch in Claude Code takes a big mechanical change and creates 5 to 30 tasks, displays the plan, executes them in separate worktrees (separate checkouts of the repo), and creates a PR for each one. You no longer need to divide up the work, just check the slices for overlap and make sure shared interfaces land first. Without this, you might get a false level of parallelism. Five agents taking on overlapping tasks won't lead to five times the output, it leads to one merge conflict with five authors.",
+      "zh": "如今，拆任务这件事也越来越多地交给智能体。Claude Code 的 /batch 能把一大批机械性的修改拆成 5 到 30 个任务，展示计划，在相互独立的工作树（同一仓库的不同签出副本）里执行，并为每项任务各开一个 PR。你不必亲自拆分，只要检查各部分有没有重叠，确保共用接口先合入。少了这一步，所谓并行可能只是表象。五个智能体接手彼此重叠的任务，带来的可能是五个人共同制造的一场合并冲突，离五倍产出差得远。"
+    },
+    {
+      "type": "heading",
+      "en": "Steer early, reset fast",
+      "zh": "尽早纠偏，及时重来"
+    },
+    {
+      "type": "p",
+      "en": "Best practice: Watch the first minute and steer the agent. As soon as you see it go off course, correct. If you've already made two failed attempts to correct the agent, start anew with a fresh session and better prompt.",
+      "em": [
+        [
+          "STRONG",
+          "Best practice:"
+        ]
+      ],
+      "zh": "推荐做法。先看着智能体干上一分钟，给它指方向。一发现偏航，马上纠正。已经纠正过两次还没成功，就换个新会话，用一条写得更好的提示重新开始。"
+    },
+    {
+      "type": "p",
+      "en": "Anti-pattern: Adding a third or fourth attempt to correct the agent, instead of correcting the request.",
+      "em": [
+        [
+          "STRONG",
+          "Anti-pattern:"
+        ]
+      ],
+      "zh": "常见误区。任务要求不改，却第三次、第四次尝试纠正智能体。"
+    },
+    {
+      "type": "p",
+      "en": "An experienced manager knows that if a capable person has a miss multiple times, the problem might be upstream with the instructions, context or scope. The agent version is explicit: as soon as the agent goes off course, hit Esc. If you've already made two failed attempts to correct the agent, clear the session and write a better prompt, incorporating the lessons you learned. A third attempt to correct the agent is mostly just more information that the model has to keep re-reading and re-processing (including failed attempts).",
+      "zh": "有经验的经理知道，一个有能力的人如果连续几次没做好，问题可能出在更早交代的指令、背景或范围上。换成智能体，做法很明确。它一跑偏就按 Esc。两次纠正都无效，就清空会话，把刚才学到的教训写进一条更好的提示词。第三次再纠正，多半只是增加了模型要反复阅读和处理的信息，连失败的尝试也要跟着再读。"
+    },
+    {
+      "type": "p",
+      "en": "Cheap rollback is also changing the game. /rewind rolls the code and conversation to an earlier point, making it low-risk to try a more ambitious approach first. Good managers do the same with employees: if undoing a mistake is cheap, let them try an ambitious approach. Then run the retro afterwards, and generalize the fix into CLAUDE.md if applicable.",
+      "zh": "回退成本越来越低，也在改变做事的方式。/rewind 可以把代码和对话一起退回之前某个节点，先试一次更有野心的方案，风险也很小。好经理对员工也一样。犯了错很容易撤销，就让他们试试大胆的办法。之后再复盘，如果合适，把修正办法归纳成通用做法，写进 CLAUDE.md。"
+    },
+    {
+      "type": "heading",
+      "en": "Delegate the task, never the judgment",
+      "zh": "工作可以交出去，判断得自己做"
+    },
+    {
+      "type": "p",
+      "en": "Best practice: The agent does the work, you decide the important things: product calls, security boundaries, what ships. Treat every diff like you're going to get paged for it.",
+      "em": [
+        [
+          "STRONG",
+          "Best practice:"
+        ]
+      ],
+      "zh": "推荐做法。智能体干活，你决定要紧的事，包括产品取舍、安全边界和什么可以发布。审每份代码差异时，都当作它一出问题，值班电话就会打给你。"
+    },
+    {
+      "type": "p",
+      "en": "Anti-pattern: Approving large diffs because the tests are green and the names look reasonable. This is not code review, this is code ratification.",
+      "em": [
+        [
+          "STRONG",
+          "Anti-pattern:"
+        ]
+      ],
+      "zh": "常见误区。看到测试全绿、命名看起来也合理，就批准一大份改动。这样做只是给代码盖了个章，谈不上评审。"
+    },
+    {
+      "type": "p",
+      "en": "No manager can say \"my report shipped that, not me.\" The same is true for every agent you run. I've fallen into this trap myself. I told an agent to research gaps with competitors and write local PRs to close those gaps. I read the research, skimmed the code and almost went ahead and pushed changes that added complexity for users for little gain. I had delegated the work, and almost delegated the decision as well. It's an easy trap to fall into: it's a 600-line diff, the names look reasonable, the tests are green, approve.",
+      "zh": "没有哪个经理能说：“那是我下属发布的，跟我没关系。”你运行的每个智能体也一样。我自己就掉进过这个坑。我让智能体研究我们和竞品之间的差距，在本地准备好相应的 PR 来补齐差距。我读了调研报告，扫了眼代码，差一点就把那些给用户添了麻烦、收益却很小的改动推了出去。我把工作交了出去，险些连决定也一起交了出去。这个坑太容易踩了。600 行的改动，命名挺合理，测试全绿，批准。"
+    },
+    {
+      "type": "p",
+      "en": "It makes sense to split tasks this way: let agents do the style, linting, follow-ups to reviews, typical bugs and unit testing, but let humans handle security boundaries, compliance and product decisions.",
+      "zh": "这样分工比较合理。风格、静态检查、跟进评审、常见 bug 和单元测试交给智能体。安全边界、合规和产品决策交给人。"
+    },
+    {
+      "type": "p",
+      "en": "Coordination works the same way. An agent can keep track of handoffs, but deciding between competing requests and getting people to actually commit is still a human job.",
+      "zh": "协调工作同理。智能体能跟踪交接进度，但多个需求互相冲突时怎么取舍，怎样让人真正承诺把事做下来，仍然是人的工作。"
+    },
+    {
+      "type": "p",
+      "en": "You don't need to be in the inner loop of every change. What you do need to own are the outer loops: what the constraints are, how much of the output you actually read, what evidence you keep, and what a human has to sign off on. And keep changes small, since the unit of review is the unit of comprehension.",
+      "zh": "你不必参与每次改动里每一步具体操作。你要负责的是外面那一层决策。有哪些约束，产出的东西你实际读多少，要保留哪些证据，什么事必须由人签字。每次改动也要尽量小，因为你一次评审的内容，也得是你一次能理解的分量。"
+    },
+    {
+      "type": "heading",
+      "en": "Design the run that doesn't need you",
+      "zh": "设计一趟不需要你在场的任务"
+    },
+    {
+      "type": "p",
+      "en": "Best practice: Before deploying an autonomous task, define done, the self-verification, the boundaries, the guardrails, and the human approval.",
+      "em": [
+        [
+          "STRONG",
+          "Best practice:"
+        ]
+      ],
+      "zh": "推荐做法。在启动一项自主任务之前，定义好怎样算完成、怎样自我验证、活动边界在哪、有什么限制，以及哪些事要人批准。"
+    },
+    {
+      "type": "p",
+      "en": "Anti-pattern: Starting a long-running process before bed, without a definition of done or a stopping point, and waking up the next morning to find out that your model has been working overnight on a faulty premise.",
+      "em": [
+        [
+          "STRONG",
+          "Anti-pattern:"
+        ]
+      ],
+      "zh": "常见误区。睡前启动一个长期运行的任务，既没定义怎样算完成，也没规定何时停。第二天早上一看，模型按一个错误的前提忙活了一整夜。"
+    },
+    {
+      "type": "p",
+      "en": "Skip-level managers don't manage the work of individual engineers; they manage the work of goals, guardrails, checkpoints, and leads. AI agents are following a similar trajectory. They are already delegating parts of a task to sub-agents, and they can run autonomously on schedules, after CI failures or after new pull requests are opened. The frontier is self-governing systems that can autonomously start, self-verify, and only call for human intervention when decisions are needed.",
+      "zh": "隔级管理者的工作重点在于目标、约束、检查节点和带队的人，通常不直接过问每名工程师的具体工作。AI 智能体也在往类似的方向发展。它们已经会把一部分任务分给子智能体，还能按计划自主运行，或者在 CI 失败、新 PR 创建后自动开始工作。走在最前面的是那些能自主管理的系统，自己启动，自己验证，只在需要做决定时才请人介入。"
+    },
+    {
+      "type": "p",
+      "en": "The role shifts from controlling the session to designing your loops. The five questions to ask yourself when designing an unattended run are the same questions a good manager asks before giving a senior engineer a project and going on vacation:",
+      "zh": "你的角色也从控制一次会话，转向设计整个工作循环。设计一次无人值守的任务时，有五个问题要问自己。一个好经理把项目交给高级工程师、准备动身休假之前，也会问同样的问题。"
+    },
+    {
+      "type": "ul",
+      "en": "Does it know what done looks like? (Goal condition, spec file, or a failing test it has to turn green.)",
+      "em": [
+        [
+          "STRONG",
+          "Does it know what done looks like?"
+        ]
+      ],
+      "restart": true,
+      "zh": "它知道做成什么样才算完成吗？（目标条件、规格文件，或者一条必须修到通过的失败测试。）"
+    },
+    {
+      "type": "ul",
+      "en": "Does it have a self-verification mechanism? (Test suite, Stop hook, or review step.)",
+      "em": [
+        [
+          "STRONG",
+          "Does it have a self-verification mechanism?"
+        ]
+      ],
+      "zh": "它有自我验证的办法吗？（测试套件、Stop 钩子或评审环节。）"
+    },
+    {
+      "type": "ul",
+      "en": "What are its boundaries? (Permission controls, sandbox, worktree, or the one branch it's allowed to push to.)",
+      "em": [
+        [
+          "STRONG",
+          "What are its boundaries?"
+        ]
+      ],
+      "zh": "它能在哪个范围内活动？（权限控制、沙箱、工作树，或唯一允许它推送的分支。）"
+    },
+    {
+      "type": "ul",
+      "en": "What are its guardrails? (Turn limit or spend limit.)",
+      "em": [
+        [
+          "STRONG",
+          "What are its guardrails?"
+        ]
+      ],
+      "zh": "有什么限制防止它跑过头？（交互轮数上限或费用上限。）"
+    },
+    {
+      "type": "ul",
+      "en": "Where does it produce output, and who approves it? (A PR or summary, and a human approval of any non-reversible actions.)",
+      "em": [
+        [
+          "STRONG",
+          "Where does it produce output, and who approves it?"
+        ]
+      ],
+      "zh": "它把结果交到哪里，由谁批准？（交付 PR 或摘要，任何不可逆操作都须由人批准。）"
+    },
+    {
+      "type": "p",
+      "en": "The guide has two more habits that managers will recognize as good practices: pilot, i.e., get a batch job to run on three files, iterate the prompt, then run the rest; and watch the first few runs of anything new before you trust it unattended. Think of it as a probation period.",
+      "zh": "指南还推荐了两个习惯，管理者应该一看就觉得眼熟。一是先试点，例如批处理先拿 3 个文件试跑，改好提示词再跑其余文件。二是新东西头几次运行时，先在旁边看着，之后再放心交给它独自跑。就当是试用期吧。"
+    },
+    {
+      "type": "heading",
+      "en": "Scale verification, not attention",
+      "zh": "扩大验证能力，别指望注意力也跟着增长"
+    },
+    {
+      "type": "p",
+      "en": "Best practice: Scale up the use of agents only as fast as checks, goals and fresh reviewers can take over the watching, and measure quality in addition to throughput.",
+      "em": [
+        [
+          "STRONG",
+          "Best practice:"
+        ]
+      ],
+      "zh": "推荐做法。检查、目标和使用全新上下文的评审者能接手多少监督工作，你就把智能体的使用规模扩大多少。衡量吞吐量时，也要衡量质量。"
+    },
+    {
+      "type": "p",
+      "en": "Anti-pattern: Opening more sessions than you can review well, and measuring success by how much code the AI wrote.",
+      "em": [
+        [
+          "STRONG",
+          "Anti-pattern:"
+        ]
+      ],
+      "zh": "常见误区。开的会话多到自己根本审不过来，还拿 AI 写了多少代码衡量成效。"
+    },
+    {
+      "type": "p",
+      "en": "Managers learn their span of control pretty quickly. Past a certain number of direct reports, everyone gets less of the manager and the quality goes down. The same is true for agents. It's what I call the orchestration tax: Past the first few agents, each additional agent requires more of your attention than the last. Most days I run four or five background agents and a few local sessions, and some days that's too many.",
+      "zh": "经理很快就能摸清自己带得了多少人。直接汇报的人超过一定数量，经理能分给每个人的时间就少了，质量也会下降。智能体也一样。我把这种额外开销叫作“调度税”。过了最初那几个，之后每多一个智能体，需要你额外投入的注意力就比上一个更多。大多数日子里，我会跑四五个后台智能体，外加几个本地会话。有些日子，连这样都嫌多。"
+    },
+    {
+      "type": "p",
+      "en": "Managing lots of sessions isn't about being super-focused, it's about delegating most of the monitoring to self-evaluation, goals and new-context reviewers and reserving attention for decisions. It also helps to have notifications instead of polling and a centralized view of the background jobs. You can't scale the number of agents by monitoring more, only by needing to monitor less. Then measure the system rather than the activity. Useful metrics include cycle time for PRs, ramp up time for new employees and the frequency of reverts or rework. Measuring the percentage of AI-written code isn't a useful goal, because what you're aiming for is quality and reliability. Grove's rule of measuring with a countermeasure applies here: If you measure the number of PRs merged, then also measure reverts and rework.",
+      "zh": "想管好很多会话，指望自己格外专注是行不通的。要把大部分监看工作交给自评机制、目标检查和使用新上下文的评审者，自己把注意力留给决策。让系统有事就通知你，省去反复查看，再把后台任务集中展示，也都很有帮助。只有让需要你盯着的事变少，才能带动更多智能体。接下来，衡量整套系统的效果，别光数做了多少动作。有用的指标包括 PR 周期、新员工上手时间、回退或返工的频率。把 AI 所写代码的占比定成目标没什么意义，因为你想要的是质量和可靠性。格鲁夫主张每个衡量指标都要配一个制衡指标，在这里同样适用。统计合并了多少 PR，就同时统计回退和返工。"
+    },
+    {
+      "type": "heading",
+      "en": "Decide what not to build",
+      "zh": "决定哪些东西不做"
+    },
+    {
+      "type": "p",
+      "en": "Best practice: Ask who needs it, how you'll know it worked and what would make you stop, and limit WIP.",
+      "em": [
+        [
+          "STRONG",
+          "Best practice:"
+        ]
+      ],
+      "zh": "推荐做法。问清楚谁需要它、怎么知道它起了作用、什么情况下应该叫停，同时限制在制工作量（WIP）。"
+    },
+    {
+      "type": "p",
+      "en": "Anti-pattern: Just throwing every plausible idea into a PR; after all it's cheap to build. You'll now have a junk drawer the team needs to review, secure and maintain.",
+      "em": [
+        [
+          "STRONG",
+          "Anti-pattern:"
+        ]
+      ],
+      "zh": "常见误区。反正做起来便宜，看似可行的点子就全塞进 PR。现在你有了一抽屉杂物，团队得逐一评审、保障安全、长期维护。"
+    },
+    {
+      "type": "p",
+      "en": "The most important word a manager says is often \"no.\" With agents, it's harder to say no. It's nearly free to start work and you can throw any plausible idea into a PR by lunch. But you'll now have a bunch of PRs that the team needs to review, secure, support and maintain. Review and validation are the scarce resources now.",
+      "zh": "管理者嘴里最重要的一个字往往是“不”。有了智能体，说“不”更难了。启动工作的成本几乎为零。任何听起来还行的点子，中午吃饭前就能做成一个 PR。可接下来，团队就得评审、保障安全、提供支持、维护一大批 PR。如今稀缺的是评审和验证的能力。"
+    },
+    {
+      "type": "p",
+      "en": "In fact, the old management questions matter now more than they used to. Who asked for it? How do we measure success? How do we know when to stop? If it's cheap to build the hard question is not \"can we?\" but \"should we?\"",
+      "zh": "事实上，那几个老生常谈的管理问题现在比以前还重要。谁提的需求？怎样衡量成效？怎么知道何时该停？做东西变便宜之后，“能不能做”很好回答，难的是“该不该做”。"
+    },
+    {
+      "type": "heading",
+      "en": "Where the analogy breaks",
+      "zh": "这个类比在哪些地方不成立"
+    },
+    {
+      "type": "p",
+      "en": "Best practice: Follow management best practices, but account for the differences in the agent model, like cheap rework, how quick they are to agree, and strengths that shift with every model release.",
+      "em": [
+        [
+          "STRONG",
+          "Best practice:"
+        ]
+      ],
+      "zh": "推荐做法。沿用好的管理习惯，同时留意智能体的特殊之处。返工很便宜，它们很容易表示赞同，擅长的事情也会随着每次模型发布而变化。"
+    },
+    {
+      "type": "p",
+      "en": "Anti-pattern: Thinking that an agent is just like a junior developer, or that you're prepared to manage five people because you can run five agents.",
+      "em": [
+        [
+          "STRONG",
+          "Anti-pattern:"
+        ]
+      ],
+      "zh": "常见误区。把智能体当成一个初级开发者，或者觉得自己既然能同时跑五个智能体，就已经准备好带五个人了。"
+    },
+    {
+      "type": "p",
+      "en": "The analogy is a useful but imperfect one, and the best practitioners of this work are aware of where it is imperfect:",
+      "zh": "这个类比很有用，却并不完全贴切。最擅长这件事的人，清楚地知道哪些地方不能照搬。"
+    },
+    {
+      "type": "ul",
+      "en": "Managing people is harder, and the skills don't transfer back. You're not prepared to manage five people because you've run five agents. There is no equivalent for motivation, conflict, career development, or months-long trust building.",
+      "em": [
+        [
+          "STRONG",
+          "Managing people is harder, and the skills don't transfer back."
+        ]
+      ],
+      "restart": true,
+      "zh": "管人更难，而且这些本事没法反过来照搬到人身上。跑过五个智能体，并不意味着你已经能带五个人。怎么激励人、化解冲突、帮助人发展职业生涯、用几个月建立信任，这些事在智能体身上都没有对应项。"
+    },
+    {
+      "type": "ul",
+      "en": "Rework is almost free. You can ask an agent things you would never ask of a person. If a technical debate happens at the whiteboard, the agent can build two or three options and you can compare them.",
+      "em": [
+        [
+          "STRONG",
+          "Rework is almost free."
+        ]
+      ],
+      "zh": "返工几乎不花钱。有些要求，你绝不会向一个人提出，却可以让智能体去做。白板前起了技术争论，智能体能把两三个方案都做出来，供大家对比。"
+    },
+    {
+      "type": "ul",
+      "en": "Agents don't have experience, just a notebook. Auto memory only records notes on one machine. They don't transfer to your teammates' sessions. They aren't the experience and judgment you develop over the course of your career, and you need to write those lessons down for the whole team.",
+      "em": [
+        [
+          "STRONG",
+          "Agents don't have experience, just a notebook."
+        ]
+      ],
+      "zh": "智能体只有笔记本，没有阅历。自动记忆只会把笔记记在一台机器上，不会传进队友的会话。它代替不了你在职业生涯中逐渐积累的经验和判断力。这些教训得由你写下来，给整个团队看。"
+    },
+    {
+      "type": "ul",
+      "en": "Agents are eager and confident. If you ask a good engineer to do something wrong, they push back. Agents are more likely to do what you ask, and you're likely to overtrust them. In Wharton research on cognitive surrender, participants accepted faulty AI answers most of the time, and grew more confident. You can counter the overconfidence by asking the agent to argue against its own answer.",
+      "em": [
+        [
+          "STRONG",
+          "Agents are eager and confident."
+        ]
+      ],
+      "zh": "智能体很热心，也很自信。你让优秀的工程师去做一件错事，他们会反驳。智能体却更可能照办，你也更容易过于相信它。沃顿商学院关于“认知让渡”的研究中，参与者大多数时候都接受了 AI 的错误答案，而且还变得更有信心。为了抵消这种过度自信，可以让智能体反驳自己的答案。"
+    },
+    {
+      "type": "ul",
+      "en": "You only have one agent archetype, and it changes every few months. Human teams have diverse skills and strengths. All your agents have the same strengths and weaknesses, which shift with each model release.",
+      "em": [
+        [
+          "STRONG",
+          "You only have one agent archetype, and it changes every few months."
+        ]
+      ],
+      "zh": "你手里的智能体基本都是一个模子出来的，这个模子每隔几个月还会变一次。人的团队里，大家各有技能和所长。你手里的智能体却共享相同的长处和短处，每次发布新模型，这些长处和短处又会改变。"
+    },
+    {
+      "type": "ul",
+      "en": "You still have to train your junior devs. When agents take over the starter work junior devs need to learn the fundamentals of the craft, you have to create those reps intentionally as a manager.",
+      "em": [
+        [
+          "STRONG",
+          "You still have to train your junior devs."
+        ]
+      ],
+      "zh": "你仍得培养初级开发者。智能体接手了原本能让新人练基本功的入门工作。作为管理者，你就得有意创造机会，让新人反复练习。"
+    },
+    {
+      "type": "ul",
+      "en": "The human team still matters. Sometimes you can spend a day managing agents without realizing that you've crowded out the time it takes to build a cohesive team. Don't do this.",
+      "em": [
+        [
+          "STRONG",
+          "The human team still matters."
+        ]
+      ],
+      "zh": "人组成的团队依然重要。有时候，一整天都花在调度智能体上，你甚至没意识到，原本用来让团队凝聚起来的时间已经被挤没了。别让这种事发生。"
+    },
+    {
+      "type": "heading",
+      "en": "You don't need the title",
+      "zh": "不必有经理的头衔"
+    },
+    {
+      "type": "p",
+      "en": "Best practice: Focus your effort on making good software happen: setting the context, defining done, and reviewing well.",
+      "em": [
+        [
+          "STRONG",
+          "Best practice:"
+        ]
+      ],
+      "zh": "推荐做法。把精力放在促成好软件问世的几件事上。讲清背景，定义怎样算完成，认真评审。"
+    },
+    {
+      "type": "p",
+      "en": "Anti-pattern: Evaluating yourself by lines of code while running under-briefed, unchecked agents.",
+      "em": [
+        [
+          "STRONG",
+          "Anti-pattern:"
+        ]
+      ],
+      "zh": "常见误区。给智能体交代得含含糊糊，也不检查结果，自己却还拿代码行数衡量成绩。"
+    },
+    {
+      "type": "p",
+      "en": "Good staff engineers have always been like this. They write the design doc. They set the context. They do a thorough review. They make the people around them better. Agents let all engineers do this on day one. They give you a crash course on management. You get feedback in minutes, not quarters. You can undo your own mistakes. The job is becoming less about writing the code and more about being the reason good code gets written.",
+      "zh": "优秀的 Staff 工程师一直都在这么做。他们写设计文档，交代背景，彻底评审，让身边的人变得更好。有了智能体，所有工程师从第一天起就能练习这些事。它们给你上了一门管理速成课。几分钟就能收到反馈，不用等上几个季度。自己犯的错，也可以自己撤销。亲手写代码在这份工作里占的分量逐渐变小，越来越重要的是，怎样让好代码因为有你在才得以写出来。"
+    },
+    {
+      "type": "p",
+      "en": "Nobody's born a great manager (or a great engineer). You build skills the same way you always have, through practice. But with agents, practice is cheap.",
+      "zh": "没人生来就是好经理，好工程师也是一样。掌握本事还是老办法，靠练习。只不过有了智能体，练习的成本很低。"
+    },
+    {
+      "type": "p",
+      "en": "Try these ideas:",
+      "zh": "不妨试试下面这些做法。"
+    },
+    {
+      "type": "ul",
+      "en": "Every task needs a check it can run. Ask for the proof.",
+      "restart": true,
+      "zh": "每项任务都要有它能自己运行的检查。让它拿出证据。"
+    },
+    {
+      "type": "ul",
+      "en": "Tell the agent what it can't see and leave out what it can.",
+      "zh": "告诉智能体那些它看不见的事，它自己能看到的就省去。"
+    },
+    {
+      "type": "ul",
+      "en": "Talk through the plan before writing the code.",
+      "zh": "写代码前，先把计划讨论清楚。"
+    },
+    {
+      "type": "ul",
+      "en": "Corrected something twice? Log it in CLAUDE.md. Repeated workflows? Turn them into skills.",
+      "zh": "同一件事纠正了两次？记进 CLAUDE.md。反复用到同一套流程？做成技能。"
+    },
+    {
+      "type": "ul",
+      "en": "Two failed corrections? Restart and rephrase the prompt.",
+      "zh": "两次纠正都没用？重新开始，换个说法写提示词。"
+    },
+    {
+      "type": "ul",
+      "en": "Review the diff as if you'll get paged for it.",
+      "zh": "审代码差异时，想想出了事值班电话会打给你。"
+    },
+    {
+      "type": "p",
+      "en": "You don't have to want to be a manager. But the engineers who do well with agents will have learned to manage along the way.",
+      "zh": "你完全可以不想当经理。不过，能把智能体用好的工程师，一路走来都会学会怎样做管理。"
+    },
+    {
+      "type": "figure",
+      "src": "https://pbs.twimg.com/media/HWfkvYrbgAARn-i.png",
+      "file": "assets/managing-agents/figure-02.png",
+      "width": 858,
+      "height": 308,
+      "caption": "Pangram 分析结果",
+      "rows": [
+        [
+          "Human-Written",
+          "判定为人类撰写。"
+        ],
+        [
+          "AI 10% · AI-assisted 0% · Human 90%",
+          "AI 写作 10%，AI 辅助 0%，人类写作 90%。"
+        ],
+        [
+          "Analysis by Pangram",
+          "Pangram 的分析表明，这段文字大部分由人类撰写。"
+        ]
+      ]
+    }
+  ]
+}

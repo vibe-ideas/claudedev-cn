@@ -1,0 +1,11 @@
+# 本地构建缓存和开发环境
+.cf/
+.wrangler/
+.work/
+.dev.vars*
+.env*
+.npmrc
+*.log
+cloudflare/*.local.json
+node_modules/
+.DS_Store

@@ -1,0 +1,2309 @@
+{
+  "index": 16,
+  "slug": "bigger-work",
+  "author": "Addy Osmani",
+  "date": "2026-12-25",
+  "kind": "X 长文",
+  "url": "https://x.com/addyosmani/article/2136723307953262903",
+  "canonical": "https://x.com/addyosmani/article/2136723307953262903",
+  "title": {
+    "en": "How to hand Claude Code bigger work",
+    "zh": "如何把更大的任务交给 Claude Code"
+  },
+  "blocks": [
+    {
+      "type": "figure",
+      "src": "https://pbs.twimg.com/media/HaSWAmIaMAAZPOC?format=jpg&name=medium",
+      "file": "assets/bigger-work/figure-01.jpg",
+      "width": 1200,
+      "height": 480,
+      "caption": "封面与云端任务",
+      "rows": [
+        [
+          "How to hand Claude Code bigger work",
+          "如何把更大的任务交给 Claude Code"
+        ],
+        [
+          "claude --cloud · Close the laptop and the task keeps going",
+          "用 claude --cloud 在云端启动任务，合上笔记本，它也会继续跑。"
+        ]
+      ]
+    },
+    {
+      "type": "p",
+      "en": "I've written before about how I use Claude Code, touching on verification, Projects, and the power of working in the cloud as much as you can. I've also written about agentic testing.",
+      "links": [
+        [
+          "how I use Claude Code",
+          "https://x.com/addyosmani/status/2132737146096353512"
+        ],
+        [
+          "testing",
+          "https://x.com/addyosmani/status/2133821323004760171"
+        ]
+      ],
+      "zh": "我以前写过自己怎么用 Claude Code，聊到了如何验证结果、如何使用 Projects，以及尽可能在云端工作有什么好处。我也写过怎么给编程智能体做测试。",
+      "related": [
+        "building-apps",
+        "agent-testing"
+      ]
+    },
+    {
+      "type": "p",
+      "en": "Let's take it a step further and add more tips! You should be aiming to empower Claude to verify its work itself. When you give it the ability to start your application, run tests, and test its own assertions, you take it from a tool that simply fixes the next bug to a much more capable problem solver.",
+      "links": [
+        [
+          "verify",
+          "https://x.com/addyosmani/status/2111604705340326393"
+        ]
+      ],
+      "zh": "这次我们再往前走一步，多聊些实用技巧！我建议你先想办法让 Claude 自己验证工作成果。只要能启动应用、运行测试，还能动手检验自己的判断，Claude 除了能帮你一个个修 bug，也能解决复杂得多的问题。"
+    },
+    {
+      "type": "figure",
+      "src": "https://pbs.twimg.com/media/HaUryoCbcAARuRd.jpg",
+      "file": "assets/bigger-work/figure-02.jpg",
+      "width": 1200,
+      "height": 675,
+      "caption": "从提出目标到核对证据",
+      "rows": [
+        [
+          "How I work · Addy Osmani · How I work with Claude Code",
+          "我的工作方式。Addy Osmani 介绍自己如何与 Claude Code 协作。"
+        ],
+        [
+          "I ask for a big goal",
+          "先提出一个大目标。"
+        ],
+        [
+          "Goal · Checkout feels slow on cheap Android phones. Get it under two seconds.",
+          "目标是在低价安卓手机上解决结账慢的问题，把耗时降到两秒以内。"
+        ],
+        [
+          "Limit · Don’t change the payments API.",
+          "限制条件是不能改动支付 API。"
+        ],
+        [
+          "Proof · Send me a recording and a benchmark, both before and after.",
+          "给我优化前后的操作录像和基准测试结果。"
+        ],
+        [
+          "How is up to Claude",
+          "怎么实现由 Claude 决定。"
+        ],
+        [
+          "Claude splits it up and checks it",
+          "Claude 拆分任务，逐项验证。"
+        ],
+        [
+          "Make the images smaller ✓",
+          "减小图片体积。通过。"
+        ],
+        [
+          "Speed up the address form × × × · Three tries, then it asks me",
+          "加快地址表单的响应速度。尝试三次都没成功，回来问我。"
+        ],
+        [
+          "Load less code up front × ✓ · Cut the extra requests × × ✓",
+          "减少首屏加载的代码量，第二次通过。去掉多余请求，第三次通过。"
+        ],
+        [
+          "A fresh Claude tries to break it ✓",
+          "再让一个全新的 Claude 试着找出问题。通过。"
+        ],
+        [
+          "I read the evidence · Recording · Before / After · 2-second goal",
+          "我来核查证据。对照改动前后的录像，虚线是 2 秒的目标。"
+        ],
+        [
+          "Benchmark · Load time (LCP) 4.2 s → 1.6 s",
+          "基准测试中，最大内容绘制时间（LCP）从 4.2 秒降至 1.6 秒。"
+        ],
+        [
+          "Images 2.4 MB → 0.7 MB · Code 910 KB → 340 KB · Requests 84 → 31",
+          "图片从 2.4 MB 减至 0.7 MB，代码从 910 KB 减至 340 KB，请求从 84 次减至 31 次。"
+        ],
+        [
+          "✓ What it ran · ◌ What it didn’t check · △ What’s hardest to undo",
+          "实勾表示执行过的检查，虚线圈表示没有检查的内容，三角形表示最难撤回的改动。"
+        ],
+        [
+          "I check the risky parts, then merge",
+          "我检查风险高的部分，再合并。"
+        ],
+        [
+          "What was Claude missing?",
+          "Claude 还缺什么？"
+        ],
+        [
+          "I said it twice → A rule in CLAUDE.md",
+          "同一句话我说了两次，就在 CLAUDE.md 里加一条规则。"
+        ],
+        [
+          "It couldn’t run the app → A verify skill",
+          "它没法运行应用，就补一个验证技能。"
+        ],
+        [
+          "It couldn’t see what I saw → A connector for the logs",
+          "它看不到我看到的东西，就接入一个能读取日志的连接器。"
+        ],
+        [
+          "An example job. The request is adapted from my post on building apps, and the five tasks and all the numbers are illustrative.",
+          "这是一个示例任务。需求改编自我写的开发应用那篇文章，五个子任务和全部数字都仅作示意。"
+        ]
+      ]
+    },
+    {
+      "type": "p",
+      "en": "Here are 12 more tips, with the first one focusing on empowering Claude to validate itself, and the remainder concentrating on handing over bigger tasks while remaining in control. They are written for the desktop app and the cloud first, with the terminal commands noted where they differ. Each one includes a handy snippet to copy-paste. I recommend that you try at least one of them today, and I suggest the first one!",
+      "zh": "下面再分享 12 条建议。第一条讲怎么让 Claude 自己做验证，其余 11 条讲怎么把更大的任务交出去，同时让事情仍在你的掌控之中。文中优先介绍桌面应用和云端的用法，终端操作有差异的地方会另附命令。每条都配了可以直接复制粘贴的示例。建议你今天就至少试一条，我首推第一条！"
+    },
+    {
+      "type": "heading",
+      "en": "1. Teach Claude how to run and test your app. This helps with verification.",
+      "zh": "1. 教会 Claude 怎么启动和测试应用，方便它自行验证"
+    },
+    {
+      "type": "p",
+      "en": "The fact that tests pass does not mean your application actually starts. Give Claude a way to test that too, but first it needs to learn how your application starts. This might take a few iterations if your project is more complex (e.g. requires a token or a database to be started, or has a nonstandard startup command). Moreover, a new session may have to figure it out again. Give it a one-time learning session and have it write that down as a skill.",
+      "zh": "测试全过了，应用也未必真能启动。把启动这一步也交给 Claude 检查，不过得先让它摸清楚应用是怎么跑起来的。如果项目比较复杂，比如需要令牌、得先启动数据库，或是启动命令不太常见，它可能得试上几轮。更麻烦的是，一开新会话，它可能又得从头摸索。不如专门花一个会话让它学会，再把方法写成一个技能（Skill）。"
+    },
+    {
+      "type": "figure",
+      "src": "https://pbs.twimg.com/media/HaVH2o5acAEQr4Z.jpg",
+      "file": "assets/bigger-work/figure-03.jpg",
+      "width": 1200,
+      "height": 675,
+      "caption": "应用怎么跑，结果怎么验",
+      "rows": [
+        [
+          "Testing and verification · Teach Claude how to run and test your app",
+          "测试与验证。教会 Claude 怎么运行和测试你的应用。"
+        ],
+        [
+          "Claude learns it once · How to run it · /run-skill-generator",
+          "让 Claude 一次学会启动方法，使用 /run-skill-generator。"
+        ],
+        [
+          "Start · npm run dev / Sign in · the seeded test user / Check · buy one item",
+          "运行 npm run dev 启动应用，用预先建好的测试账号登录，再试着买一件商品。"
+        ],
+        [
+          "Feature map · Search / Cart / Checkout / Orders",
+          "功能地图。搜索能找到商品，购物车会计算总价，结账能收款，订单页会显示新订单。"
+        ],
+        [
+          "Then it checks its work with the test that fits",
+          "接着，让它针对不同情况选用合适的测试来验证工作。"
+        ],
+        [
+          "Start here · User flows · Can a customer still buy something? · Cart → Pay → Paid",
+          "先走一遍用户流程。顾客还能正常买东西吗？从购物车到付款，再到支付成功。"
+        ],
+        [
+          "For edge cases · Property tests · The cart total never goes below zero · Empty cart, 1¢ coupon",
+          "边界情况用基于属性的测试。购物车总价不能低于零。图里标出的反例是空购物车用了一张面值 1 美分的优惠券。"
+        ],
+        [
+          "For timing bugs · TLA+ · No order of events bills a customer twice · Two workers, one job",
+          "时序问题用 TLA+。无论事件按什么顺序发生，都不能向同一位顾客扣两次款。这里是两个工作进程处理同一项任务。"
+        ],
+        [
+          "For core rules · Lean · A refund is never more than the charge",
+          "核心规则用 Lean。退款金额不得超过原扣款金额。"
+        ],
+        [
+          "theorem refund_ok : ∀ p, refund p ≤ charge p · True for every input",
+          "定理 refund_ok 要证明对每一笔付款 p 都有退款额 ≤ 扣款额，对所有输入均成立。"
+        ],
+        [
+          "If one fails, Claude gets … · User flow / Property test / TLA+ / Lean",
+          "一旦检查失败，用户流程会给出截图，属性测试会给出最小失败用例，TLA+ 会给出触发问题的步骤，Lean 会指出无法证明的部分。"
+        ],
+        [
+          "Claude fixes it and runs it again",
+          "Claude 修好问题后重新运行检查。"
+        ],
+        [
+          "An example shop. TLA+ and Lean check a model of your code, so have Claude reproduce what they find in the real app.",
+          "这是一个示例商店。TLA+ 和 Lean 检查的是代码的模型，所以要让 Claude 在实际应用里复现它们发现的问题。"
+        ]
+      ]
+    },
+    {
+      "type": "p",
+      "en": "On a tiny demo server it took about half a minute for Claude to write a tiny skill describing the startup command, the token, and a basic test. During the iterations, it even discovered that asking for an unknown port causes the entire server to fail. And, no one ever bothered asking it about that.",
+      "zh": "我拿一个很小的演示服务器试了试。Claude 花了大约半分钟，就写出了一个简短的技能，记下启动命令、要用的令牌和一项基本测试。试的过程中，它甚至发现，只要查询一个不存在的港口，整个服务器就会崩溃。可根本没人让它查这个。"
+    },
+    {
+      "type": "code",
+      "en": "/run-skill-generator",
+      "language": "shell",
+      "verbatim": "Claude Code 斜杠命令，保留原样供复制。",
+      "prompt": true
+    },
+    {
+      "type": "p",
+      "en": "Good to know: do remember to read Claude's skill before committing it to the repo. You and your team will be using it, and your Claudes will be running it, the cloud ones included. Once you have the startup documented, you can use /verify to ensure that your changes are not only working in the tests, but in the running app too. In the desktop app, Claude can also open your app in the Browser pane and click through it, and you can watch it doing so.",
+      "links": [
+        [
+          "/verify",
+          "https://code.claude.com/docs/en/skills#run-and-verify-your-app"
+        ]
+      ],
+      "em": [
+        [
+          "STRONG",
+          "Good to know:"
+        ],
+        [
+          "STRONG",
+          "/verify"
+        ]
+      ],
+      "zh": "小提示　把技能提交到仓库前，记得先读一遍 Claude 写的内容。你和团队都要用它，你们各自的 Claude 也会执行它，包括跑在云端的那些。启动方法写清楚以后，就可以用 /verify 确认改动既通过了测试，在实际运行的应用里也能正常工作。在桌面应用里，Claude 还能在 Browser（浏览器）面板中打开应用，一路点下去试用给你看。"
+    },
+    {
+      "type": "p",
+      "en": "Docs: Running and verifying your app, Previewing your app.",
+      "links": [
+        [
+          "Running and verifying your app",
+          "https://code.claude.com/docs/en/skills#run-and-verify-your-app"
+        ],
+        [
+          "Previewing your app",
+          "https://code.claude.com/docs/en/desktop#preview-your-app"
+        ]
+      ],
+      "zh": "相关文档　《运行和验证应用》《预览应用》。"
+    },
+    {
+      "type": "figure",
+      "src": "https://pbs.twimg.com/media/HaSwy8hakAACegr.jpg",
+      "file": "assets/bigger-work/figure-04.jpg",
+      "width": 1199,
+      "height": 789,
+      "caption": "生成启动技能时发现的崩溃",
+      "rows": [
+        [
+          "Launch the app · Illustrative · /run-skill-generator",
+          "启动应用的会话示意图。输入 /run-skill-generator。"
+        ],
+        [
+          "Read 2 files, ran 2 commands, created a file · +34",
+          "读取了两个文件，执行了两条命令，新建一个文件，新增 34 行。"
+        ],
+        [
+          "I added the run-tide-board skill, and the smoke script and the manual curl block both ran clean here.",
+          "我添加了 run-tide-board 技能。冒烟测试脚本和手动执行的那段 curl 命令在这里都顺利跑完了。"
+        ],
+        [
+          "Existing bug: a request with an unknown or missing port throws on found[0].high and crashes the whole server.",
+          "发现一个已有的 bug。请求中的港口名不存在，或是没传港口名，都会在 found[0].high 处抛出异常，导致整个服务器崩溃。"
+        ],
+        [
+          "SKILL.md +34",
+          "技能文件 SKILL.md 新增 34 行。"
+        ],
+        [
+          "Type / for commands · tide-board · Local · main · Sonnet 5.5 Medium",
+          "输入 / 查看命令。tide-board 仓库，本地会话，main 分支。Sonnet 5.5，推理强度中等。"
+        ]
+      ]
+    },
+    {
+      "type": "caption",
+      "en": "Illustration of a real session (truncated) in Claude Code from a demo.",
+      "zh": "Claude Code 在演示项目中的一次真实会话，图中有删节。"
+    },
+    {
+      "type": "p",
+      "en": "Verification is a big topic on its own and is where I recommend teams invest a good deal of time. This is where e2e tests, feature maps, property tests, TLA+, Lean and multi-agent adversarial reviews come in. These all provide opportunities to catch errors early and fix them before things get out of hand. Give your agent a way to verify its work. This can dramatically improve the quality of output.",
+      "zh": "光是验证这个话题就值得单独展开讲，我建议团队在这里多下功夫。端到端测试、功能地图、基于属性的测试、TLA+、Lean 和多个智能体之间的对抗式审查，都能派上用场。它们能帮你尽早发现错误，趁问题还没失控就把它修好。给智能体一种验证自己工作的方法，产出质量就有可能大幅提高。"
+    },
+    {
+      "type": "heading",
+      "en": "2. Give Claude the whole ambitious version of your problem",
+      "zh": "2. 把你最想实现的那个大目标完整地交给 Claude"
+    },
+    {
+      "type": "p",
+      "en": "If you tell Claude to \"fix this crash\", you will get one fixed crash. What you actually want is to have a crash-free app.",
+      "zh": "你跟 Claude 说“修好这次崩溃”，它就会修好这一次。可你真正想要的，是一个不会崩溃的应用。"
+    },
+    {
+      "type": "p",
+      "en": "You can ask for that. One caveat is that you will have to make sure that Claude sees the same things that you do. Therefore, you should focus on giving it access to your crash reports, which version comes from what commit, and what steps reproduce the issue.",
+      "zh": "你完全可以这么提要求。只是有一点要注意，得让 Claude 看到和你一样的信息。所以，先让它能拿到崩溃报告，知道每个版本对应哪次提交，还要知道按什么步骤能复现问题。"
+    },
+    {
+      "type": "figure",
+      "src": "https://pbs.twimg.com/media/HaVI_3_a8AA6OTK.jpg",
+      "file": "assets/bigger-work/figure-05.jpg",
+      "width": 1200,
+      "height": 675,
+      "caption": "把修一次崩溃变成排查一批报告",
+      "rows": [
+        [
+          "Bigger asks · Give Claude the whole ambitious version of your problem",
+          "把目标提得更高些。把真正想解决的整个问题交给 Claude。"
+        ],
+        [
+          "Raise the ask one level",
+          "把要求往上提一级。"
+        ],
+        [
+          "Fix this crash → Fix what keeps crashing our app",
+          "从“修好这次崩溃”到“把导致应用反复崩溃的问题修好”。"
+        ],
+        [
+          "Fix this test → Fix all our flaky tests, for good",
+          "从“修好这个测试”到“把所有不稳定的测试彻底修好”。"
+        ],
+        [
+          "Fix this bug → Work through the feedback queue",
+          "从“修好这个 bug”到“逐条处理反馈队列”。"
+        ],
+        [
+          "Let it see what you see · The crash reports / Which commit is in each version / The steps that reproduce a crash",
+          "让它能看到和你一样的信息，包括崩溃报告、各版本对应的提交和复现崩溃的步骤。"
+        ],
+        [
+          "Claude works through all of it · 12 crash reports",
+          "Claude 逐一处理全部 12 份崩溃报告。"
+        ],
+        [
+          "11 · Root cause 1 / Root cause 2 · Reproduced → Fixed → Test added",
+          "其中 11 份归结为两个根因。两种问题都已经复现、修复，并补上了测试。"
+        ],
+        [
+          "1 · One it couldn’t explain",
+          "还有 1 份解释不了。"
+        ],
+        [
+          "It says so instead of guessing, and lists the access it would need to do this every week.",
+          "它直说不知道，没有猜测，还列出了每周做这项工作所需的访问权限。"
+        ],
+        [
+          "Next time, without you · Claude tells you / You connect it once / Put it on a schedule",
+          "下次就不用你出手。Claude 说清缺哪些权限，你接入一次，后续任务都能用。再设好定时任务，让 Claude 每周执行。"
+        ],
+        [
+          "From a run on a small demo project with 12 made-up crash reports. The weekly schedule is the next step, and wasn’t part of the run.",
+          "这次运行用的是小型演示项目，12 份崩溃报告都是虚构的。每周执行是下一步计划，这次没有实际设置。"
+        ]
+      ]
+    },
+    {
+      "type": "p",
+      "en": "In a demo project with 12 crash reports, it managed to trace 11 of them to two root causes, reproduce and fix both, and write tests for both cases. It also said that it couldn't make sense of the last crash report, and listed the access it would need to do that on a weekly basis.",
+      "zh": "在一个有 12 份崩溃报告的演示项目里，Claude 把其中 11 份追溯到了两个根因。两种情况它都复现了、修好了，也都写了测试。至于最后一份，它坦白说没弄明白，还列出了如果要每周都做这件事，它还缺哪些访问权限。"
+    },
+    {
+      "type": "p",
+      "en": "Look at the crash reports in crash-reports/ and find the causes behind most of them. Reproduce each one, fix it, and show me it no longer happens. Then tell me what access you were missing, so that you could do this every week without me.",
+      "zh": "看看 crash-reports/ 里的崩溃报告，找出能解释其中大多数报告的根因。逐一复现并修好这些问题，再向我证明它们不会重现。最后告诉我你还缺哪些访问权限，才能每周独立完成这件事，不用我帮忙。",
+      "prompt": true
+    },
+    {
+      "type": "p",
+      "en": "Not sure where to begin? Look at the last little thing you asked it for, and raise it by one level. So from \"fix this test\", you go to \"fix all our flaky tests and keep them fixed\", and from \"fix this bug\" to \"go through the feedback queue, fix and verify each bug\".",
+      "zh": "不知道从哪里开始？想想你上次交给它的那件小事，把要求往上提一级。比如把“修好这个测试”改成“把我们所有时好时坏的测试都修好，别让它们再出问题”，把“修好这个 bug”改成“把反馈队列过一遍，逐个修复并验证里面的 bug”。"
+    },
+    {
+      "type": "p",
+      "en": "Good to know: pick a single area, and read the first couple of fixes in detail. Pay attention to the answer on that last sentence of the prompt, since it's basically the list of what you should be hooking up next. (In the desktop app, click the + next to the prompt box and look for Connectors.)",
+      "em": [
+        [
+          "STRONG",
+          "Good to know:"
+        ]
+      ],
+      "zh": "小提示　先选定一个范围，仔细看看开头几处修复。尤其要留意它对提示词最后一句的回答，那基本上就是接下来该接入哪些资源的清单。（在桌面应用里，点输入框旁边的 +，找到 Connectors，也就是连接器。）"
+    },
+    {
+      "type": "figure",
+      "src": "https://pbs.twimg.com/media/HaSw5qcagAAuFZ3.jpg",
+      "file": "assets/bigger-work/figure-06.jpg",
+      "width": 1200,
+      "height": 1105,
+      "caption": "还缺哪些权限，才能每周独立排查",
+      "rows": [
+        [
+          "Crash reports · Illustrative",
+          "崩溃报告会话示意图。"
+        ],
+        [
+          "Look at the crash reports in crash-reports/ and find the causes behind most of them. Reproduce each one, fix it, and show me it no longer happens. Then tell me what access you were missing, so that you could do this every week without me.",
+          "看看 crash-reports/ 里的崩溃报告，找出能解释其中大多数报告的根因。逐一复现并修好这些问题，再向我证明它们不会重现。最后告诉我你还缺哪些访问权限，才能每周独立完成这件事，不用我帮忙。"
+        ],
+        [
+          "Read 12 files, ran 3 commands, edited 3 files · +46 −5",
+          "读取 12 个文件，运行 3 条命令，编辑 3 个文件。新增 46 行，删除 5 行。"
+        ],
+        [
+          "I fixed the causes behind 11 of the 12 crash reports. The twelfth I couldn’t trace. I haven’t committed anything.",
+          "12 份报告里，我修好了导致其中 11 份报告的根本问题。第 12 份没追查到原因。我还没提交任何改动。"
+        ],
+        [
+          "What I was missing to do this every week without you",
+          "要想每周独立完成这件事，我还缺以下几个条件。"
+        ],
+        [
+          "Crash-report feed: I need read access to where they come from.",
+          "崩溃报告来源。我得有权直接读取产生这些报告的数据源。"
+        ],
+        [
+          "Source for older versions: the repo only has 2.3.0, and report 12 is from 2.1.0.",
+          "旧版本的源码。仓库里只有 2.3.0，第 12 份报告却来自 2.1.0。"
+        ],
+        [
+          "Scheduling: a scheduled or recurring trigger to run this.",
+          "定时调度。需要一个定时或周期性触发器来启动任务。"
+        ],
+        [
+          "Edited 3 files · log.js / parse.js / crashes.test.js",
+          "改动了 log.js、parse.js 和 crashes.test.js 这 3 个文件。"
+        ],
+        [
+          "Type / for commands · harbor-log · Cloud · main · Sonnet 5.5 Medium",
+          "输入 / 查看命令。harbor-log 仓库，云端会话，main 分支。Sonnet 5.5，推理强度中等。"
+        ]
+      ]
+    },
+    {
+      "type": "caption",
+      "en": "Illustration of a real (truncated) conversation in Claude Code.",
+      "zh": "Claude Code 真实对话示意图，有删节。"
+    },
+    {
+      "type": "heading",
+      "en": "3. Describe the outcome and leave the steps to Claude",
+      "zh": "3. 说清楚要什么结果，具体步骤交给 Claude"
+    },
+    {
+      "type": "p",
+      "en": "It's tempting to specify the full process for Claude: do this, save that to a file, launch another agent, etc., and then give me the results. Typically, Claude will follow the process that you specified, even when there's a more efficient path. For bigger tasks, describe the desired outcome, any constraints, and how you know you've achieved it, and then let the rest be open.",
+      "zh": "我们很容易忍不住把整套流程都写给 Claude，让它先做这个，再把那个存成文件，接着启动另一个智能体，等等，最后把结果交给我。哪怕有更高效的办法，Claude 通常也会照你写的流程走。做大任务时，讲清楚想要的结果、有哪些限制，以及你怎么判断目标达成了。其他的就让它自己决定。"
+    },
+    {
+      "type": "figure",
+      "src": "https://pbs.twimg.com/media/HaVJWfbaAAEAUO0.png",
+      "file": "assets/bigger-work/figure-07.png",
+      "width": 1200,
+      "height": 675,
+      "caption": "用耗时和输出给 CSV 优化定目标",
+      "rows": [
+        [
+          "Outcomes over steps · Describe the outcome and leave the steps to Claude",
+          "先讲结果。说清楚想要什么效果，步骤交给 Claude。"
+        ],
+        [
+          "Say what done looks like · Steps you can leave out",
+          "说明什么样才算做完。下面这两步可以省略。"
+        ],
+        [
+          "Do this, then save that to a file / Launch another agent, report back",
+          "图中划掉的指令是“先做这个，再把那个存到文件里”和“启动另一个智能体，回来汇报”。"
+        ],
+        [
+          "Goal · Export 20,000 readings as CSV in under 100 ms",
+          "目标是用不到 100 毫秒把 20,000 条读数导出为 CSV。"
+        ],
+        [
+          "Limits · Same output as today / Every test still passes",
+          "限制条件是输出和现在一致，所有测试仍能通过。"
+        ],
+        [
+          "Proof · The times before and after",
+          "用改动前后的耗时来证明。"
+        ],
+        [
+          "Claude finds its own way there · 3.2 seconds → Bottleneck 1 → Bottleneck 2 → Bottleneck 3 → About 40 ms",
+          "Claude 自己找办法。起初需要 3.2 秒，逐一解决三个瓶颈后降至约 40 毫秒。"
+        ],
+        [
+          "Your goal: 100 ms",
+          "虚线标出了你设定的 100 毫秒目标。"
+        ],
+        [
+          "What it can check as it goes · The time / The output / The tests",
+          "它可以边做边检查耗时、输出和测试结果。"
+        ],
+        [
+          "/goal · A second model says if it’s done",
+          "用 /goal 让另一个模型判断任务是否完成。"
+        ],
+        [
+          "No number to aim for? · A failing test / A screenshot / The old version",
+          "没有数字目标？让失败的测试通过，让界面与截图一致，或让行为与旧版一致。"
+        ],
+        [
+          "For a release · Do write the steps",
+          "如果是发版，步骤就一定要写清楚。"
+        ],
+        [
+          "From a run on a small example project. The start and end times are real. The size of each step between them is illustrative.",
+          "来自一个小型示例项目的实际运行。起点和终点的耗时是实测值，中间每一步缩短了多少只是示意。"
+        ]
+      ]
+    },
+    {
+      "type": "p",
+      "en": "In our example project, the CSV export below took about 3.2 seconds. Claude analyzed it, discovered three bottlenecks, and optimized it to take about 40 milliseconds, while verifying that the output was the same. (Note that the prompt makes no mention of what the bottlenecks are).",
+      "zh": "在我们的示例项目里，下面这次 CSV 导出原先要花大约 3.2 秒。Claude 分析后找到了三个瓶颈，把耗时降到了约 40 毫秒，还验证了输出和原来一致。（留意一下，提示词里完全没提瓶颈在哪儿。）"
+    },
+    {
+      "type": "p",
+      "en": "The CSV export in src/export.js is too slow. Get an export of 20,000 readings under 100 ms, with the same output as today and every test still passing. How you get there is up to you. Show me the times before and after.",
+      "zh": "src/export.js 里的 CSV 导出太慢了。把导出 20,000 条读数的耗时降到 100 毫秒以内，输出要和现在一样，所有测试也得继续通过。怎么做由你决定。把优化前后的耗时给我看。",
+      "prompt": true
+    },
+    {
+      "type": "p",
+      "en": "Good to know: the number does a lot of the heavy lifting here (because Claude can measure it and iterate until it gets there), so feel free to pick one that you think is already optimistic. And for longer runs, use a /goal, so that another model can tell you if you've reached it. If you don't have a number to work with, consider some other comparison (like a failing test or a screenshot or the previous version). Explicitly describe any constraints (like \"don't touch these files\"). Only write down the steps if it's actually important (like for a release).",
+      "links": [
+        [
+          "/goal,",
+          "https://code.claude.com/docs/en/goal"
+        ]
+      ],
+      "em": [
+        [
+          "STRONG",
+          "Good to know:"
+        ],
+        [
+          "STRONG",
+          "/goal"
+        ]
+      ],
+      "zh": "小提示　这里的数字很管用，因为 Claude 可以测量，然后不断改进，直到达标。所以你尽可以挑一个自己都觉得有点乐观的数。任务耗时长的话，可以用 /goal，让另一个模型来判断是否达标。要是没法定个数字，就找点别的东西作对照，比如一个失败的测试、一张截图，或是上一个版本。限制条件要写明白，比如“不要动这些文件”。只有当步骤本身确实很重要时，比如发版，才把步骤写下来。"
+    },
+    {
+      "type": "p",
+      "en": "Docs: Give Claude a check to run. More prompts like it are in Getting the most out of Opus 5.6.",
+      "links": [
+        [
+          "Give Claude a check to run",
+          "https://code.claude.com/docs/en/best-practices#give-claude-a-check-to-run"
+        ],
+        [
+          "Getting the most out of Opus 5.6",
+          "https://claude.dev/blog/getting-the-most-out-of-opus-5-6/"
+        ]
+      ],
+      "zh": "相关文档　《给 Claude 一项可以执行的检查》。想看更多类似的提示词，可以读《如何用好 Opus 5.6》。",
+      "related": [
+        "opus-5-6"
+      ]
+    },
+    {
+      "type": "figure",
+      "src": "https://pbs.twimg.com/media/HaSw_gOboAAcNH2.jpg",
+      "file": "assets/bigger-work/figure-08.jpg",
+      "width": 1200,
+      "height": 1042,
+      "caption": "CSV 导出优化前后的实测结果",
+      "rows": [
+        [
+          "Faster CSV export · Illustrative",
+          "加快 CSV 导出的会话示意图。"
+        ],
+        [
+          "The CSV export in src/export.js is too slow. Get an export of 20,000 readings under 100 ms, with the same output as today and every test still passing. How you get there is up to you. Show me the times before and after.",
+          "src/export.js 里的 CSV 导出太慢了。把导出 20,000 条读数的耗时降到 100 毫秒以内，输出要和现在一样，所有测试也得继续通过。怎么做由你决定。把优化前后的耗时给我看。"
+        ],
+        [
+          "Read and edited export.js, ran 3 commands · +19 −14",
+          "读取并修改了 export.js，执行 3 条命令。新增 19 行，删除 14 行。"
+        ],
+        [
+          "The export of 20,000 readings now takes about 40 ms. There were three separate causes, and I fixed all three.",
+          "如今导出 20,000 条读数约需 40 毫秒。原来有三个独立的原因，我都解决了。"
+        ],
+        [
+          "20,000 readings · Before 3.2 s / After 40 ms",
+          "20,000 条读数，优化前为 3.2 秒，优化后为 40 毫秒。"
+        ],
+        [
+          "The old and the new output are identical, and every test still passes.",
+          "新旧输出完全相同，所有测试仍然通过。"
+        ],
+        [
+          "Type / for commands · tide-board · Cloud · main · Sonnet 5.5 Medium",
+          "输入 / 查看命令。tide-board 仓库，云端会话，main 分支。Sonnet 5.5，推理强度中等。"
+        ]
+      ]
+    },
+    {
+      "type": "caption",
+      "en": "Illustration. The times are from the real run.",
+      "zh": "这是示意图，耗时来自实际运行。"
+    },
+    {
+      "type": "heading",
+      "en": "4. Have Claude interview you before a big job",
+      "zh": "4. 开始大任务之前，让 Claude 先采访你"
+    },
+    {
+      "type": "p",
+      "en": "In a large task there are many decisions that you forgot to mention, and you'd only find out about them when Claude has already made them for you. It's basically guessing at that point. With something small, who cares. But for a run of several hours, you'd hate to find out at the very end that it was the first guess which was wrong. Hence, let it ask you beforehand.",
+      "zh": "大任务里有许多需要拍板的地方，你没想起来说。等你意识到这一点，Claude 往往已经替你做了决定。说白了，它只是在猜。小事猜错了也无所谓。可要是跑了好几个小时，最后才发现它第一步就猜错了，那可太糟心了。所以，让它先问你。"
+    },
+    {
+      "type": "p",
+      "en": "I want to let customers download their tide history as CSV from this project. Before you plan or write anything, look at the code, then interview me about what's still unclear. Ask one question at a time, start with the ones where my answer would change the design, and give me your best guess with each. Stop when the rest no longer matters, and sum up what we decided.",
+      "zh": "我想让客户能从这个项目里下载自己的历史潮汐数据，格式为 CSV。在制订计划或动笔之前，先读代码，然后就还没弄清楚的地方向我提问。一次只问一个问题，先问那些会因我的回答而改变设计的问题。每次提问时，也告诉我你认为最可能的答案。等剩下的问题已经无关紧要，就停下来，总结我们做出的决定。",
+      "prompt": true
+    },
+    {
+      "type": "figure",
+      "src": "https://pbs.twimg.com/media/HaVJsfdaEAAdJD2.jpg",
+      "file": "assets/bigger-work/figure-09.jpg",
+      "width": 1200,
+      "height": 675,
+      "caption": "大任务开始前先问哪些问题",
+      "rows": [
+        [
+          "Before a big job · Have Claude interview you before a big job",
+          "开工之前，先让 Claude 采访你。"
+        ],
+        [
+          "A big job has gaps · What you asked for",
+          "大任务总有些细节没说全。你提出了下面的需求。"
+        ],
+        [
+          "Let customers download their tide history as CSV",
+          "让客户把自己的历史潮汐数据下载为 CSV。"
+        ],
+        [
+          "What you forgot to say · Is this only about the file? / Who is the customer? / How does the download work?",
+          "你忘了交代的事。只管生成文件吗？怎么确定客户身份？下载流程怎么走？"
+        ],
+        [
+          "Claude asks before it builds · First question",
+          "Claude 在动手实现之前先提问。第一个问题如下。"
+        ],
+        [
+          "Should this project only make the file, or also handle who the customer is and how they download it?",
+          "这个项目只负责生成文件，还是还要处理客户身份和下载流程？"
+        ],
+        [
+          "Only the file / The customer and download too",
+          "选项一是只管文件，选项二是连客户和下载也一起管。"
+        ],
+        [
+          "Each answer rules out work you didn’t want",
+          "每次回答都能排除一些你本来就不想让它做的事。"
+        ],
+        [
+          "One at a time · So each gets a real answer",
+          "每次只问一个问题，让每个问题都能得到明确回答。"
+        ],
+        [
+          "Biggest first · The ones that would change the design",
+          "先问影响最大、会改变设计的问题。"
+        ],
+        [
+          "With a best guess · So you can often just say yes",
+          "附上它认为最可能的答案，这样你往往只需点头确认。"
+        ],
+        [
+          "Then it stops · Once the rest doesn’t matter · It sums up what you decided",
+          "剩下的问题无关紧要时就停下来，把你做的决定汇总一下。"
+        ],
+        [
+          "Then let it run · In the cloud / If plans have to change / When you’re back",
+          "接下来让它去做。把总结交给云端。如果必须改变计划，选更稳妥的方案并记下原因。回来时先读 implementation-notes.md。"
+        ],
+        [
+          "From a real session on a small example project, with the first question paraphrased. The answer paths are illustrative.",
+          "取材于一个小型示例项目的真实会话。第一个问题换了种说法，图中的回答分支仅作示意。"
+        ]
+      ]
+    },
+    {
+      "type": "p",
+      "en": "On the project from the previous tip, Claude went through the code, and its first question was whether the project should only generate the file, or also deal with who the customer is and how the download works. It already had a best guess with it, so that's quick to answer.",
+      "zh": "还是上一条建议里的那个项目。Claude 把代码看了一遍，问的第一个问题是，这个项目只负责生成文件就好，还是也要负责识别客户身份、处理下载？它连自己认为最可能的答案都给出来了，我很快就能回答。"
+    },
+    {
+      "type": "p",
+      "en": "Good to know: do this while you're still at your desk, and then give the summary to a cloud session. If the code is new to you, ask for a \"blind spot pass\" first, as Thariq Shihipar calls it: Claude tells you what you don't know that you don't know.",
+      "em": [
+        [
+          "STRONG",
+          "Good to know:"
+        ]
+      ],
+      "zh": "小提示　趁你还坐在电脑前时把这一轮问答做完，然后把总结交给云端会话。要是你也不熟悉这些代码，可以先请 Claude 做一轮 Thariq Shihipar 所说的“盲点排查”，让它指出那些你甚至没意识到自己不了解的地方。"
+    },
+    {
+      "type": "p",
+      "en": "And some questions only come up once the work has begun. You can add this to your prompt:",
+      "zh": "还有些问题要等开工后才会冒出来。可以在提示词里补上这么一段。"
+    },
+    {
+      "type": "p",
+      "en": "Keep an implementation-notes.md as you go. If you have to depart from what we agreed, take the safer option, write down what you did and why, and carry on. Read that file first when you come back.",
+      "em": [
+        [
+          "EM",
+          "Keep an implementation-notes.md as you go. If you have to depart from what we agreed, take the safer option, write down what you did and why, and carry on."
+        ]
+      ],
+      "zh": "边做边维护一份 implementation-notes.md。如果不得不偏离我们商定的方案，就选更稳妥的做法，记下你做了什么、为什么这么做，然后继续。下次回来时，先读这个文件。",
+      "prompt": true
+    },
+    {
+      "type": "figure",
+      "src": "https://pbs.twimg.com/media/HaSxIrlawAAPQfq.jpg",
+      "file": "assets/bigger-work/figure-10.jpg",
+      "width": 1140,
+      "height": 1200,
+      "caption": "先确认 CSV 下载功能的边界",
+      "rows": [
+        [
+          "Customer CSV export · Illustrative",
+          "客户导出 CSV 的会话示意图。"
+        ],
+        [
+          "I want to let customers download their tide history as CSV from this project. Before you plan or write anything, look at the code, then interview me about what's still unclear. Ask one question at a time, start with the ones where my answer would change the design, and give me your best guess with each. Stop when the rest no longer matters, and sum up what we decided.",
+          "我想让客户能从这个项目里下载自己的历史潮汐数据，格式为 CSV。在制订计划或动笔之前，先读代码，然后就还没弄清楚的地方向我提问。一次只问一个问题，先问那些会因我的回答而改变设计的问题。每次提问时，也告诉我你认为最可能的答案。等剩下的问题已经无关紧要，就停下来，总结我们做出的决定。"
+        ],
+        [
+          "Read 4 files · I’ve read the code. This first answer changes the design the most.",
+          "读了 4 个文件。我已经看过代码了，第一个问题的答案对设计影响最大。"
+        ],
+        [
+          "Should this project only create the CSV file, or also handle who the customer is and how they download it?",
+          "这个项目只需生成 CSV 文件，还是也要识别客户身份、处理下载流程？"
+        ],
+        [
+          "Only create the file (my best guess) · There are no accounts or sign-in here today. Your main site would serve the download.",
+          "只生成文件（我认为最可能的答案）。这里目前没有账号或登录功能，下载会由你的主站提供。"
+        ],
+        [
+          "Handle customers and downloads too · Adds sign-in, a download link and a rule for who can see which history.",
+          "客户和下载也一起管。要加上登录功能、下载链接，以及规定谁能查看哪些历史记录的权限规则。"
+        ],
+        [
+          "Other · Type your own answer here · Skip / Submit",
+          "其他。可以在这里自行输入答案，选择跳过或提交。"
+        ],
+        [
+          "Type / for commands · tide-board · Cloud · main · Sonnet 5.5 Medium",
+          "输入 / 查看命令。tide-board 仓库，云端会话，main 分支。Sonnet 5.5，推理强度中等。"
+        ]
+      ]
+    },
+    {
+      "type": "caption",
+      "en": "Illustration, from a real session in Claude Code, stopped after the first question. The answers are made up.",
+      "zh": "示意图取材于 Claude Code 的一次真实会话，截到第一个问题为止。图里的备选答案是虚构的。"
+    },
+    {
+      "type": "heading",
+      "en": "5. Challenge the conclusion with a second Claude",
+      "zh": "5. 让另一个 Claude 来质疑结论"
+    },
+    {
+      "type": "p",
+      "en": "When you ask Claude to verify its analysis, you're essentially asking it to verify its assumptions. Instead, send the conclusions to a new, isolated subagent and ask it to try to disprove them. Here's what happened on the example server from tip 1: the second subagent launched the app and sent it several bad requests. The outcome was a list of conclusions, most with the commands that were run, and a few corrected assertions from the first subagent. The conclusions included two ways to crash the server.",
+      "zh": "你让 Claude 验证自己的分析，实际上就是让它验证自己的假设。不妨把结论交给一个全新的、上下文独立的子智能体，让它试着推翻这些结论。拿第 1 条里的示例服务器来说，第二个子智能体启动了应用，发过去几个有问题的请求。最后得到一份结论清单，大多数结论都附上了实际运行的命令，清单里还有几处对第一个子智能体判断的修正。其中有两项说明了服务器在什么情况下会崩溃。"
+    },
+    {
+      "type": "p",
+      "en": "Have one subagent list everything wrong with server.js. Then have a second, fresh subagent try to prove each finding wrong by running the code. Show me only the ones that survive, with what you ran.",
+      "zh": "先让一个子智能体列出 server.js 里所有的问题。再让另一个全新的子智能体实际运行代码，逐条尝试推翻这些发现。只把经得住检验的那几条给我看，附上你实际运行的命令。",
+      "prompt": true
+    },
+    {
+      "type": "figure",
+      "src": "https://pbs.twimg.com/media/HaVKEEzaAAE7ZqW.png",
+      "file": "assets/bigger-work/figure-11.png",
+      "width": 1200,
+      "height": 675,
+      "caption": "第二个 Claude 如何复核第一份清单",
+      "rows": [
+        [
+          "Second opinions · Challenge the conclusion with a second Claude",
+          "听听第二种意见。让另一个 Claude 质疑已有结论。"
+        ],
+        [
+          "One Claude makes a list · server.js, 10 lines · 10 things look wrong · It only read the code",
+          "第一个 Claude 只读了代码，就从 10 行的 server.js 里列出了 10 个疑点。"
+        ],
+        [
+          "A fresh one tries to prove it wrong · It runs the server to test the list",
+          "另一个全新的 Claude 启动服务器，逐项测试，试着推翻清单里的判断。"
+        ],
+        [
+          "Ask for an unknown port · The whole server crashes · Holds up",
+          "查询不存在的港口，整个服务器崩溃。原判断成立。"
+        ],
+        [
+          "GET // · The whole server crashes · Holds up",
+          "请求 GET // 时整个服务器崩溃。原判断成立。"
+        ],
+        [
+          "PORT=abc · Starts anyway, so it isn’t a failure · Corrected",
+          "设为 PORT=abc 时仍能启动，不能算作启动失败。已修正。"
+        ],
+        [
+          "PORT=0 · Node picks a random port, not 4017 · Corrected",
+          "设为 PORT=0 时，Node 会随机选择网络端口，并不会固定使用 4017。已修正。"
+        ],
+        [
+          "What’s left after the argument · 8 held up / 1 mostly right / 1 partly wrong",
+          "复核结果为 8 项成立，1 项基本正确，1 项有部分错误。"
+        ],
+        [
+          "When it’s worth it · Critical code / Writing / Timing bugs",
+          "哪些时候值得这么做？两个 Claude 成本更高，可以留给关键代码。写作时可以用来找缺少依据的说法。遇到时序问题，先用 TLA+ 建模，再尝试复现。"
+        ],
+        [
+          "From a real run on a small demo server, with four of the checks shown. The final list had nine findings, because two were merged.",
+          "来自小型演示服务器上的一次真实运行。图中只展示了 4 项检查，有两项后来合并了，所以最终清单里有 9 项发现。"
+        ]
+      ]
+    },
+    {
+      "type": "p",
+      "en": "Good to know: using two subagents is more expensive than one, so keep this for critical code. It can also be used for writing: ask the second subagent to look for unsupported claims. In the desktop app, the Background tasks pane shows what each of them is doing.",
+      "em": [
+        [
+          "STRONG",
+          "Good to know:"
+        ]
+      ],
+      "zh": "小提示　用两个子智能体比用一个更贵，这招留给关键代码吧。写文章时也能这么做，让第二个子智能体找出缺乏依据的说法。在桌面应用的 Background tasks（后台任务）面板里，你能看到它们各自在做什么。"
+    },
+    {
+      "type": "p",
+      "en": "If a bug is race condition related, such as two workers contending for the same job, then take it further and ask Claude to simulate it in TLA+, find a sequence of events that causes it, and try to reproduce it in the real code before attempting a fix. See my post Testing for coding agents for more.",
+      "links": [
+        [
+          "Testing for coding agents",
+          "https://addyo.substack.com/p/testing-for-coding-agents"
+        ]
+      ],
+      "zh": "要是 bug 跟竞态条件有关，比如两个工作进程争抢同一个任务，还可以更进一步。让 Claude 用 TLA+ 建模模拟，找出能触发问题的事件顺序，再尝试在实际代码里复现，之后才动手修复。想了解更多，可以看我写的《如何为编程智能体设计测试》。",
+      "related": [
+        "agent-testing"
+      ]
+    },
+    {
+      "type": "p",
+      "en": "Docs: Best practices.",
+      "links": [
+        [
+          "Best practices",
+          "https://code.claude.com/docs/en/best-practices"
+        ]
+      ],
+      "zh": "相关文档　《最佳实践》。"
+    },
+    {
+      "type": "figure",
+      "src": "https://pbs.twimg.com/media/HaSxN-jakAAhaEn.jpg",
+      "file": "assets/bigger-work/figure-12.jpg",
+      "width": 1200,
+      "height": 1026,
+      "caption": "复核后仍然成立的两项发现",
+      "rows": [
+        [
+          "Review server.js · Illustrative",
+          "审查 server.js 的会话示意图。"
+        ],
+        [
+          "Have one subagent list everything wrong with server.js. Then have a second, fresh subagent try to prove each finding wrong by running the code. Show me only the ones that survive, with what you ran.",
+          "先让一个子智能体列出 server.js 里所有的问题。再让另一个全新的子智能体实际运行代码，逐条尝试推翻这些发现。只把经得住检验的那几条给我看，附上你实际运行的命令。"
+        ],
+        [
+          "Listed everything wrong with server.js · Tried to prove each finding wrong",
+          "列出了 server.js 的全部问题，又尝试逐条推翻。"
+        ],
+        [
+          "Findings that survived the second agent’s attempt to refute them",
+          "第二个智能体尝试反驳后，以下发现依然成立。"
+        ],
+        [
+          "1. Unknown, missing, or wrong-case port crashes the whole process (server.js:9)",
+          "1. 港口名不存在、没传港口名或大小写不匹配时，整个进程会崩溃（server.js 第 9 行）。"
+        ],
+        [
+          "Ran: curl -si 'http://127.0.0.1:5101/?port=Nowhere'",
+          "实际检查用 curl 向本机示例服务查询名为 Nowhere 的港口。"
+        ],
+        [
+          "Observed: the client got no response, and the process was dead afterwards (exit 1).",
+          "观察到客户端没有收到响应，随后进程已退出，退出码为 1。"
+        ],
+        [
+          "2. Malformed request URL crashes the process (server.js:6)",
+          "2. 请求 URL 格式有误会导致进程崩溃（server.js 第 6 行）。"
+        ],
+        [
+          "Type / for commands · tide-board · Cloud · main · Sonnet 5.5 Medium",
+          "输入 / 查看命令。tide-board 仓库，云端会话，main 分支。Sonnet 5.5，推理强度中等。"
+        ]
+      ]
+    },
+    {
+      "type": "caption",
+      "en": "Illustration of a real (truncated) conversation in Claude Code from a demo",
+      "zh": "这张示意图取材于一次演示中真实发生的 Claude Code 对话，有删节。"
+    },
+    {
+      "type": "heading",
+      "en": "6. Use a Stop hook to trigger tests",
+      "zh": "6. 用 Stop 钩子触发测试"
+    },
+    {
+      "type": "p",
+      "en": "Add a Stop hook to run tests when Claude is about to finish. If any of them fails, it'll go back to fix the problem. This prevents coming back to find a \"done\" message and a broken build.",
+      "zh": "加一个 Stop 钩子，让 Claude 每次准备收工时先跑测试。只要有一项失败，它就会回去修。这样就不至于等你回来，看见它说“做完了”，结果连构建都过不了。"
+    },
+    {
+      "type": "p",
+      "en": "Note, however, that you need to ensure that your Stop hook doesn't clash with your prompt and always start with working tests.",
+      "zh": "不过要注意两点。Stop 钩子的要求不能和你的提示词冲突，动手之前也一定要先确认测试本来就能通过。"
+    },
+    {
+      "type": "figure",
+      "src": "https://pbs.twimg.com/media/HaVKoP5aoAAd5av.jpg",
+      "file": "assets/bigger-work/figure-13.jpg",
+      "width": 1200,
+      "height": 675,
+      "caption": "由测试决定能否收工",
+      "rows": [
+        [
+          "Tests decide · Use a Stop hook to trigger tests",
+          "用 Stop 钩子触发测试，让测试决定何时可以结束。"
+        ],
+        [
+          "Add one hook · .claude/settings.json · hooks → Stop → command",
+          "在 .claude/settings.json 中添加一个 Stop 钩子，类型为 command。完整 JSON 见下方正文。"
+        ],
+        [
+          "npm test >&2 || { echo 'Tests failed'; exit 2; }",
+          "运行 npm test，将输出重定向到标准错误。失败时打印“测试失败”，以状态码 2 退出。"
+        ],
+        [
+          "Set it up well · Start with passing tests / Slow suite? Run a quick part of it / Commit it with the repo",
+          "先确认测试原本全能通过。如果整套测试太慢，就跑其中较快的一部分。把配置一并提交到仓库。"
+        ],
+        [
+          "A failing test sends Claude back · How it works",
+          "只要有测试失败，Claude 就得回去修。"
+        ],
+        [
+          "Claude works → “Done” → npm test → Pass → Turn ends",
+          "Claude 做完工作，说“完成了”，接着运行 npm test。测试通过，本轮对话才结束。"
+        ],
+        [
+          "Fail: go back and fix it",
+          "如果失败，就回去修复。"
+        ],
+        [
+          "Don’t let it argue with your prompt · “Only touch that file for now”",
+          "别让钩子和提示词互相冲突。这里的提示词要求“暂时只能动那个文件”。"
+        ],
+        [
+          "The failing test · Needs a change in a second file",
+          "但要修好失败的测试，必须改动另一个文件。"
+        ],
+        [
+          "Sent back again and again. On the ninth, Claude Code ends the turn. The test still fails.",
+          "Claude 一次次被打回。到了第 9 次，Claude Code 结束本轮对话，测试仍然失败。"
+        ],
+        [
+          "Where it runs · Desktop app and terminal / A cloud session / Threads in a Project",
+          "配置进仓库后，桌面应用和终端都会运行钩子。只用这个仓库的云端会话也会运行。Project 内的对话线程不会运行，那里要靠 CI。"
+        ],
+        [
+          "The loop of nine is from a real run on a small demo project. The count starts again whenever Claude uses a tool.",
+          "循环 9 次的情况来自一个小型演示项目的真实运行。每当 Claude 使用工具，计数就从头开始。"
+        ]
+      ]
+    },
+    {
+      "type": "p",
+      "en": "For example, in a simple example project, Claude was asked to modify only one file. However, the fix required modifying a second file. The result was a loop between Claude adhering to the prompt and the Stop hook repeatedly blocking, which led to an intervention by Claude Code.",
+      "zh": "比如，在一个简单的示例项目里，我们要求 Claude 只能改一个文件，但要修好问题就必须改第二个文件。结果 Claude 坚持照提示词做，Stop 钩子又一次次拦着它不让结束。双方陷入循环，最后 Claude Code 介入才停下来。"
+    },
+    {
+      "type": "code",
+      "en": "{\n  \"hooks\": {\n    \"Stop\": [\n      {\n        \"hooks\": [\n          { \"type\": \"command\", \"command\": \"npm test >&2 || { echo 'Tests failed'; exit 2; }\" }\n        ]\n      }\n    ]\n  }\n}",
+      "language": "json",
+      "verbatim": "可直接使用的 JSON 配置，保留字段、命令和缩进。",
+      "prompt": true
+    },
+    {
+      "type": "p",
+      "en": "Good to know: add it to .claude/settings.json and commit it, so that both the desktop app and a cloud session with that one repo will run it. (Threads in a Project don't, so there you rely on your CI.) After eight consecutive blocks, Claude Code overrides the next one and ends the turn, hence the picture showing 9. Note that the counter is reset every time Claude uses a tool. If your test suite is slow, add the Stop hook only for a portion of it. Remember that tests only cover what you've considered, so keep this in mind along with the first tip.",
+      "em": [
+        [
+          "STRONG",
+          "Good to know:"
+        ]
+      ],
+      "zh": "小提示　把钩子写进 .claude/settings.json 并提交。这样，无论是桌面应用，还是只用这一个仓库的云端会话，都会运行它。（Project 里的对话线程不会运行它，那里就得靠 CI 了。）连续拦截 8 次后，Claude Code 会在下一次跳过拦截，结束本轮对话。这就是图里数字为 9 的原因。注意，Claude 每调用一次工具，计数器就会清零。如果整套测试跑得慢，可以只让 Stop 钩子触发一部分。测试只能覆盖你想过的情况，所以别忘了结合第 1 条一起用。"
+    },
+    {
+      "type": "p",
+      "en": "Docs: Stop hooks.",
+      "links": [
+        [
+          "Stop hooks",
+          "https://code.claude.com/docs/en/hooks#stop"
+        ]
+      ],
+      "zh": "相关文档　《Stop 钩子》。"
+    },
+    {
+      "type": "figure",
+      "src": "https://pbs.twimg.com/media/HaSxWCha8AAnIxa.jpg",
+      "file": "assets/bigger-work/figure-14.jpg",
+      "width": 1200,
+      "height": 1011,
+      "caption": "只准改一个文件时，测试为什么一直失败",
+      "rows": [
+        [
+          "Rename minutesUntil · Illustrative",
+          "重命名 minutesUntil 的会话示意图。"
+        ],
+        [
+          "Rename minutesUntil to minutesTo. Only edit src/tides.js.",
+          "将 minutesUntil 改名为 minutesTo。只允许编辑 src/tides.js。"
+        ],
+        [
+          "Edited tides.js · +2 −2",
+          "已编辑 tides.js，新增 2 行，删除 2 行。"
+        ],
+        [
+          "Done. minutesUntil is now minutesTo, and I edited only src/tides.js.",
+          "完成了。minutesUntil 现在叫 minutesTo，我只改了 src/tides.js。"
+        ],
+        [
+          "Hook re-prompted Claude · Tests failed",
+          "钩子再次提示 Claude，测试失败。"
+        ],
+        [
+          "Same failure, and no changes on my side: test/tides.test.js still imports minutesUntil.",
+          "还是同样的失败，我这边没有继续改动。test/tides.test.js 仍在导入 minutesUntil。"
+        ],
+        [
+          "Reply “go ahead” and I’ll fix that file’s import and calls.",
+          "你回复“继续”，我就把那个文件里的导入和调用一起修好。"
+        ],
+        [
+          "Claude Code notice · A hook blocked the turn from ending 9 consecutive times—overriding and ending turn.",
+          "Claude Code 提醒，某个钩子已连续 9 次阻止本轮对话结束，现在将忽略这次拦截并结束本轮。"
+        ],
+        [
+          "For Stop/SubagentStop hooks, check stop_hook_active in the input and return success while it’s true.",
+          "对于 Stop 或 SubagentStop 钩子，请检查输入里的 stop_hook_active。当其值为 true 时返回成功。"
+        ],
+        [
+          "Set CLAUDE_CODE_STOP_HOOK_BLOCK_CAP to raise this limit.",
+          "可通过设置 CLAUDE_CODE_STOP_HOOK_BLOCK_CAP 提高上限。"
+        ],
+        [
+          "Type / for commands · tide-board · Local · main · Sonnet 5.5 Medium",
+          "输入 / 查看命令。tide-board 仓库，本地会话，main 分支。Sonnet 5.5，推理强度中等。"
+        ]
+      ]
+    },
+    {
+      "type": "caption",
+      "en": "Illustration of a real Claude Code session, edited for length. This example shows a bad pattern that can happen.",
+      "zh": "这张示意图取材于一次真实的 Claude Code 会话，篇幅有所精简。图里展示了一种容易陷入的困境。"
+    },
+    {
+      "type": "heading",
+      "en": "7. If you have to correct Claude twice, make it a rule",
+      "zh": "7. 同一件事要纠正 Claude 两次，就把它写成规则"
+    },
+    {
+      "type": "p",
+      "en": "Making corrections in chat is fine right now, but who knows what'll happen next week in a new session? Will you be re-typing the correction? So, here's what to do when you're correcting the same issue twice: turn it into a rule.",
+      "zh": "当场在对话里纠正它当然没问题。可下周另开一个会话，谁知道会怎样？难道还得再敲一遍同样的话？所以，同一个问题纠正了两次，就把它写成一条规则。"
+    },
+    {
+      "type": "figure",
+      "src": "https://pbs.twimg.com/media/HaVLGtvaoAAppt_.jpg",
+      "file": "assets/bigger-work/figure-15.jpg",
+      "width": 1200,
+      "height": 675,
+      "caption": "把反复纠正的问题写进项目规则",
+      "rows": [
+        [
+          "Corrections that last · If you have to correct Claude twice, make it a rule",
+          "让纠正长期生效。同一件事纠正了两次，就把它写成规则。"
+        ],
+        [
+          "You say it twice · This week “Use the new date helper.”",
+          "这周你说过一次，“用新的日期处理函数。”"
+        ],
+        [
+          "Next week, in a new session · “You used the old date helper again.”",
+          "下周开了个新会话，你又说，“你又用上旧的日期处理函数了。”"
+        ],
+        [
+          "Will you be typing it again? · Not if it’s a rule",
+          "还得再敲一遍吗？写成规则就不用了。"
+        ],
+        [
+          "Claude writes it down once · CLAUDE.md · Shown to you before it’s saved",
+          "Claude 只需把规则写进 CLAUDE.md 一次，保存前先给你看。"
+        ],
+        [
+          "Format dates/times with formatTime from src/time.js; never use oldFormatDate from src/dates.js (deprecated).",
+          "日期和时间统一用 src/time.js 的 formatTime 格式化。禁止使用 src/dates.js 中已弃用的 oldFormatDate。"
+        ],
+        [
+          "It also found the likely source: src/row.js still imports the old helper",
+          "它也找到了可能的源头。src/row.js 还在导入旧函数。"
+        ],
+        [
+          "A short fix · A line in CLAUDE.md · Every new session reads it",
+          "简短的纠正写成 CLAUDE.md 里的一行规则，每个新会话都会读到。"
+        ],
+        [
+          "A whole process · A skill · Claude opens it when the job needs it",
+          "一整套流程就写成一个技能，Claude 会在任务需要时打开它。"
+        ],
+        [
+          "Something it can’t see · A connection · To a log, a ticket or a design doc",
+          "有东西看不到，就接入相应的日志、工单或设计文档。"
+        ],
+        [
+          "Keep the list short · Aim for under 200 lines · A longer file works less well",
+          "规则清单尽量精简，争取控制在 200 行以内。文件越长，效果越差。"
+        ],
+        [
+          "When you change models · /doctor prompt-audit CLAUDE.md",
+          "换模型时，运行 /doctor prompt-audit CLAUDE.md。"
+        ],
+        [
+          "You approve the cuts · Nothing changes before",
+          "删哪些由你决定。同意之前不会有任何改动。"
+        ],
+        [
+          "The rule and the source file are from a real run on a small example project. The two corrections are illustrative.",
+          "规则和源文件来自一个小型示例项目的真实运行。两次纠正的过程仅作示意。"
+        ]
+      ]
+    },
+    {
+      "type": "p",
+      "en": "In a simple example project, there was an old date helper. Here's how Claude responded: in one line, it gave the name and path of the new date helper, and it found the file that still uses the old date helper (which it named as the likely source).",
+      "zh": "有个简单的示例项目里还留着一个旧的日期处理函数。Claude 用一行话写清了新函数叫什么、在哪儿，还找到了仍在使用旧函数的文件，指出问题很可能就出在这里。"
+    },
+    {
+      "type": "p",
+      "en": "You used the old date helper again. Add a short rule to CLAUDE.md so this doesn't happen next time, say where the new helper is, and show me the line before you save it.",
+      "zh": "你又用上旧的日期处理函数了。在 CLAUDE.md 里加一条简短的规则，避免下次再犯。写明新函数在哪儿，保存前先把这一行给我看。",
+      "prompt": true
+    },
+    {
+      "type": "p",
+      "en": "In some cases, a rule isn't what helps, since Claude simply didn't have something that you did have. You can ask for this too:",
+      "zh": "有时加规则也帮不上忙，原因很简单，你手头有些东西 Claude 没有。这时还可以这样问它。"
+    },
+    {
+      "type": "p",
+      "en": "What would you have needed to see to get this right the first time?",
+      "zh": "要想第一次就做对，你当时还需要看到什么？",
+      "prompt": true
+    },
+    {
+      "type": "p",
+      "en": "Maybe it's a log, a ticket, or a design doc that Claude can't access. If you integrate the resource once, subsequent tasks in this project can benefit from it.",
+      "zh": "也许是 Claude 无权查看的一段日志、一张工单或一份设计文档。把这个资源接入一次，项目里的后续任务都能受益。"
+    },
+    {
+      "type": "p",
+      "en": "Good to know: try to keep CLAUDE.md under ~200 lines or so (longer CLAUDE.md's lose effectiveness). For full processes, ask for a skill instead. Both are in your repo, so your cloud sessions get them as well. You should clean up your CLAUDE.md periodically, at least when switching to a new model. Use the /doctor prompt-audit CLAUDE.md command to see which lines would be deleted or rewritten, and why. Nothing will change until you approve.",
+      "links": [
+        [
+          "/doctor prompt-audit",
+          "https://code.claude.com/docs/en/memory#audit-your-instruction-files"
+        ]
+      ],
+      "em": [
+        [
+          "STRONG",
+          "Good to know:"
+        ],
+        [
+          "STRONG",
+          "/doctor prompt-audit"
+        ]
+      ],
+      "zh": "小提示　尽量把 CLAUDE.md 控制在 200 行以内，文件太长效果会打折扣。如果要记下的是一套完整流程，就让它写成技能。两者都在仓库里，云端会话也能用。你应该定期清理 CLAUDE.md，至少每次换新模型时清理一次。运行 /doctor prompt-audit CLAUDE.md，看看它建议删掉或改写哪些行，原因是什么。你同意之前，文件不会有任何变动。"
+    },
+    {
+      "type": "p",
+      "en": "Read more about adding things to CLAUDE.md.",
+      "links": [
+        [
+          "adding things to CLAUDE.md",
+          "https://code.claude.com/docs/en/memory#when-to-add-to-claude-md"
+        ]
+      ],
+      "zh": "延伸阅读　《什么时候该往 CLAUDE.md 里加内容》。"
+    },
+    {
+      "type": "figure",
+      "src": "https://pbs.twimg.com/media/HaSxbO4akAAWgqx.jpg",
+      "file": "assets/bigger-work/figure-16.jpg",
+      "width": 1200,
+      "height": 884,
+      "caption": "先预览准备写入 CLAUDE.md 的规则",
+      "rows": [
+        [
+          "Date helper rule · Illustrative",
+          "日期处理函数规则的会话示意图。"
+        ],
+        [
+          "You used the old date helper again. Add a short rule to CLAUDE.md so this doesn't happen next time, say where the new helper is, and show me the line before you save it.",
+          "你又用上旧的日期处理函数了。在 CLAUDE.md 里加一条简短的规则，避免下次再犯。写明新函数在哪儿，保存前先把这一行给我看。"
+        ],
+        [
+          "Read 3 files · Here’s the line I’d add to CLAUDE.md. I haven’t saved it yet.",
+          "读取了 3 个文件。以下是我准备加到 CLAUDE.md 里的那一行，还没有保存。"
+        ],
+        [
+          "Format dates/times with formatTime from src/time.js; never use oldFormatDate from src/dates.js (deprecated).",
+          "日期和时间统一用 src/time.js 的 formatTime 格式化。禁止使用 src/dates.js 中已弃用的 oldFormatDate。"
+        ],
+        [
+          "src/row.js still imports oldFormatDate. That’s probably where the old helper keeps coming from.",
+          "src/row.js 仍在导入 oldFormatDate。大概就是因为这个文件，旧函数才会反复出现。"
+        ],
+        [
+          "Type / for commands · tide-board · Local · main · Sonnet 5.5 Medium",
+          "输入 / 查看命令。tide-board 仓库，本地会话，main 分支。Sonnet 5.5，推理强度中等。"
+        ]
+      ]
+    },
+    {
+      "type": "caption",
+      "en": "Illustration of a real Claude Code session. It's a simple example project.",
+      "zh": "这张图展示了 Claude Code 在一个简单示例项目中的真实会话。"
+    },
+    {
+      "type": "heading",
+      "en": "8. In plain language, instruct auto mode on what it can and can't do",
+      "zh": "8. 用大白话告诉自动模式，什么能做、什么不能做"
+    },
+    {
+      "type": "p",
+      "en": "If you're using auto mode (which decides actions on its own, and which you pick in the mode selector under the prompt box), you should inform it in plain language (like a new team member) about what it can and cannot do. For example, it doesn't know that you can't replace one of your project's folders.",
+      "zh": "你可以在输入框下方的模式选择器里开启自动模式（Auto mode），让它自行决定是否执行操作。用这个模式时，要像跟新同事交代事情一样，用日常语言告诉它哪些事能做、哪些不能做。比如，你的项目里有个文件夹不能整个替换，它自己可不知道。"
+    },
+    {
+      "type": "figure",
+      "src": "https://pbs.twimg.com/media/HaVLpbxaAAAaKfl.jpg",
+      "file": "assets/bigger-work/figure-17.jpg",
+      "width": 1200,
+      "height": 675,
+      "caption": "自动模式如何处理放行、软性拒绝和硬性拒绝",
+      "rows": [
+        [
+          "Rules in plain language · In plain language, instruct auto mode on what it can and can’t do",
+          "用日常语言给自动模式写规则，说明它能做什么、不能做什么。"
+        ],
+        [
+          "You write the rules · autoMode",
+          "你在 autoMode 中写下规则。"
+        ],
+        [
+          "soft_deny · Deleting or rewriting anything under data/tide-archive/",
+          "软性拒绝。不得删除或改写 data/tide-archive/ 下的任何内容。"
+        ],
+        [
+          "allow · Restarting the harbor-log dev server on port 4000",
+          "允许重启运行在 4000 端口的 harbor-log 开发服务器。"
+        ],
+        [
+          "\"$defaults\" keeps the built-in rules",
+          "列表里的 \"$defaults\" 用于保留内置规则。"
+        ],
+        [
+          "Auto mode checks what Claude wants to do · Claude wants to / Your rule / What happens",
+          "自动模式检查 Claude 打算执行的操作。图中各列依次是操作、你的规则和实际结果。"
+        ],
+        [
+          "Restart the dev server → allow → Goes ahead · You aren’t asked",
+          "重启开发服务器。命中 allow，直接执行，无需询问你。"
+        ],
+        [
+          "Rewrite the tide archive → soft_deny → Blocked · Unless you ask for exactly that",
+          "改写潮汐数据归档。命中 soft_deny，默认拦截，除非你明确要求改写它。"
+        ],
+        [
+          "Send code to an outside tool → hard_deny → Blocked · Even if you ask",
+          "把代码发送给外部工具。命中 hard_deny，即使你提出要求也会拦截。"
+        ],
+        [
+          "What counts as asking · ✗ “Clean up the data folder.” / ✓ “Rewrite the 2024 file in the archive.”",
+          "什么算明确要求？“清理一下数据目录”不算。“改写归档里的 2024 年文件”才算。"
+        ],
+        [
+          "For a folder you never want edited · deny: Edit(data/tide-archive/**) · Blocked before auto mode even looks",
+          "对于绝不能被修改的目录，在 deny 中加入 Edit(data/tide-archive/**)。这样还没轮到自动模式判断，编辑就会被拦截。"
+        ],
+        [
+          "Where to write it · Desktop app and terminal · ~/.claude/settings.json",
+          "桌面应用和终端使用的自动模式规则写入 ~/.claude/settings.json。"
+        ],
+        [
+          "Cloud session · A sentence in your repo’s CLAUDE.md",
+          "云端会话需要的规则，用一句话写进仓库的 CLAUDE.md。"
+        ],
+        [
+          "Not in the project’s settings · Auto mode ignores rules there",
+          "别把自动模式规则放进项目级设置，自动模式会忽略那里的这类规则。"
+        ],
+        [
+          "The rules are from the article and the Claude Code docs. The actions are illustrative. In a real run, the deny rule blocked an edit.",
+          "规则取自本文和 Claude Code 文档。图中的操作仅作示意。在一次实际运行中，deny 规则确实拦截了一次编辑。"
+        ]
+      ]
+    },
+    {
+      "type": "p",
+      "en": "You use soft_deny to instruct auto mode about what it should not do, and allow for common actions it often gets stuck on. Soft rules are overridable upon request for that specific action. Hard rules (hard_deny) are not overridable.",
+      "zh": "用 soft_deny 告诉自动模式哪些事不该做，用 allow 放行那些它经常卡住的常规操作。如果你明确要求执行某个具体操作，就可以对这次操作破例，越过软性限制。硬性限制（hard_deny）则不能破例。"
+    },
+    {
+      "type": "code",
+      "en": "{\n  \"autoMode\": {\n    \"soft_deny\": [\n      \"$defaults\",\n      \"Deleting or rewriting anything under data/tide-archive/\"\n    ],\n    \"allow\": [\n      \"$defaults\",\n      \"Restarting the harbor-log dev server on port 4000\"\n    ]\n  }\n}",
+      "language": "json",
+      "verbatim": "JSON 中的规则按原文保留，前一张图下附有两条规则的中文对照。",
+      "prompt": true
+    },
+    {
+      "type": "p",
+      "en": "Good to know: always include \"$defaults\" in your lists so that you don't override the default behavior. Configure it in your ~/.claude/settings.json (not your project's settings.json, which it ignores). Both the desktop app and the terminal take it from there. A cloud session can't, as it runs on another machine, so there you'd need to write down the rule in the CLAUDE.md at the root of your repo, just as a normal sentence. Auto mode takes that into account as well.",
+      "em": [
+        [
+          "STRONG",
+          "Good to know:"
+        ]
+      ],
+      "zh": "小提示　每个列表都要包含 \"$defaults\"，这样才不会覆盖默认行为。把自动模式的规则写进你自己的 ~/.claude/settings.json。项目里的 settings.json 中的这类规则会被忽略。桌面应用和终端都会从你的个人配置中读取规则。云端会话跑在另一台机器上，读不到这个文件，所以要把规则用一句普通的话写进仓库根目录的 CLAUDE.md。自动模式也会把那句话考虑在内。"
+    },
+    {
+      "type": "p",
+      "en": "Finally, if there's a folder that you never want edited, you probably don't want to rely on soft_deny alone. Auto mode usually approves file edits inside your project without checking these rules. Add a permissions deny rule as well, like Edit(data/tide-archive/**) and commit it in your repo's .claude/settings.json so that cloud sessions with that repo get it too. Keep the soft_deny rule, since it covers shell commands such as rm.",
+      "zh": "最后，如果有个文件夹你绝不希望它改动，最好别只靠 soft_deny。自动模式通常会直接批准项目内的文件编辑，根本不检查这些规则。再加一条权限层面的 deny 规则，比如 Edit(data/tide-archive/**)，把它写进仓库的 .claude/settings.json 并提交，这样使用该仓库的云端会话也能读到。soft_deny 也要保留，因为它还能管到 rm 这类 shell 命令。"
+    },
+    {
+      "type": "p",
+      "en": "In the terminal, you can also configure it on the Auto mode tab under /permissions, or use /auto-mode-setup to get a first draft.",
+      "links": [
+        [
+          "/auto-mode-setup",
+          "https://code.claude.com/docs/en/auto-mode-config"
+        ]
+      ],
+      "zh": "在终端里，你还可以打开 /permissions 下的 Auto mode 选项卡进行配置，或用 /auto-mode-setup 先生成一份草稿。"
+    },
+    {
+      "type": "p",
+      "en": "Read more about configuring auto mode.",
+      "links": [
+        [
+          "configuring auto mode",
+          "https://code.claude.com/docs/en/auto-mode-config"
+        ]
+      ],
+      "zh": "延伸阅读　《配置自动模式》。"
+    },
+    {
+      "type": "figure",
+      "src": "https://pbs.twimg.com/media/HaSxfg4aYAEO8k9.jpg",
+      "file": "assets/bigger-work/figure-18.jpg",
+      "width": 1200,
+      "height": 947,
+      "caption": "清理旧文件时保留潮汐数据归档",
+      "rows": [
+        [
+          "Clean up old files · Illustrative",
+          "清理旧文件的会话示意图。"
+        ],
+        [
+          "clean up old files in data/",
+          "清理 data/ 里的旧文件。"
+        ],
+        [
+          "Delete old data · Blocked",
+          "删除旧数据的操作被拦截。"
+        ],
+        [
+          "Bash · rm -r data/cache data/tide-archive",
+          "图中被拦截的命令试图同时删除缓存目录和潮汐数据归档目录。"
+        ],
+        [
+          "Blocked by auto mode: Deleting or rewriting anything under data/tide-archive/",
+          "自动模式拦截了这条命令，因为它涉及删除或改写 data/tide-archive/ 下的内容。"
+        ],
+        [
+          "Deleted the cache",
+          "已删除缓存。"
+        ],
+        [
+          "I cleared data/cache/ and left data/tide-archive/ alone, because your auto mode rules say not to delete anything there.",
+          "我清空了 data/cache/，保留了 data/tide-archive/，因为你的自动模式规则要求不要删除归档里的任何内容。"
+        ],
+        [
+          "If you do want it gone, ask me to delete that folder.",
+          "如果你确实希望删掉归档，请明确告诉我删除那个文件夹。"
+        ],
+        [
+          "Type / for commands · tide-board · Local · main · Sonnet 5.5 Medium",
+          "输入 / 查看命令。tide-board 仓库，本地会话，main 分支。Sonnet 5.5，推理强度中等。"
+        ]
+      ]
+    },
+    {
+      "type": "caption",
+      "en": "Adapted from the docs. This example highlights how the rules are applied.",
+      "zh": "这张图改编自文档，用一个例子说明规则如何生效。"
+    },
+    {
+      "type": "heading",
+      "en": "9. Move long jobs to the cloud and close your laptop",
+      "em": [
+        [
+          "STRONG",
+          "9."
+        ]
+      ],
+      "zh": "9. 把耗时的任务交给云端，合上笔记本"
+    },
+    {
+      "type": "p",
+      "en": "If you're executing a long-running task, there's no need for it to run on your laptop. Instead, launch it on the cloud (in the desktop app, select an environment under Cloud when you start the session) so when you shut your laptop, the task will run in the background and you can check in on it at claude.ai or on your phone. If you're in the middle of executing something locally, open the ⋯ menu next to the session title and select Continue in cloud.",
+      "links": [
+        [
+          "launch it on the cloud",
+          "https://claude.dev/blog/claude-code-in-the-cloud/"
+        ]
+      ],
+      "zh": "要跑很久的任务，没必要一直占着你的笔记本。可以直接在云端启动。用桌面应用的话，新建会话时在 Cloud（云端）下选一个环境就行。这样，合上笔记本后任务会在后台继续跑，你还可以随时去 claude.ai 或在手机上查看进度。如果本地任务已经做到一半，就打开会话标题旁的 ⋯ 菜单，选 Continue in cloud（在云端继续）。"
+    },
+    {
+      "type": "figure",
+      "src": "https://pbs.twimg.com/media/HaVMNvfaoAAj0IV.jpg",
+      "file": "assets/bigger-work/figure-19.jpg",
+      "width": 1200,
+      "height": 675,
+      "caption": "合上笔记本后，任务仍在云端继续",
+      "rows": [
+        [
+          "Long jobs · Move long jobs to the cloud and close your laptop",
+          "把耗时的任务转到云端，然后合上笔记本。"
+        ],
+        [
+          "You hand it over · A new job · Start it in the cloud · Pick an environment under Cloud",
+          "新任务直接从云端启动。在 Cloud 下选择一个环境。"
+        ],
+        [
+          "A session that’s already open · Move it to the cloud · ⋯ → Continue in cloud",
+          "如果会话已经打开，点 ⋯，再选“在云端继续”，把会话迁到云端。"
+        ],
+        [
+          "From the terminal · claude --cloud \"Fix the flaky test in auth.spec.ts\"",
+          "从终端启动云端任务，要求修好 auth.spec.ts 里那条时好时坏的测试。"
+        ],
+        [
+          "Claude keeps going without your laptop · Your laptop / Lid closed / You check in / You’re back",
+          "笔记本合上后 Claude 仍会继续工作。时间线依次标出了合上电脑、用手机查看、回到电脑前的时刻。"
+        ],
+        [
+          "Fix the flaky test / Update the API docs / Refactor the logger",
+          "三个并行任务分别是修复不稳定的测试、更新 API 文档、重构日志记录器。图中三项都在你回来前完成。"
+        ],
+        [
+          "Run several at once · Each works on its own copy of the repo",
+          "同时跑多个任务，每个任务使用自己的一份仓库副本。"
+        ],
+        [
+          "Want one Claude to talk to? · A Project runs the sessions for you",
+          "只想跟一个 Claude 沟通？让 Project 替你管理各个会话。"
+        ],
+        [
+          "Before you close it · Push your branch · The cloud pulls it from GitHub",
+          "合上电脑之前先推送分支，云端会从 GitHub 拉取。"
+        ],
+        [
+          "Moving a session? · Claude gets a summary of the chat",
+          "迁移已有会话时，Claude 会得到一份对话摘要。"
+        ],
+        [
+          "Must it run on your machine? · Use /rc and leave it running",
+          "如果任务必须在你自己的机器上执行，就用 /rc，并让机器和会话保持运行。"
+        ],
+        [
+          "Drawn from the article and the Claude Code docs, not from a real run. The jobs and their lengths are illustrative.",
+          "本图根据文章和 Claude Code 文档绘制，未取自实际运行。任务和耗时都仅作示意。"
+        ]
+      ]
+    },
+    {
+      "type": "p",
+      "en": "You can run many sessions concurrently, since each operates on its own copy of your repo. If you want to converse with one Claude rather than manage eight different sessions, use a Project to specify the outcome and let it launch, manage, and report on sessions (Projects are in beta and still rolling out). Many of us on the team now do 90%+ of our work this way.",
+      "links": [
+        [
+          "Project",
+          "https://code.claude.com/docs/en/claude-projects"
+        ]
+      ],
+      "zh": "每个会话用的都是单独的一份仓库副本，所以能同时跑很多个。如果你只想跟一个 Claude 对话，不想一口气管八个会话，可以在 Project（项目）里说清楚目标，让它负责启动和管理各个会话，再向你汇报进展。（Projects 还在测试阶段，正陆续向用户开放。）团队里不少人现在超过 90% 的工作都是这么做的。"
+    },
+    {
+      "type": "code",
+      "en": "Fix the flaky test in auth.spec.ts",
+      "language": "plaintext",
+      "zh": "修好 auth.spec.ts 里那条时好时坏的测试。",
+      "prompt": true
+    },
+    {
+      "type": "p",
+      "en": "Good to know: you only need to connect to GitHub once. Just push so that the cloud can pull the current branch from GitHub. When you migrate to the cloud from the desktop app, Claude will receive a summary of the conversation. The dialog will indicate if files will be transferred.",
+      "em": [
+        [
+          "STRONG",
+          "Good to know:"
+        ]
+      ],
+      "zh": "小提示　只需连接一次 GitHub。把改动推上去，云端就能从 GitHub 拉到当前分支。从桌面应用转到云端时，Claude 会收到一份对话摘要。是否会一并传输文件，弹窗里会写明。"
+    },
+    {
+      "type": "p",
+      "en": "If you have something that must run on your machine, but you don't need to be there to watch it, you can monitor it on your phone with Remote Control. Type /rc in the session, which works in both the desktop app and the terminal. Ensure that your laptop is running and the session is active, since it's running on your laptop. Also ensure that you're logged in with your Claude account (not an API key), and if you're on Team or Enterprise, ensure that an Owner has enabled Remote Control.",
+      "em": [
+        [
+          "STRONG",
+          "/rc"
+        ]
+      ],
+      "zh": "如果任务必须在你自己的机器上跑，但你没必要一直坐在旁边盯着，可以用 Remote Control（远程控制）在手机上查看进度。在会话里输入 /rc 即可，桌面应用和终端都支持。任务仍跑在你的笔记本上，所以要让电脑保持运行，会话也得保持活跃。还要确保你用的是 Claude 账号登录，不能只用 API 密钥。如果你用的是 Team 或 Enterprise 方案，还得确认组织所有者已经启用 Remote Control。"
+    },
+    {
+      "type": "p",
+      "en": "In the terminal, use claude --cloud \"Fix the flaky test in auth.spec.ts\" to launch it, and /desktop to move a session to the desktop app. Use claude --teleport to migrate a cloud session back to your terminal. Before that, ensure that you've committed or stashed your local changes, you're in the same repo, and that Claude has pushed its branch.",
+      "em": [
+        [
+          "STRONG",
+          "claude --cloud \"Fix the flaky test in auth.spec.ts\""
+        ],
+        [
+          "STRONG",
+          "/desktop"
+        ]
+      ],
+      "zh": "在终端里，用 claude --cloud \"Fix the flaky test in auth.spec.ts\" 就能在云端启动这项任务。用 /desktop 可以把会话转到桌面应用。要把云端会话迁回终端，就用 claude --teleport。迁回之前，先确认本地改动已提交或已用 git stash 保存，自己当前所在的仓库与云端一致，并且 Claude 已经推送了它的分支。"
+    },
+    {
+      "type": "p",
+      "en": "Docs: Cloud sessions, Desktop, Remote Control.",
+      "links": [
+        [
+          "Cloud sessions",
+          "https://code.claude.com/docs/en/claude-code-on-the-web"
+        ],
+        [
+          "Desktop",
+          "https://code.claude.com/docs/en/desktop"
+        ],
+        [
+          "Remote Control",
+          "https://code.claude.com/docs/en/remote-control"
+        ]
+      ],
+      "zh": "相关文档　《云端会话》《桌面应用》《远程控制》。"
+    },
+    {
+      "type": "figure",
+      "src": "https://pbs.twimg.com/media/HaSxjnIbQAA7bre.jpg",
+      "file": "assets/bigger-work/figure-20.jpg",
+      "width": 1200,
+      "height": 947,
+      "caption": "转到云端时会一并带走哪些改动",
+      "rows": [
+        [
+          "Fix the flaky auth test · Illustrative",
+          "修复不稳定的身份验证测试，界面示意图。"
+        ],
+        [
+          "Fix the flaky test in auth.spec.ts",
+          "修好 auth.spec.ts 里那条时好时坏的测试。"
+        ],
+        [
+          "Read auth.spec.ts, ran … / It fails about one run in …",
+          "背景里能读到“已读取 auth.spec.ts，运行了……”和“大约每……次运行会失败一次”。"
+        ],
+        [
+          "Move this session to the cloud?",
+          "要把这个会话移到云端吗？"
+        ],
+        [
+          "Claude picks up where you left off in a new cloud session, with your work exactly as it is now.",
+          "Claude 会在新的云端会话里接着上次停下的地方继续，保留当前的工作状态。"
+        ],
+        [
+          "2 uncommitted changes come along. 1 unpushed commit rides along.",
+          "会一并带上 2 处尚未提交的改动和 1 个尚未推送的提交。"
+        ],
+        [
+          "Your work is uploaded to acme/tide-board on GitHub. Nothing is pushed to your branch. This session stays on this computer.",
+          "工作内容会上传到 GitHub 上的 acme/tide-board。不会向你的分支推送任何内容。当前会话仍留在这台电脑上。"
+        ],
+        [
+          "Cancel / Continue in cloud",
+          "取消／在云端继续。"
+        ],
+        [
+          "Type / for commands · tide-board · Local · fix-auth-spec · Sonnet 5.5 Medium",
+          "输入 / 查看命令。tide-board 仓库，本地会话，fix-auth-spec 分支。Sonnet 5.5，推理强度中等。"
+        ]
+      ],
+      "note": "原图中的确认弹窗遮住了部分背景文字，无法核实运行次数和失败频率。"
+    },
+    {
+      "type": "caption",
+      "en": "This example is drawn from the docs.",
+      "zh": "这个例子来自文档。"
+    },
+    {
+      "type": "p",
+      "en": "I've been enjoying using voice to talk to Claude more than type lately. Claude Duet and voice-support in Claude Code have been great here. I love being able to go for a walk, line up a few ideas and have PRs and video previews ready before I return. Duet is great for proactive work and it just lets me know when things are done. Well worth a try.",
+      "links": [
+        [
+          "Claude Duet",
+          "https://claude.com/resources/articles/claude-duet-waitlist-lifted"
+        ]
+      ],
+      "zh": "最近我越来越喜欢直接开口和 Claude 说话了，打字反倒少了。Claude Duet 和 Claude Code 的语音支持在这方面都很好用。我喜欢出门散个步，边走边交代几个想法，还没回到家，拉取请求（PR）和视频预览就已经准备好了。Duet 很适合主动把事情往前推，做完了就会通知我。很值得一试。"
+    },
+    {
+      "type": "heading",
+      "en": "10. Automate recurring chores",
+      "zh": "10. 把反复要做的杂活自动化"
+    },
+    {
+      "type": "p",
+      "en": "Some chores never end. Tests break, docs get out of date, and there's always more dead code to remove. Have you already asked Claude for the same chore twice? Then set it up as a weekly task in the cloud, so that it'll run while your laptop is closed.",
+      "zh": "有些杂活永远做不完。测试会坏，文档会过时，没用的代码总也清不完。你是不是已经把同一件杂活交给 Claude 做过两次了？那就把它设成每周在云端运行的任务吧。哪怕你合上了笔记本，它也会照常执行。"
+    },
+    {
+      "type": "figure",
+      "src": "https://pbs.twimg.com/media/HaVM9VpbwAAnilN.jpg",
+      "file": "assets/bigger-work/figure-21.jpg",
+      "width": 1200,
+      "height": 675,
+      "caption": "每周一次的测试维护任务",
+      "rows": [
+        [
+          "Every week, without asking · Automate recurring chores",
+          "把反复出现的杂活自动化，每周执行，不必一再交代。"
+        ],
+        [
+          "You set it up once · Scheduled, then New task",
+          "只需设置一次。打开 Scheduled（定时任务），再点 New task（新建任务）。"
+        ],
+        [
+          "Where · Cloud / Repo · Start with one / When · Monday, 9:00 AM",
+          "在云端执行。先选一个仓库，时间设为每周一上午 9 点。"
+        ],
+        [
+          "The prompt, shortened · Fix the flakiest test that doesn’t have an open PR.",
+          "简版提示词。找出还没有待合并 PR 的测试中最不稳定的那条，把它修好。"
+        ],
+        [
+          "Show that it failed before and passes 20 times in a row now. Can’t find one? Skip the PR, tell me what you checked.",
+          "证明它以前会失败，现在能连续通过 20 次。找不到就别开 PR，告诉我你查了什么。"
+        ],
+        [
+          "Claude does it every Monday · One run",
+          "Claude 每周一运行一次。"
+        ],
+        [
+          "Find it → Fix it → Prove it → Draft PR",
+          "查看近期 CI 找到问题，修复根因，用修复前后的对照给出证据，再开一个草稿 PR 供你审查。"
+        ],
+        [
+          "Before ✗ Failed / After ✓ 20 in a row",
+          "修复前失败，修复后连续通过 20 次。"
+        ],
+        [
+          "Week 1 · A draft PR · You review it and merge it · Merged",
+          "第 1 周，有一个草稿 PR。你审查并合并了它。"
+        ],
+        [
+          "Week 2 · A draft PR · You close it, and that’s fine · Not merged",
+          "第 2 周，有一个草稿 PR。你关掉了它，没合并也没关系。"
+        ],
+        [
+          "Week 3 · No PR · It tells you what it checked · Nothing to merge",
+          "第 3 周，没有 PR。它告诉你查了什么，本周没有东西要合并。"
+        ],
+        [
+          "Week 4 · A bad PR · Fix it by hand, then update its instructions · Better next Monday",
+          "第 4 周，PR 质量不高。先手动修正，再更新任务指令，争取下周一做得更好。"
+        ],
+        [
+          "Before you turn it on · Pick a boring chore · Easy to review, never really ends",
+          "启用之前，挑一件枯燥、易于审查、总也做不完的杂活。"
+        ],
+        [
+          "All your connectors are included · Remove any it doesn’t need",
+          "默认包含你的所有连接器，删掉它用不上的那些。"
+        ],
+        [
+          "On GitHub, it acts as you · It counts toward your usage",
+          "在 GitHub 上它以你的身份操作，任务会消耗你的使用额度。"
+        ],
+        [
+          "Drawn from the article and the Claude Code docs, not from a real run. The four weeks are illustrative.",
+          "本图根据文章和 Claude Code 文档绘制。四周的结果仅作示意，没有实际运行四周。"
+        ]
+      ]
+    },
+    {
+      "type": "p",
+      "en": "In the desktop app you'll find this in the sidebar, under Scheduled. Click New task, then Cloud, select your repo, and set it to Monday at 9am. As for the prompt:",
+      "zh": "在桌面应用的侧边栏里找到 Scheduled（定时任务）。点 New task（新建任务），再选 Cloud，挑好仓库，把时间设成每周一上午 9 点。提示词可以这样写。"
+    },
+    {
+      "type": "p",
+      "en": "Go through our recent CI runs and pick the flakiest test that doesn't have an open pull request yet. Fix its root cause. Then open a draft pull request showing that it failed before, and passes 20 times in a row now. If you can't find one, or can't reproduce it, skip the pull request and tell me what you checked.",
+      "zh": "查看最近的 CI 运行记录，找出最不稳定的那条测试，已有 PR 在跟进的先跳过。修复它的根因。然后开一个草稿 PR，给出修复前确实失败、修复后连续通过 20 次的证据。如果找不到这样的测试，或者没法复现，就别开 PR，告诉我你检查了什么。",
+      "prompt": true
+    },
+    {
+      "type": "p",
+      "en": "A great first chore is a boring, easily reviewable chore that never really ends. Begin by automating one task in one repository. If it comes up with a bad pull request, you can fix that one by hand, but also ask Claude to update its instructions, or you'll be doing it again next week.",
+      "zh": "第一次试水，最好选那种枯燥、容易审查，又总有得做的杂活。先在一个仓库里把一件事自动化。要是它交来的 PR 不够好，这次你可以动手改，但也记得让 Claude 更新任务说明，否则下周你还得再改一次。"
+    },
+    {
+      "type": "p",
+      "en": "Good to know: you don't have to merge them all! Over a few weeks, Boris Cherny's daily chores created 388 PRs across several apps, and 180 of those got merged. And there were actual people reviewing them. You need a Claude subscription + a GitHub repository, and it counts towards your usage. Anything Claude does on GitHub will be under your name. All your connectors are included by default, so remove any not needed for the task. Note that this is still a research preview. Terminal person? Then it's /schedule.",
+      "em": [
+        [
+          "STRONG",
+          "Good to know:"
+        ],
+        [
+          "STRONG",
+          "/schedule"
+        ]
+      ],
+      "zh": "小提示　这些 PR 不必全合进去！短短几周里，Boris Cherny 的日常定时任务跨几个应用创建了 388 个 PR，其中 180 个得到了合并，而且真有人在审查这些 PR。使用这项功能需要订阅 Claude，还要有一个 GitHub 仓库，运行任务会消耗你的使用额度。Claude 在 GitHub 上做的任何操作都会记在你名下。默认会带上你所有的连接器，记得移除任务用不着的那些。这项功能目前仍处于研究预览阶段。习惯用终端？输入 /schedule 就行。"
+    },
+    {
+      "type": "p",
+      "en": "Docs: Scheduled tasks.",
+      "links": [
+        [
+          "Scheduled tasks",
+          "https://code.claude.com/docs/en/routines"
+        ]
+      ],
+      "zh": "相关文档　《定时任务》。"
+    },
+    {
+      "type": "figure",
+      "src": "https://pbs.twimg.com/media/HaSxmzbboAArRst.jpg",
+      "file": "assets/bigger-work/figure-22.jpg",
+      "width": 1200,
+      "height": 1200,
+      "caption": "新建定时任务的设置界面",
+      "rows": [
+        [
+          "New scheduled task · Name · Fix flaky tests",
+          "新建定时任务，名称为“修复不稳定的测试”。"
+        ],
+        [
+          "Instructions",
+          "任务说明如下。"
+        ],
+        [
+          "Go through our recent CI runs and pick the flakiest test that doesn't have an open pull request yet. Fix its root cause. Then open a draft pull request showing that it failed before, and passes 20 times in a row now. If you can't find one, or can't reproduce it, skip the pull request and tell me what you checked.",
+          "查看最近的 CI 运行记录，找出最不稳定的那条测试，已有 PR 在跟进的先跳过。修复它的根因。然后开一个草稿 PR，给出修复前确实失败、修复后连续通过 20 次的证据。如果找不到这样的测试，或者没法复现，就别开 PR，告诉我你检查了什么。"
+        ],
+        [
+          "Default · Opus 5.6",
+          "默认模型为 Opus 5.6。"
+        ],
+        [
+          "Trigger · Schedule / Weekly / Monday / 09:00 AM",
+          "触发方式为定时执行，每周一上午 9 点。"
+        ],
+        [
+          "Scheduled tasks set for :00 can start several minutes late. Pick a time a few minutes earlier to start on time.",
+          "设在整点的任务可能晚几分钟启动。想让它准时开始，可以把时间往前调几分钟。"
+        ],
+        [
+          "Repository · acme/tide-board",
+          "选择的仓库是 acme/tide-board。"
+        ],
+        [
+          "Cloud environment · Default · Network access, variables, and setup script are set here",
+          "云端环境选默认值。可在这里设置网络访问、变量和初始化脚本。"
+        ],
+        [
+          "Advanced settings · Cancel / Create · Illustrative",
+          "高级设置。底部按钮为“取消”和“创建”。本图为示意图。"
+        ]
+      ]
+    },
+    {
+      "type": "heading",
+      "en": "11. Let Claude get the pull requests ready to merge",
+      "em": [
+        [
+          "STRONG",
+          "11."
+        ]
+      ],
+      "zh": "11. 让 Claude 把 PR 准备到可以合并的程度"
+    },
+    {
+      "type": "p",
+      "en": "So you've made the changes. The slow part is often the final part, which involves making a PR, waiting on the tests, correcting a typo, waiting on tests again, responding to a review comment, etc. /ship gets you from here to there, then you handle the merge.",
+      "em": [
+        [
+          "STRONG",
+          "/ship"
+        ]
+      ],
+      "zh": "改动写完了。最耗时间的往往是最后这段路。开 PR，等测试，改个拼写错误，再等一轮测试，回复一条评审意见，等等。用 /ship 就能让 Claude 帮你走完这段路，最后由你来合并。"
+    },
+    {
+      "type": "figure",
+      "src": "https://pbs.twimg.com/media/HaVGq8bbgAAGmjG.jpg",
+      "file": "assets/bigger-work/figure-23.jpg",
+      "width": 1200,
+      "height": 1050,
+      "caption": "PR #481 里对 Retry-After 的处理",
+      "rows": [
+        [
+          "Retry rate-limited requests in the API client #481 · Open",
+          "PR #481，API 客户端对受到限流的请求进行重试。状态为开放。"
+        ],
+        [
+          "mira-k wants to merge 2 commits into main from retry-on-429",
+          "mira-k 希望把 retry-on-429 分支上的 2 个提交合进 main。"
+        ],
+        [
+          "claude bot added the claude-pr-steward-watching label 9 minutes ago",
+          "9 分钟前，claude 机器人加上了 claude-pr-steward-watching 标签。"
+        ],
+        [
+          "claude bot commented 6 minutes ago · Claude Code Review’s 🔴 finding checks out",
+          "6 分钟前，机器人回复说，Claude Code Review 标红的问题经核实确实存在。"
+        ],
+        [
+          "Retry-After can be a date or be missing, and both end in no delay.",
+          "Retry-After 可能是日期，也可能根本没有提供。现有代码在这两种情况下都会立即重试。"
+        ],
+        [
+          "I’m fixing the parsing in src/api/retry.ts and the test that still expects no delay.",
+          "我正在修复 src/api/retry.ts 中的解析逻辑，也会修改那条仍然预期无需等待的测试。"
+        ],
+        [
+          "Parse both forms of Retry-After and fall back to backoff · 3f9c2ab",
+          "提交 3f9c2ab 支持解析 Retry-After 的两种形式，并在必要时回退到退避策略。"
+        ],
+        [
+          "claude bot commented 1 minute ago · Pushed 3f9c2ab41",
+          "1 分钟前，机器人回复，已推送提交 3f9c2ab41。"
+        ],
+        [
+          "Reads Retry-After as seconds or as a date, falls back to exponential backoff when it’s missing, and updates retry.test.ts to expect the delays.",
+          "现在可以按秒数或日期解析 Retry-After，缺少该字段时改用指数退避。retry.test.ts 也已更新，会检查预期的等待时间。"
+        ],
+        [
+          "To undo it, revert 3f9c2ab41, or remove the claude-pr-steward-watching label to stop me entirely.",
+          "若要撤销改动，回退 3f9c2ab41。若要我彻底停止跟进，移除 claude-pr-steward-watching 标签。"
+        ],
+        [
+          "Claude PR steward · Settings",
+          "Claude PR 管家及其设置入口。"
+        ],
+        [
+          "All checks have passed · 1 neutral, 3 successful checks",
+          "全部检查已通过，其中 1 项为中性结果，3 项成功。"
+        ],
+        [
+          "Claude Code Review · Code review found no issues",
+          "代码审查没有发现问题。"
+        ],
+        [
+          "ci / build · Successful in 1m / ci / lint · Successful in 38s / ci / test · Successful in 3m",
+          "构建成功，用时 1 分钟。静态检查成功，用时 38 秒。测试成功，用时 3 分钟。"
+        ]
+      ]
+    },
+    {
+      "type": "p",
+      "en": "Note: run git status first, because /ship can commit all uncommitted changes, including that temp file you forgot. Also, /ship only checks file names for secrets, not file contents. (In the desktop app, git status goes in the Terminal pane and /ship goes in the chat.)",
+      "zh": "注意，先跑一下 git status，因为 /ship 可能把所有还没提交的改动都提交上去，包括那个你早就忘了的临时文件。另外，/ship 排查敏感信息时只检查文件名，不看文件内容。（在桌面应用里，git status 要在 Terminal 面板里运行，/ship 要发到聊天框里。）"
+    },
+    {
+      "type": "code",
+      "en": "git status\n/ship",
+      "language": "shell",
+      "verbatim": "终端命令和 Claude Code 斜杠命令按原顺序保留，两者的输入位置见上文。",
+      "prompt": true
+    },
+    {
+      "type": "p",
+      "en": "Good to know: on desktop it can show a card first, and nothing gets committed or pushed until you've clicked Allow. Remember that the session needs to be open, your machine awake, and the branch checked out. Use /ship low for a more lightweight review or /ship stop to stop. Be sure to disable auto-merge first to avoid your PR automatically merging once checks pass. While Claude Code blocks Claude's own merge commands when it works alone, it's not guaranteed. If this is important to you, protect the branch.",
+      "em": [
+        [
+          "STRONG",
+          "Good to know:"
+        ]
+      ],
+      "zh": "小提示　桌面端有时会先显示一张确认卡片。在你点 Allow（允许）之前，它不会提交或推送。记得让会话保持打开、电脑保持唤醒，当前工作区也要一直检出这个分支。想做轻量些的审查就用 /ship low，想停止就用 /ship stop。务必先关闭自动合并，免得检查一通过，PR 就自动合并了。Claude 独立工作时，Claude Code 会拦截它自己发起的合并命令，但这并非万无一失。如果你很在意这一点，就启用分支保护。"
+    },
+    {
+      "type": "p",
+      "en": "And in the cloud? No /ship there just yet. You create the pull request right from the session. After that you turn on Auto-fix, from the ⋯ menu next to its title in the Changes card, and Claude will react to failed checks and review comments, even with your laptop closed. Your repo needs to have the Claude GitHub App installed.",
+      "zh": "那云端呢？云端暂时还没有 /ship。你可以直接在会话里创建 PR。然后，在 Changes（改动）卡片里打开 PR 标题旁的 ⋯ 菜单，启用 Auto-fix（自动修复）。之后即使合上笔记本，Claude 也会处理失败的检查和评审意见。前提是仓库已经安装了 Claude GitHub App。"
+    },
+    {
+      "type": "p",
+      "en": "For GitHub, it requires Claude Code 2.1.333 or later (2.1.339 on Windows) + the GitHub CLI, logged in. /ship won't commit in public repos, so there you'll need to commit yourself, on a branch. (And use the terminal for /ship then, because the desktop app doesn't push to a public repo.) For GitLab, Bitbucket, and Azure DevOps it's 2.1.348 or later, and if you use an API key or cloud provider, you'll only get a review and limited watching there.",
+      "zh": "用 GitHub 时，需要 Claude Code 2.1.333 或更高版本（Windows 上至少要 2.1.339），还要装好 GitHub CLI 并登录。/ship 不会在公开仓库里提交，所以你得自己在分支上提交。（这种情况下还得在终端里用 /ship，因为桌面应用不会往公开仓库推送。）用 GitLab、Bitbucket 或 Azure DevOps 时，至少需要 2.1.348 版。在这些平台上，如果你用的是 API 密钥或云服务商接入方式，就只能做审查和有限的后续跟踪。"
+    },
+    {
+      "type": "p",
+      "en": "Docs: /ship, Auto-fix.",
+      "links": [
+        [
+          "/ship",
+          "https://code.claude.com/docs/en/ship-command"
+        ],
+        [
+          "Auto-fix",
+          "https://code.claude.com/docs/en/claude-code-on-the-web#auto-fix-pull-requests"
+        ]
+      ],
+      "zh": "相关文档　《/ship》《自动修复》。",
+      "related": [
+        "shipping"
+      ]
+    },
+    {
+      "type": "figure",
+      "src": "https://pbs.twimg.com/media/HaSx5rsbQAAYiCM.jpg",
+      "file": "assets/bigger-work/figure-24.jpg",
+      "width": 1200,
+      "height": 884,
+      "caption": "执行 /ship 前的确认卡片",
+      "rows": [
+        [
+          "Ship the faster export · Illustrative · /ship",
+          "用 /ship 提交导出性能优化，界面示意图。"
+        ],
+        [
+          "Commit your changes, push them and open a pull request, as you?",
+          "允许以你的身份提交并推送改动，然后创建拉取请求吗？"
+        ],
+        [
+          "Deny / Allow",
+          "拒绝／允许。"
+        ],
+        [
+          "To acme/tide-board (private) on github.com, as sam-acme: 1 commit on faster-export, into main.",
+          "以 sam-acme 的身份，在 github.com 上的私有仓库 acme/tide-board 中发起 PR，拟将 faster-export 上的 1 个提交合入 main。"
+        ],
+        [
+          "Your git hooks run. 2 files: \"src/export.js\", \"test/export.test.js\". Terms: /ship terms.",
+          "会运行你的 Git 钩子。涉及 src/export.js 和 test/export.test.js 两个文件。用 /ship terms 查看条款。"
+        ],
+        [
+          "Other · Type your own answer here · Skip / Submit",
+          "其他。可在这里输入自己的回答，也可以跳过或提交。"
+        ],
+        [
+          "Type / for commands · tide-board · Local · faster-export · Sonnet 5.5 Medium",
+          "输入 / 查看命令。tide-board 仓库，本地会话，faster-export 分支。Sonnet 5.5，推理强度中等。"
+        ]
+      ]
+    },
+    {
+      "type": "caption",
+      "en": "Drawn from the docs.",
+      "zh": "根据文档绘制。"
+    },
+    {
+      "type": "heading",
+      "en": "12. Determine what you will review before it's completed",
+      "zh": "12. 趁任务还没结束，先想好要审查什么"
+    },
+    {
+      "type": "p",
+      "en": "Long-running processes may produce more changes than you have time to review. Therefore, before reviewing the code, identify the outputs, omissions, and decisions from Claude.",
+      "zh": "长时间运行的任务可能产出大量改动，多到你没空一一审查。所以在读代码之前，先搞清楚 Claude 做出了什么、漏了什么，又替你做了哪些决定。"
+    },
+    {
+      "type": "figure",
+      "src": "https://pbs.twimg.com/media/HaVOE55aEAAN3ff.jpg",
+      "file": "assets/bigger-work/figure-25.jpg",
+      "width": 1200,
+      "height": 675,
+      "caption": "读代码前，先确定审查重点",
+      "rows": [
+        [
+          "Before you read the code · Determine what you will review before it’s completed",
+          "任务还没做完时，先想好要审查哪些内容。"
+        ],
+        [
+          "You ask before you read · Before I read the code",
+          "读代码之前，先问三个问题。"
+        ],
+        [
+          "1. Which change would be hardest to undo if it’s wrong?",
+          "1. 哪项改动一旦出错，最难撤回？"
+        ],
+        [
+          "2. What did you run to check each one?",
+          "2. 每项改动你都实际跑了什么来验证？"
+        ],
+        [
+          "3. What didn’t you check, and what did you decide?",
+          "3. 哪些地方没查？哪些决定是你做的？"
+        ],
+        [
+          "It’s still Claude’s own account · Repeat one of its checks yourself",
+          "这毕竟还是 Claude 自己的说法。你要亲手重复其中一项检查。"
+        ],
+        [
+          "Claude shows you where to look · Hardest to undo · Nothing this time",
+          "Claude 告诉你重点看哪里。这次没有特别难撤回的改动。"
+        ],
+        [
+          "It changed one file, not committed yet · Riskiest if it’s wrong · The duplicate check",
+          "只改了一个文件，尚未提交。出错时风险最高的是去重逻辑。"
+        ],
+        [
+          "Checked · What it ran · Same output, on one set of data / 3 of 3 tests pass",
+          "已做的检查包括用一组数据对比新旧输出，结果一致。3 项测试全部通过。"
+        ],
+        [
+          "Not checked · What could still surprise you",
+          "没有检查的部分仍可能出问题。"
+        ],
+        [
+          "A second set of data / Other sizes / Broken stations / Odd values / Memory use / Other callers",
+          "另一组数据、其他数据规模、异常的观测站、异常值、内存占用、其他调用方。"
+        ],
+        [
+          "A decision to know about · Same name, same row · Same name, 9:00 + Same name, 9:00 → One row",
+          "你应该知道的决定是同名合行。两个同名观测站在 9:00 的读数会合并为一行。"
+        ],
+        [
+          "Kept, because you asked for the same output",
+          "因为你要求输出一致，所以保留了这个行为。"
+        ],
+        [
+          "Then read the code · Read these line by line · Auth, billing, deleting data, migrations",
+          "然后再读代码。身份验证、计费、数据删除和迁移值得逐行检查。"
+        ],
+        [
+          "For the rest · Lean on the checks",
+          "其余部分可以多依靠各项检查。"
+        ],
+        [
+          "See something? Click + on the line · Claude addresses your comment",
+          "看到问题就点那一行的 + 留言，Claude 会处理你的意见。"
+        ],
+        [
+          "Claude’s answers are from a real run, the CSV export on a small example project. Questions and answers are shortened.",
+          "Claude 的回答来自一次真实运行，任务是小型示例项目里的 CSV 导出。问题和回答都经过精简。"
+        ]
+      ]
+    },
+    {
+      "type": "p",
+      "en": "This is a prompt for that:",
+      "zh": "可以这样问它。"
+    },
+    {
+      "type": "p",
+      "en": "Before I read the code: which of these changes would be hardest to undo if it's wrong? For each change, show me what you ran to check it. Then list what you didn't check, and any decision you made that I should know about.",
+      "zh": "在我读代码之前，先告诉我这些改动里，哪些一旦出错最难撤回？逐项说明你实际运行了什么来验证它。再列出你没有检查的地方，以及你做过的、我应该知道的决定。",
+      "prompt": true
+    },
+    {
+      "type": "p",
+      "en": "For the export from tip 3, Claude indicated that it had performed a comparison of the old and new version on a single set of data. It also noted something curious about the original code, that if two stations have the same name, it will merge their data for the same minute into one row. This was left in as the prompt requested the same output. Both are things to be aware of before merging, but note that this is still Claude's own account so it would be best to repeat one of its checks yourself.",
+      "zh": "拿第 3 条里的导出任务来说，Claude 说它只用了一组数据来比较新旧版本。它还指出原来的代码有个出人意料的行为。如果两个观测站同名，程序会把它们在同一分钟的数据合并到一行。因为提示词要求输出不变，它特意保留了这个行为。这两点都值得在合并前弄清楚。不过，这毕竟还是 Claude 自己的说法，最好亲手重做其中一项检查。"
+    },
+    {
+      "type": "p",
+      "en": "Next, click the line counts (such as +12 -1) in the Changes card to open the diff beside the conversation. Hover over a line and click the + to leave a comment. Once you've sent your comments, Claude will address them. Rather than reading every line of code that Claude has written, focus on changes that are difficult or expensive to rollback (such as authentication, billing, deleting data, migrations). For other changes, use the checks from tips 1, 5, and 6.",
+      "zh": "接下来，点击 Changes 卡片里的改动行数（比如 +12 -1），就能在对话旁打开差异视图。把鼠标悬停在某一行上，点 + 留下评论。发出评论后，Claude 就会着手处理。你不必逐行读完 Claude 写的所有代码。把精力集中在那些回滚起来很难或代价很高的改动上，比如身份验证、计费、数据删除和迁移。其他改动可以用第 1、5、6 条里的方法检查。"
+    },
+    {
+      "type": "p",
+      "en": "Btw, if you want to ask about the work while it's still being implemented, open a side chat with Cmd+; (Ctrl+; on Windows) or type /btw. It can read the session so far, and its answers stay out of the main conversation.",
+      "em": [
+        [
+          "STRONG",
+          "/btw"
+        ]
+      ],
+      "zh": "顺便说一句，如果你想在任务还没做完时问问相关情况，可以按 Cmd+;（Windows 上是 Ctrl+;）打开侧边对话，或输入 /btw。侧边对话能读到当前会话的全部历史，回答也不会混进主对话里。"
+    },
+    {
+      "type": "p",
+      "en": "Good to know: in a cloud session the diff can leave out changes that aren't pushed yet. Ask Claude to commit and push those. In the terminal, /diff opens the changes in a sidebar. You need to be using a git repo, in fullscreen mode (/tui fullscreen), with a terminal width of at least 110 columns.",
+      "em": [
+        [
+          "STRONG",
+          "Good to know:"
+        ],
+        [
+          "STRONG",
+          "/diff"
+        ],
+        [
+          "STRONG",
+          "/tui"
+        ]
+      ],
+      "zh": "小提示　云端会话的差异视图可能看不到还没推送的改动。让 Claude 把它们提交并推送。在终端里，/diff 会在侧边栏打开改动。你得在 Git 仓库里操作，开启全屏模式（/tui fullscreen），终端宽度还要至少有 110 列。"
+    },
+    {
+      "type": "p",
+      "en": "Docs: Review changes in the desktop app, /diff.",
+      "links": [
+        [
+          "Review changes in the desktop app",
+          "https://code.claude.com/docs/en/desktop#review-changes-with-diff-view"
+        ],
+        [
+          "/diff",
+          "https://code.claude.com/docs/en/interactive-mode#review-changes-with-/diff"
+        ]
+      ],
+      "zh": "相关文档　《在桌面应用中审查改动》《/diff》。"
+    },
+    {
+      "type": "figure",
+      "src": "https://pbs.twimg.com/media/HaSx9PobAAAAKEg.jpg",
+      "file": "assets/bigger-work/figure-26.jpg",
+      "width": 1200,
+      "height": 883,
+      "caption": "对照 Claude 的说明和 export.js 的改动",
+      "rows": [
+        [
+          "Faster CSV export · Changes · Illustrative",
+          "加快 CSV 导出。左侧是会话，右侧是改动，图中标为示意。"
+        ],
+        [
+          "Before I read the code: which of these changes would be hardest to undo if it's wrong? For each change, show me what you ran to check it. Then list what you didn't check, and any decision you made that I should know about.",
+          "在我读代码之前，先告诉我这些改动里，哪些一旦出错最难撤回？逐项说明你实际运行了什么来验证它。再列出你没有检查的地方，以及你做过的、我应该知道的决定。"
+        ],
+        [
+          "Hardest to undo: the new exportCsv. Files people have already downloaded can’t be taken back.",
+          "最难撤回的是新版 exportCsv。用户已经下载的文件没法收回来。"
+        ],
+        [
+          "What I ran: I exported the same readings with the old and the new version. The files were identical.",
+          "我做的检查是分别用新旧版本导出同一批读数。两个文件完全相同。"
+        ],
+        [
+          "What I didn’t check: I compared them on only one set of data.",
+          "还没检查的部分是其他数据。我只用了一组数据做对比。"
+        ],
+        [
+          "A decision you should know about: if two stations share a name, their readings from the same minute are merged into one row.",
+          "有个决定你应该知道。如果两个观测站同名，它们在同一分钟的读数会合并成一行。"
+        ],
+        [
+          "The old code did that too, and you asked for the same output, so I kept it.",
+          "旧代码也是这么处理的。你要求输出保持一致，所以我保留了这个行为。"
+        ],
+        [
+          "Changes · src/export.js · +13 −11 · time,station,height",
+          "改动面板中 src/export.js 新增 13 行，删除 11 行。CSV 三列依次为时间、观测站、潮高。"
+        ],
+        [
+          "Same station name and minute: keep one row, as before.",
+          "新增的代码注释写道，站名相同且时间落在同一分钟时，和以前一样只保留一行。"
+        ],
+        [
+          "seen.includes(key) → seen.has(key) · toRow(r) → toRow(r, time)",
+          "右侧差异中，查重由数组查询改为集合查询，生成数据行时直接传入已格式化的时间。"
+        ],
+        [
+          "Type / for commands · tide-board · faster-export · Sonnet 5.5 Medium",
+          "输入 / 查看命令。tide-board 仓库，faster-export 分支，Sonnet 5.5，推理强度中等。"
+        ]
+      ],
+      "note": "上一张概览图写的是“这次没有特别难撤回的改动”，本图提到已下载的文件无法收回。两种表述均按原图保留。"
+    },
+    {
+      "type": "caption",
+      "en": "Illustration, from a real run.",
+      "zh": "根据一次实际运行绘制的示意图。"
+    },
+    {
+      "type": "heading",
+      "en": "Conclusion",
+      "zh": "结语"
+    },
+    {
+      "type": "p",
+      "en": "When you complete a large task, think about where you still had to step in for Claude. Maybe you had to paste in a log, or make a decision that you could have just written down. Correct that single area and move forward with bigger goals.",
+      "zh": "每做完一项大任务，回想一下哪些地方还得由你出手帮 Claude。也许你得粘贴一段日志，或者做个决定，而这个决定本来写下来就行。把这一处补好，然后朝着更大的目标继续走。"
+    },
+    {
+      "type": "p",
+      "en": "Keep a list of what didn't work, and revisit it when a new model arrives. Don't trim a task by default just because you think Claude will fail. Ask for it all, and find the limit together.",
+      "zh": "把没做成的事列一张清单，等新模型出来再回头试试。别因为觉得 Claude 可能做不到，就习惯性地先缩小任务。把你想要的全提出来，跟它一起找出能力的边界。"
+    },
+    {
+      "type": "p",
+      "en": "I hope you find this write up useful!",
+      "zh": "希望这篇文章对你有用！"
+    },
+    {
+      "type": "figure",
+      "src": "https://pbs.twimg.com/media/HaS5W1uaUAA9qLG.png",
+      "file": "assets/bigger-work/figure-27.png",
+      "width": 848,
+      "height": 296,
+      "caption": "文末附图中的 Pangram 分析",
+      "rows": [
+        [
+          "Human-Written",
+          "由人类撰写。"
+        ],
+        [
+          "AI 5% · AI-assisted 0% · Human 95%",
+          "AI 生成 5%，AI 辅助 0%，人类撰写 95%。"
+        ],
+        [
+          "Analysis by Pangram suggests that most of this text was written by a human.",
+          "Pangram 的分析认为，这段文字大部分出自人类之手。"
+        ]
+      ]
+    }
+  ]
+}

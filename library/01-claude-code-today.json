@@ -1,0 +1,571 @@
+{
+  "index": 1,
+  "slug": "claude-code-today",
+  "author": "Boris Cherny",
+  "date": "2026-12-23",
+  "kind": "X 帖子",
+  "url": "https://x.com/bcherny/status/2135821781680509089",
+  "title": {
+    "en": "This is how I use Claude Code today.",
+    "zh": "我现在怎么用 Claude Code"
+  },
+  "blocks": [
+    {
+      "type": "p",
+      "en": "I created Claude Code in 2024. Since then, the team has shipped so many new features, and the model has become way more capable.",
+      "zh": "我在 2024 年做出了 Claude Code。自那以后，团队上线了许许多多的新功能，模型的能力也强了很多。"
+    },
+    {
+      "type": "p",
+      "en": "A lot has changed since the last time I shared how I use Claude Code. The way I use it now is different than how I used it a year ago.",
+      "zh": "自从上次我分享自己怎么用 Claude Code 以来，很多事情都变了。我现在的用法和一年前已经大不一样。"
+    },
+    {
+      "type": "p",
+      "en": "So here goes. This is how I use Claude Code today.",
+      "zh": "那就开始吧。下面就是我今天使用 Claude Code 的方式。"
+    },
+    {
+      "type": "heading",
+      "en": "1/ I do 95% of my work in Projects, and 5% in Tag",
+      "url": "https://x.com/bcherny/status/2135821783450460597",
+      "zh": "1/ 我 95% 的工作在 Projects 里做，另外 5% 用 Tag"
+    },
+    {
+      "type": "p",
+      "en": "In the past, I used a bunch of terminal tabs with many checkouts of the same repo, cycling between them to keep my Claudes unblocked. But those of us used to working like that know it can become tedious: it fragments your attention, and you spend all your time switching between tabs rather than doing the work.",
+      "zh": "以前，我会开一堆终端标签页，签出同一个仓库的多个副本，轮流切过去处理，让手头几个 Claude 都能继续干活。习惯这么干的人都知道，时间长了会有多烦。你的注意力被切得很碎，工夫全花在切换标签页上了，反倒没空干正事。"
+    },
+    {
+      "type": "p",
+      "en": "Projects help with this, and are my favorite way to write code these days. I work on a few Projects at a time, and I give them big tasks (like \"build a local egress proxy\" in the screenshot). Claude then orchestrates subagents to do the work, and bubbles up to me when it needs help. It does more work at a time than a single session would have, so I don't need to constantly unblock it.",
+      "zh": "Projects 能帮我解决这个问题，也是我最近最喜欢的写代码方式。我一般同时推进几个项目，交给它们一些大任务，比如截图里的“搭一个本地出站代理”。Claude 会调度子智能体去干活，遇到需要我帮忙的事再来找我。它一次能做完的工作比单个会话多，我也就不用老去帮它解围。"
+    },
+    {
+      "type": "p",
+      "en": "When I'm not using Projects, I use Tag in Slack. I don't use CLI much anymore, though many colleagues still prefer it. There's no one size fits all approach -- everyone is different.",
+      "zh": "不用 Projects 时，我会在 Slack 里用 Tag。现在我很少用 CLI 了，不过很多同事依旧偏爱它。没有哪一套方法适合所有人，每个人都不一样。"
+    },
+    {
+      "type": "p",
+      "en": "To try it, create a project from the Code tab in the Claude desktop app.",
+      "zh": "想试试的话，打开 Claude 桌面应用，在 Code 标签页里新建一个项目就行。"
+    },
+    {
+      "type": "figure",
+      "src": "https://pbs.twimg.com/media/HaPi8oYasAA4hy7?format=jpg&name=large",
+      "file": "assets/claude-code-today/figure-01.jpg",
+      "width": 2000,
+      "height": 1287,
+      "caption": "项目会话与任务面板",
+      "rows": [
+        [
+          "CC Sandboxing · 5 new messages",
+          "Claude Code 沙箱项目，有 5 条新消息。"
+        ],
+        [
+          "Deny kept it shut",
+          "选择拒绝后，它保持关闭。即使两台设备同时按下按钮也是如此。"
+        ],
+        [
+          "The next part needs one publish",
+          "下一部分需要发布一次。只在预发布环境中进行，使用同一个空的测试组织。"
+        ],
+        [
+          "The night’s work is built and waits for stamps",
+          "昨晚的工作已经构建好，正在等审批。其他人大多要到 1 月 4 日才回来，但只要你批准，前四行就可以合入。这条消息取代我之前的消息。"
+        ],
+        [
+          "What / Changes · 1",
+          "内容 / 改动。客户遇到的问题包括某家公司的沙箱一直未开启，以及通过公司代理时所有网站都无法访问。对应 7713125、7714010、7715660。"
+        ],
+        [
+          "2 · Repairs of our own changes",
+          "在下次公开发布前修正我们自己改动引入的问题。对应 7709740、7707350、7715285、7714887。"
+        ],
+        [
+          "3 · Linux filter",
+          "Linux 过滤器，按所列顺序合入，最后一项也适用于 Mac。对应 7417348、7674637、7686581、7705273、7712900、7717615。"
+        ],
+        [
+          "4 · Small CLI changes",
+          "命令行工具的小改动。对应 7692710、7689818、7693927、7699584、7690222、7694512、7695571、7712666、7712384、7712749、7712355。"
+        ],
+        [
+          "5 · Desktop and web",
+          "桌面端与网页端，还需要一名桌面端评审人。对应 7696112、7698637、7701028、7701233、7702839、7705670、7714816。"
+        ],
+        [
+          "6 · Mobile",
+          "移动端，还需要负责人。对应 7683816、7701468、7702453、7623032。"
+        ],
+        [
+          "7 · Cloud and settings server",
+          "云端与设置服务器，还需要各自的负责人。对应 7702205、7695617、7690896。"
+        ],
+        [
+          "Tasks 9+ / Context / Waiting on you",
+          "任务（9+）/ 上下文 / 等你处理。"
+        ],
+        [
+          "Shorten the cloud’s default site list",
+          "缩短云端默认网站列表。Boris 希望云端会话像 Mac 沙箱一样，默认放行的网站更少，访问其他每个站点前都要询问。GitHub 只开放当前会话自己的仓库，员工会话还可以访问 anthropics。方案里列出了试运行的设置和继续开放的内容。"
+        ],
+        [
+          "The proxy’s part is green",
+          "代理部分检查通过，等待一名云端维护者处理。Claude Code 询问是否访问仓库的改动已合入，等代理改动合入后再跟进服务端部分。GitHub 两端在测试机上已经联调成功，所有开关仍处于关闭状态。"
+        ],
+        [
+          "8 steps done / Add the short list and GitHub to the staging trial’s steps",
+          "已完成 8 步。把精简列表和 GitHub 加入预发布环境的试运行步骤。代理部分正在等 CCR 维护者处理，GitHub 两端在测试机上已经能协同工作。"
+        ],
+        [
+          "Reply in chat / Move the server part onto the trunk",
+          "在聊天中回复。待代理部分合入后，再把服务端部分合入主干。"
+        ],
+        [
+          "Outputs 7 / Open / Reply / Ask Claude",
+          "7 项产出。CR 7693271 仍开放。回复 / 询问 Claude。"
+        ]
+      ],
+      "note": "截图顶部有文字被新消息提示挡住，最下面一项产出的标题也被截断，未补写遮挡部分。"
+    },
+    {
+      "type": "heading",
+      "en": "2/ I run everything in the cloud",
+      "url": "https://x.com/bcherny/status/2135821785723757018",
+      "zh": "2/ 我把活儿都放在云端跑"
+    },
+    {
+      "type": "p",
+      "en": "Two years ago, the magic of Claude Code was that it ran locally. But over time, I hit a bunch of pain points: I had to keep my laptop open, I had to maintain multiple local checkouts and remember to clean up old git worktrees, I had to deal with my laptop crashing from too many parallel tsc's.",
+      "zh": "两年前，Claude Code 最神奇的地方就在于它能在本地运行。但用久了，麻烦也接踵而来。笔记本得一直开着，本地好几份代码都得维护，还得记得清理旧的 Git 工作树。有时并行跑的 tsc 进程太多，笔记本直接崩了。"
+    },
+    {
+      "type": "p",
+      "en": "About six months ago I switched all my work to running in the cloud and haven't looked back. After a bit of setup, the pain was gone, and Claude could run for hours, days, and weeks unattended without me having to babysit it.",
+      "zh": "大约半年前，我把所有工作都迁到了云端，从此就没再回头。花一点时间配好环境，这些麻烦就全没了。哪怕几小时、几天，甚至几周都没人管，Claude 也能自己接着跑，不用我守着。"
+    },
+    {
+      "type": "p",
+      "en": "I still use local sessions for local-only tasks (eg. debugging slow wifi, cleaning up my hard drive), but everything else happens in the cloud.",
+      "zh": "必须在本机处理的事，比如排查 Wi-Fi 慢的原因、清理硬盘，我仍会开本地会话。其余工作都放在云端。"
+    },
+    {
+      "type": "figure",
+      "src": "https://pbs.twimg.com/media/HaPlsVNaYAAjzn8?format=png&name=large",
+      "file": "assets/claude-code-today/figure-02.png",
+      "width": 712,
+      "height": 424,
+      "caption": "选择运行位置",
+      "rows": [
+        [
+          "Runs on · Cloud",
+          "运行位置为云端（已选中）。"
+        ],
+        [
+          "Local · Open desktop app",
+          "本地，需打开桌面应用。"
+        ],
+        [
+          "Other machines",
+          "其他机器。"
+        ]
+      ]
+    },
+    {
+      "type": "heading",
+      "en": "3/ I use auto mode for everything",
+      "url": "https://x.com/bcherny/status/2135821787854422273",
+      "zh": "3/ 什么任务我都用自动模式"
+    },
+    {
+      "type": "p",
+      "en": "If you get tired of clicking yes, yes, yes when Claude asks you whether it can run a command, auto mode is the answer. It uses a second Claude to decide whether or not a tool call should be allowed. It lets Claude run for much longer without needing you to babysit it.",
+      "zh": "如果 Claude 每次问你能不能运行一条命令，你都得一遍遍点“是”，点得烦了，那就用自动模式。它会让另一个 Claude 判断这次工具调用该不该放行。这样一来，Claude 就能自己连续跑上更长时间。"
+    },
+    {
+      "type": "p",
+      "en": "Auto mode is free, and included by default with all plans. These days, it is quite good at allowing the commands you would have allowed without rejecting commands unnecessarily.",
+      "zh": "自动模式免费，所有套餐都默认包含。如今它已经很擅长放行那些你自己也会批准的命令，很少无端拦截。"
+    },
+    {
+      "type": "p",
+      "en": "It also gets smarter the more you use it. When auto mode does block something it shouldn't have, run /permissions to tell auto mode to allow it this time, or every time going forward.",
+      "zh": "而且你用得越多，它就越聪明。要是自动模式确实拦下了不该拦的操作，运行 /permissions，告诉它只放行这一次，或者以后每次都放行。"
+    },
+    {
+      "type": "card",
+      "en": "Auto mode is now the default in Claude Code for Pro, Max, Ultra, and Team plans",
+      "url": "https://t.co/nBBP6UZZny",
+      "zh": "Claude Code 已为 Pro、Max、Ultra 和 Team 套餐默认开启自动模式"
+    },
+    {
+      "type": "heading",
+      "en": "4/ I give Claude a way to check its work",
+      "url": "https://x.com/bcherny/status/2135821789733499201",
+      "zh": "4/ 我会给 Claude 一个检验自己工作成果的办法"
+    },
+    {
+      "type": "p",
+      "en": "This might be the one tip that is still as relevant today as it was a year ago.",
+      "zh": "这也许是所有建议里，一年过去了仍然和当初一样重要的那一条。"
+    },
+    {
+      "type": "p",
+      "en": "It's super important that Claude has a way to test its work end-to-end, whether that's the iOS simulator built into the Claude Desktop app, or the Claude Chrome extension so it can click around your website, or a way to start a Docker container with your service running.",
+      "zh": "一定要让 Claude 有办法对自己的工作做端到端测试。可以用 Claude 桌面应用内置的 iOS 模拟器，可以装 Claude 的 Chrome 扩展让它在你的网站上到处点一点，也可以让它启动一个跑着你服务的 Docker 容器。"
+    },
+    {
+      "type": "p",
+      "en": "Your results will be way better if Claude can verify its work. That way it can spot bugs, test edge cases, and fix visual inconsistencies.",
+      "zh": "只要 Claude 能自己验证，结果就会好得多。这样它就能发现 bug、测试边界情况，修正视觉上不一致的地方。"
+    },
+    {
+      "type": "p",
+      "en": "The best way to do this is to create a skill called \"verify\" with instructions. Put the skill in the relevant .claude/skills/ folder. You can have as many of these as you want in your codebase, and they can even nest. Claude will know to reach for the right one.",
+      "zh": "最好的办法是写一个叫 verify 的技能，把操作说明放进去。把这个技能存到相应的 .claude/skills/ 目录里。一个代码库里想放多少个都可以，甚至可以嵌套放置。Claude 知道什么时候该用哪一个。"
+    },
+    {
+      "type": "figure",
+      "src": "https://pbs.twimg.com/media/HaPovSVawAA5PHR?format=jpg&name=large",
+      "file": "assets/claude-code-today/figure-03.jpg",
+      "width": 1852,
+      "height": 1210,
+      "caption": "verify 技能文件",
+      "rows": [
+        [
+          "cat .claude/skills/verify/SKILL.md",
+          "查看 verify 技能的定义文件。"
+        ],
+        [
+          "name: verify · user-invocable: true",
+          "技能名为 verify，用户可直接调用。"
+        ],
+        [
+          "description",
+          "运行构建好的 CLI，尝试让它出错，以此检查 Claude Code CLI 的改动。凡是改变 CLI 行为的改动，发布前都要使用该技能。仅改文档或测试时不用。"
+        ],
+        [
+          "Run everything from apps/cli.",
+          "所有操作都在 apps/cli 目录下执行。"
+        ],
+        [
+          "1. Build: bun run build",
+          "第 1 步，执行 bun run build 构建。"
+        ],
+        [
+          "2. Use a workflow to find edge cases.",
+          "第 2 步，用工作流找边界情况。运行 CLI，想办法让改动出错。尝试异常输入或超大输入、中途按 Escape、重复同一操作、使用 --resume、使用 -p，以及关闭功能开关。"
+        ],
+        [
+          "3. Say what you ran and what it showed.",
+          "第 3 步，说清楚运行了什么、观察到了什么。构建失败或启动不了时，给出错误信息。"
+        ]
+      ]
+    },
+    {
+      "type": "heading",
+      "en": "5/ I use routines a ton",
+      "url": "https://x.com/bcherny/status/2135821792099041602",
+      "zh": "5/ 我大量使用定时任务（Routines）"
+    },
+    {
+      "type": "p",
+      "en": "Routines are a way for Claude to do work on a schedule, without you having to check in. I use routines for a whole bunch of maintenance-style tasks every week:",
+      "zh": "有了定时任务，Claude 就能按计划干活，不用你时不时去看一眼。我每周都会用它处理一大堆维护工作。"
+    },
+    {
+      "type": "ul",
+      "en": "Deleting dead code",
+      "zh": "删除不再使用的代码。"
+    },
+    {
+      "type": "ul",
+      "en": "Fuzzing the app to find crashes",
+      "zh": "对应用做模糊测试，找出会引发崩溃的情况。"
+    },
+    {
+      "type": "ul",
+      "en": "Inlining shipped experiments",
+      "zh": "把已正式上线的实验逻辑直接并入主流程。"
+    },
+    {
+      "type": "ul",
+      "en": "Fixing flaky tests",
+      "zh": "修复时过时不过的测试。"
+    },
+    {
+      "type": "ul",
+      "en": "Optimizing CI speed",
+      "zh": "加快 CI 运行速度。"
+    },
+    {
+      "type": "ul",
+      "en": "Reducing bundle size",
+      "zh": "减小打包体积。"
+    },
+    {
+      "type": "ul",
+      "en": "Keeping docs up to date",
+      "zh": "让文档跟上最新改动。"
+    },
+    {
+      "type": "ul",
+      "en": "etc.",
+      "zh": "诸如此类。"
+    },
+    {
+      "type": "p",
+      "en": "To start a routine, just ask Claude or Tag. You don't have to spend a long time crafting the perfect prompt -- Claude will get what you mean.",
+      "zh": "要启动一个定时任务，跟 Claude 或 Tag 说一声就行。你不用花很长时间去打磨一条完美的提示词，Claude 能听懂你的意思。"
+    },
+    {
+      "type": "heading",
+      "en": "6/ I tell Claude what I want, but am not too prescriptive",
+      "url": "https://x.com/bcherny/status/2135821793848156191",
+      "zh": "6/ 我会告诉 Claude 想要什么，但不会把每一步都规定死"
+    },
+    {
+      "type": "p",
+      "en": "With older models you had to tell Claude exactly what you want, step by step, and to monitor progress carefully. If you didn't, it would not do what you want it to.",
+      "zh": "用早期模型时，你得一步一步告诉 Claude 你究竟要什么，还得紧盯进度。稍一放手，它就可能做偏。"
+    },
+    {
+      "type": "p",
+      "en": "Nowadays, just give Claude a high level prompt the way you would a coworker. For example, say you want Claude to fix your flaky tests.",
+      "zh": "现在，你像跟同事交代工作那样，大致说清目标就够了。比方说，你想让 Claude 修复不稳定的测试。"
+    },
+    {
+      "type": "quote",
+      "en": "Bad prompt: \"audit every unit test in tests/unit/ and run them 5 times to find flaky tests. record results in results.txt. then start a new agent to check each result. then give me the list so I can confirm and tell you which tests to fix.\"",
+      "zh": "不好的提示词：“逐个检查 tests/unit/ 里的单元测试，每个跑 5 次，找出不稳定的测试。把结果记在 results.txt 里。然后为每条结果启动一个新的智能体来复查。最后把清单给我，我来确认，再告诉你修哪些。”"
+    },
+    {
+      "type": "quote",
+      "en": "Good prompt: \"fix the root causes for all our flakies. use the data from ci to find flakes. be exhaustive. do it weekly.\"",
+      "zh": "好的提示词：“找出并修掉所有导致测试不稳定的根因。用 CI 的数据找出不稳定的测试。查彻底点。每周做一次。”"
+    },
+    {
+      "type": "heading",
+      "en": "7/ I give Claude my tools and MCPs",
+      "url": "https://x.com/bcherny/status/2135821795576156378",
+      "zh": "7/ 我把自己的工具和 MCP 服务也给 Claude 用"
+    },
+    {
+      "type": "p",
+      "en": "Often when Claude makes the wrong call or isn't looking at the big picture, it's because it doesn't have enough context. In each case, I ask: what is the context Claude would have needed to do this better?",
+      "zh": "Claude 判断失误或没有顾全大局，很多时候是因为它掌握的背景信息不够。每次遇到这种情况，我都会问自己，它如果早知道哪些信息，就能做得更好？"
+    },
+    {
+      "type": "p",
+      "en": "Over time, I've ended up with a few MCPs that Claude Code has access to in every session: Github, Datadog, Slack, BigQuery, Google Docs, and a few others. These are the tools we use at work, and by giving them to Claude, it sees the same context I do.",
+      "zh": "渐渐地，我给 Claude Code 配了好几个每次会话都能访问的 MCP 服务，包括 GitHub、Datadog、Slack、BigQuery、Google Docs 等。这些都是我们工作时用的工具。让 Claude 也能用，它就能看到和我一样的背景信息。"
+    },
+    {
+      "type": "p",
+      "en": "Configure your MCPs here:",
+      "zh": "你可以在这里配置自己的 MCP 服务。"
+    },
+    {
+      "type": "card",
+      "en": "Claude Code",
+      "zh": "在 Claude Code 中配置 MCP",
+      "url": "https://t.co/O5J8lYcEN1"
+    },
+    {
+      "type": "heading",
+      "en": "8/ I document product principles, design principles, and threat models in the code",
+      "url": "https://x.com/bcherny/status/2135821797371326959",
+      "zh": "8/ 我把产品原则、设计原则和威胁模型写进代码库"
+    },
+    {
+      "type": "p",
+      "en": "Another piece of context that I have been finding increasingly important are the set of principles we use to build each product. I have started experimenting with putting these in my repos:",
+      "zh": "我越来越重视的另一类背景信息，是我们开发每款产品时遵循的那套原则。我开始试着把它们放进仓库里的这些文件。"
+    },
+    {
+      "type": "ul",
+      "en": "docs/PRODUCT.md",
+      "verbatim": "文件路径"
+    },
+    {
+      "type": "ul",
+      "en": "docs/DESIGN.md",
+      "verbatim": "文件路径"
+    },
+    {
+      "type": "ul",
+      "en": "docs/SECURITY.md",
+      "verbatim": "文件路径"
+    },
+    {
+      "type": "p",
+      "en": "These are a useful way to share principles between team members and Claude, so that the model does things our way rather than the way it assumes a product should work.",
+      "zh": "这样，团队成员和 Claude 就能共用同一套原则。模型做事会遵循我们的方式，少凭自己的想象揣测产品该怎么运作。"
+    },
+    {
+      "type": "p",
+      "en": "Threat models are especially useful, since without them, Claude can assume the worst and be overly conservative. By clearly documenting what you care about from a security point of view, Claude tends to make much better decisions.",
+      "zh": "威胁模型尤其有用。缺少它，Claude 可能总按最坏的情况考虑，因而过于保守。把安全方面真正在意的事写清楚，Claude 往往就能作出好得多的决定。"
+    },
+    {
+      "type": "heading",
+      "en": "9/ I automate my code review, stewarding, and approvals",
+      "url": "https://x.com/bcherny/status/2135821799330050445",
+      "zh": "9/ 我把代码评审、跟进合并和审批都自动化了"
+    },
+    {
+      "type": "p",
+      "en": "At Anthropic, most of our code reviews, stewarding (fixing tests and builds and resolving review comments so that a PR can land), and PR approvals are done by Claude. This not only reduces the review burden for people, but somewhat surprisingly, it also improves reliability and quality, since Claude's reviews are more thorough than a person's would have been.",
+      "zh": "在 Anthropic，大多数代码评审、合并前的跟进工作（修复测试和构建问题、处理评审意见，好让 PR 能够合入），以及 PR 审批，都是 Claude 做的。这减轻了大家的评审负担。还有点出人意料的是，由于 Claude 审得比人更细，可靠性和质量也随之提高了。"
+    },
+    {
+      "type": "p",
+      "en": "You can decide what effort level to use, or run review in your session with \"/code-review medium\" (or whatever effort). For a cheap and fast review use low effort. Personally I run all my reviews in CI, but some people prefer doing it as part of their Code session.",
+      "zh": "你可以自行选择思考深度，也可以直接在会话里运行 /code-review medium 来评审（medium 换成别的档位也行）。想又快又省，就选 low。我个人把所有评审都放在 CI 里跑，也有人喜欢在自己的 Code 会话里做。"
+    },
+    {
+      "type": "p",
+      "en": "More about how we do it here: claude.dev/blog/solving-c…",
+      "links": [
+        [
+          "claude.dev/blog/solving-c…",
+          "https://claude.dev/blog/solving-code-review-at-anthropic/"
+        ]
+      ],
+      "zh": "想了解我们具体怎么做，可以看这里。"
+    },
+    {
+      "type": "p",
+      "en": "More about Code Review: claude.com/product/code-r…",
+      "links": [
+        [
+          "claude.com/product/code-r…",
+          "https://claude.com/product/code-review"
+        ]
+      ],
+      "zh": "想进一步了解 Code Review 功能，可以看这里。"
+    },
+    {
+      "type": "card",
+      "en": "How the Claude Code team does code review / claude.dev Blog",
+      "url": "https://t.co/qozYphSZ5k",
+      "related": ["code-review"],
+      "zh": "Claude Code 团队如何做代码评审 · claude.dev 博客"
+    },
+    {
+      "type": "heading",
+      "en": "10/ I use Claude to optimize all the things",
+      "url": "https://x.com/bcherny/status/2135821801209184764",
+      "zh": "10/ 我用 Claude 优化一切能优化的东西"
+    },
+    {
+      "type": "p",
+      "en": "Since Opus 4.8, I've found Claude to be excellent at optimization. I use this all over the place, from speeding up CI time, to reducing bundle sizes, to improving product performance. It's especially important to combine this with #4, so Claude can profile and test its work end to end.",
+      "zh": "从 Opus 4.8 起，我就发现 Claude 特别擅长做优化。缩短 CI 耗时、减小打包体积、提升产品性能，我到处都在用它。这里尤其要配合第 4 条，让 Claude 能自己做性能分析和端到端测试。"
+    },
+    {
+      "type": "p",
+      "en": "Examples:",
+      "zh": "举两个例子。"
+    },
+    {
+      "type": "ul",
+      "en": "\"optimize 90th percentile ci time to be <5 mins, and keep tuning it weekly\"",
+      "zh": "“把 CI 耗时的第 90 百分位数降到 5 分钟以内（<5 分钟），以后每周持续调优。”"
+    },
+    {
+      "type": "ul",
+      "en": "\"make it so when I click the blue button the page loads in <500ms. keep iterating and testing till you hit that\"",
+      "zh": "“我要点击蓝色按钮后，页面在不到 500 毫秒内加载完。持续迭代、测试，直到达标。”"
+    },
+    {
+      "type": "heading",
+      "en": "11/ I love asking Claude for explanatory videos and artifacts",
+      "url": "https://x.com/bcherny/status/2135821803000156538",
+      "zh": "11/ 我特别喜欢让 Claude 制作讲解视频和交互作品（Artifacts）"
+    },
+    {
+      "type": "p",
+      "en": "When I work in new codebases or have Claude build complex systems, I like using interactive artifacts and videos to get a high level understanding of the code. Claude is really good at generating these! It feels like pairing with someone on a whiteboard. I can ask follow-up questions so Claude can explain tradeoffs, key decisions, core systems, etc.",
+      "zh": "接触新的代码库，或者让 Claude 搭建复杂系统时，我喜欢借助交互作品和视频，从整体上理解代码。Claude 特别擅长生成这些东西！那感觉就像两个人站在白板前结对讨论。我还可以追问，让 Claude 解释各种取舍、关键决策、核心系统，等等。"
+    },
+    {
+      "type": "p",
+      "en": "I often include these artifacts in code reviews and share them with coworkers to discuss technical designs, too.",
+      "zh": "做代码评审时，我也常附上这些交互作品，分享给同事，一起讨论技术设计。"
+    },
+    {
+      "type": "p",
+      "en": "Here's an example from one of my open source repos: claude.ai/code/cshk_01VZ…",
+      "links": [
+        [
+          "claude.ai/code/cshk_01VZ…",
+          "https://claude.ai/code/cshk_01VZTty5FLrbx8apND1fHQ1ZV71VoPrsZAZu2qhLPSMsGz"
+        ]
+      ],
+      "zh": "这里有个例子，来自我的一个开源仓库。"
+    },
+    {
+      "type": "video",
+      "description": "Boris 演示编译器的工作流程",
+      "width": 1200,
+      "height": 675,
+      "url": "https://x.com/bcherny/status/2135821803000156538",
+      "poster": "assets/claude-code-today/poster-01.webp",
+      "caption": "编译器的工作流程 · 旁白",
+      "note": "旁白根据 X 自动字幕分句整理，时间为近似值。",
+      "rows": [
+        [
+          "00:00 · This repo is a compiler.",
+          "这个仓库实现的是一个编译器。"
+        ],
+        [
+          "00:02 · JSON Schema in, TypeScript out.",
+          "输入 JSON Schema，输出 TypeScript。"
+        ],
+        [
+          "00:04 · It resolves every ref, then links, validates, and normalizes the schema.",
+          "先解析每一处引用，接着对模式进行链接、校验和规范化。"
+        ],
+        [
+          "00:08 · The parser builds a syntax tree and the optimizer simplifies it.",
+          "解析器构建语法树，优化器将它简化。"
+        ],
+        [
+          "00:12 · Then the generator prints TypeScript and Prettier cleans it up.",
+          "随后，生成器输出 TypeScript 代码，Prettier 负责格式化。"
+        ]
+      ]
+    },
+    {
+      "type": "heading",
+      "en": "12/ I ask Claude for things that I think are too hard",
+      "url": "https://x.com/bcherny/status/2135821804933611812",
+      "zh": "12/ 我会把自己觉得太难的事情交给 Claude 试试"
+    },
+    {
+      "type": "p",
+      "en": "Ok, final tip, and this is one I think people get wrong the most. Many of us use LLMs the same way we did when we started. But the thing is, Claude is getting smarter every couple of months, each time a new model comes out! The kind of work you can ask Opus 5.6 for looks nothing like the small tasks that Opus 4 could do.",
+      "zh": "好，最后一条了。我觉得很多人最容易在这件事上犯错。我们当中不少人还在沿用刚接触大语言模型时的用法。可每隔几个月，新模型一出，Claude 就会变得更聪明！现在你能交给 Opus 5.6 的工作，跟当年 Opus 4 能做的那些小任务已经完全不同了。"
+    },
+    {
+      "type": "p",
+      "en": "The next time you prompt Claude, try to ask it for an even bigger version of what you want it to do. Instead of fixing a test, have it fix all the tests and keep them fixed. Instead of fixing a bug, have it monitor your feedback queue and fix and verify each bug. Instead of building a small part of a system, have it design and build the whole thing, keeping you in the loop on key architectural decisions so you can guide it.",
+      "zh": "下次给 Claude 写提示词时，试试把你想做的事再放大一圈。想修一个测试，就让它把所有测试都修好，而且一直保持正常。想修一个 bug，就让它盯着用户反馈队列，把每个 bug 都修好并验证。想搭建系统的一小部分，就让它把整个系统设计并实现出来，遇到关键架构决策时随时跟你沟通，方便你指明方向。"
+    },
+    {
+      "type": "p",
+      "en": "And if Claude can't do it yet, just try again in a month or two. You might be pleasantly surprised.",
+      "zh": "如果 Claude 暂时还做不到，过一两个月再试一次就好。说不定会有惊喜。"
+    },
+    {
+      "type": "p",
+      "en": "Hope this was helpful! What are your tips for using Claude Code?",
+      "url": "https://x.com/bcherny/status/2135821806426837235",
+      "zh": "希望这些对你有用！你使用 Claude Code 有哪些窍门？"
+    }
+  ],
+  "note": "标题摘自开场帖。下文依次收录开场、12 条技巧和结尾。"
+}

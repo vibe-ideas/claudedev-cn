@@ -1,0 +1,529 @@
+{
+  "index": 8,
+  "slug": "good-writing",
+  "author": "Addy Osmani",
+  "date": "2026-12-07",
+  "kind": "X 长文",
+  "url": "https://x.com/i/article/2130096228415455232",
+  "canonical": "https://x.com/addyosmani/article/2130198795678015606",
+  "title": {
+    "en": "Good writing, with or without an agent",
+    "zh": "不管用不用智能体，怎样写出好文章"
+  },
+  "blocks": [
+    {
+      "type": "figure",
+      "src": "https://pbs.twimg.com/media/HY_8d4makAEpJBu?format=jpg&name=medium",
+      "file": "assets/good-writing/figure-01.jpg",
+      "width": 1200,
+      "height": 480,
+      "caption": "只有你能写的东西",
+      "rows": [
+        [
+          "Good writing, with or without an agent",
+          "不管用不用智能体，怎样写出好文章。"
+        ],
+        [
+          "Something only you can write",
+          "只有你才写得出来的东西。"
+        ]
+      ]
+    },
+    {
+      "type": "p",
+      "en": "Good writing is something only you can write: your perspective, your experiences, your passion for something. If you don't have these, no amount of polish from agents will save it.",
+      "em": [
+        [
+          "STRONG",
+          "Good writing is something only you can write: your perspective, your experiences, your passion for something. If you don't have these, no amount of polish from agents will save it."
+        ]
+      ],
+      "zh": "好文章，得是只有你才写得出来的东西。里面有你看事情的角度、你的亲身经历、你对某件事的热爱。没有这些，智能体再怎么润色也救不了。"
+    },
+    {
+      "type": "p",
+      "en": "Writing is fundamentally a human endeavor.",
+      "zh": "写作说到底，是人做的事。"
+    },
+    {
+      "type": "p",
+      "en": "We can use tools and AI agents to help, but the important parts are always yours. When I started using agents for my own writing, I leaned on them heavily for ideation and outlining. Then I used them as an adversarial editor, to tell me where a draft could improve, and as a technical reviewer. Later, when the models got better, I tried them for full generation. It was okay. But unless you have something unique to actually say, agents won't help:",
+      "zh": "我们可以请工具和 AI 智能体帮忙，最要紧的部分始终得由你来。刚开始用智能体辅助写作时，我很依赖它们帮我想选题、列提纲。后来我请它们当专门挑刺的编辑，指出草稿哪里还能改，也让它们做技术审校。再后来，模型进步了，我试过让它们写整篇。效果还行。可如果你没什么独到的话可说，智能体也帮不上忙。"
+    },
+    {
+      "type": "p",
+      "en": "If you had an empty afternoon, you could ask Claude to write an essay on what makes good writing, and you would get a clean, grammatically correct response. Someone else who asks the same question would get much the same response. If all you contribute is the prompt, your content is no different than anyone else's. A compelling article is something only you can write.",
+      "em": [
+        [
+          "STRONG",
+          "If all you contribute is the prompt, your content is no different than anyone else's."
+        ]
+      ],
+      "zh": "假如某个下午你正好有空，可以让 Claude 写一篇文章，谈谈什么是好文章。你会拿到一份干净利落、语法正确的回答。换个人问同样的问题，拿到的也大差不差。如果你贡献的只有那句提示词，写出来的东西就跟别人没什么区别。能打动人的文章，只有你自己写得出来。"
+    },
+    {
+      "type": "p",
+      "en": "I think full generation in a way that really feels human is still a way off. The models keep improving and so does their writing (as you've seen with Opus 5.5 and friends), but you still see AI patterns in it today. That doesn't mean it hasn't gotten significantly better. It has. But a human reader can still pick up certain words or sentence constructions that don't quite land the way they ought to.",
+      "zh": "我觉得，离整篇由模型生成、读来却真有人味儿的那一天，还有一段路。模型一直在进步，文笔也在进步（用过 Opus 5.5 等模型的朋友应该都见识过了）。不过今天读起来，还是能看出 AI 的惯用套路。进步大不大？确实很大。只是人读的时候，仍能从某些词或句式里觉出一点不对劲，离它们本该有的效果差那么一点。"
+    },
+    {
+      "type": "p",
+      "en": "This year I've also spent a lot of my time trying to get agents to write better (whether it's with models/skills/context/prompts), and what surprised me is that the mechanical part of writing is the easiest.",
+      "zh": "今年我也花了大把时间琢磨怎么让智能体写得更好，模型、技能、上下文、提示词都试过。让我意外的是，写作里那些有章可循的活儿最容易。"
+    },
+    {
+      "type": "p",
+      "en": "I can tell a model to \"make a draft less formal\", \"rewrite it for someone who's a deeper expert\", or \"write in ASD-STE100 (Simplified Technical English)\" and I'll have a decent version in a minute. The hard part is the stuff a model can't do: capture what your personal experience was, the numbers you measured, the things you messed up, the beliefs you're willing to defend in public. Without that, your sentences are well written but meaningless.",
+      "zh": "我可以叫模型“把草稿写得随意一点”“改写给专业功底更深的人看”，或者“按 ASD-STE100（简化技术英语）来写”。一分钟之内，我就能拿到一个像样的版本。难的是那些模型做不了的事。你亲历了什么，亲手测出了哪些数字，搞砸了什么，愿意站出来公开捍卫哪些信念？缺了这些，句子再漂亮也言之无物。"
+    },
+    {
+      "type": "p",
+      "en": "I still use AI as a collaborator constantly. It helps me figure out what my perspective is, gather and synthesize research, refine a broad topic into something I can argue, and get started so I'm not looking at a blank page. But at the end of the day, you still need a human to shape the final clay.",
+      "em": [
+        [
+          "STRONG",
+          "you still need a human to shape the final clay."
+        ]
+      ],
+      "zh": "我仍然经常和 AI 一起写作。它帮我理清自己的看法，搜集、梳理研究资料，把宽泛的话题收窄成一个我能展开论证的观点，也帮我起个头，免得我对着白纸发愣。可到头来，这团泥最后要捏成什么样，还是得靠人。"
+    },
+    {
+      "type": "p",
+      "en": "AI can't tell you who you're writing for, what you think, or why people should read your article. In the end, I think good writing is useful, clear, and yours, and only the last of those is out of reach for a model.",
+      "zh": "你写给谁，你怎么想，别人为什么要读你的文章，这些 AI 都无法替你回答。归根结底，我认为好文章要有用、清楚，还得是你自己的。只有最后这一条，模型够不着。"
+    },
+    {
+      "type": "heading",
+      "en": "Useful",
+      "zh": "有用"
+    },
+    {
+      "type": "p",
+      "en": "Write for one person you can picture. A piece written by you, to a specific audience: a specific set of people, at a specific point in their lives, in a specific set of roles.",
+      "em": [
+        [
+          "STRONG",
+          "Write for one person you can picture."
+        ]
+      ],
+      "zh": "写给一个你能在脑子里勾勒出来的人。文章由你来写，写给一群特定的读者。他们正处在人生中的某个阶段，担任着某些具体的角色。"
+    },
+    {
+      "type": "p",
+      "en": "It might be the engineer who's been writing software for three years and now wonders if they're keeping up well enough with AI. It might be you, back when you thought that you'd never write well enough for others to take your words seriously.",
+      "zh": "这个人也许是一名写了三年软件的工程师，眼下正犯嘀咕，自己到底跟不跟得上 AI 的脚步。也许是过去的你，那时候你觉得，自己这辈子都写不出能让别人认真对待的文字。"
+    },
+    {
+      "type": "p",
+      "en": "This is not hypothetical: you are, right now, writing. So you're making decisions. What's the best way to explain this stuff? What words should I use? Where should I start? Does this joke land? All these decisions get softer when you write to everyone. You end up helping someone at one end of the bell curve who needs clarity while frustrating someone at the other end who knows all that stuff already and is missing something subtler.",
+      "zh": "这可不是假设。你此刻就在写作，也就一直在做决定。怎么解释最明白？该用哪些词？从哪儿开头？这个笑话好笑吗？一旦你想写给所有人，这些决定就都变得含糊了。到头来，你帮了钟形曲线一端那个需要你把话讲明白的人，却让另一端的人读得很沮丧。你讲的他全知道，他想弄明白的那点微妙之处，你又没讲。"
+    },
+    {
+      "type": "p",
+      "en": "Writing with deliberate direction helps you, and it helps your reader, see which part you need to land on.",
+      "zh": "动笔时心里有个明确的方向，你和读者都更容易看清，这篇文章究竟该落在什么地方。"
+    },
+    {
+      "type": "p",
+      "en": "Once you know who they are, work out what they bring. The reader has something in their head as they sit down to read. Some of it's correct, some of it's stale and needs replacing, and some of it's a misconception that you're writing to correct.",
+      "em": [
+        [
+          "STRONG",
+          "Once you know who they are, work out what they bring."
+        ]
+      ],
+      "zh": "知道读者是谁之后，再弄清楚他带着什么来读。读者坐下来时，脑子里已经装着一些东西。有些认识是对的，有些已经过时，需要更新，还有些恰恰是你写这篇文章想纠正的误解。"
+    },
+    {
+      "type": "p",
+      "en": "You're always answering two questions: what context does the reader already have, and, crucially, what context do they need?",
+      "em": [
+        [
+          "STRONG",
+          "You're always answering two questions: what context does the reader already have, and, crucially, what context do they need?"
+        ]
+      ],
+      "zh": "你始终在回答两个问题。读者已经知道些什么？更要紧的是，他还需要知道些什么？"
+    },
+    {
+      "type": "p",
+      "en": "The piece lives in the gap between those. This is the main place writers of technical material fail in a first draft. They go straight from the question they want to answer to the answer they want to give, completely skipping what the reader actually knows already.",
+      "zh": "这两个答案之间的空当，就是文章该写的内容。技术文章的初稿最容易在这里栽跟头。作者从自己想回答的问题，一步跨到自己想给的答案，径直跳过了读者究竟已经知道些什么。"
+    },
+    {
+      "type": "p",
+      "en": "Your piece should center on a single thing, stated in a sentence, ideally somewhere close to the beginning.",
+      "em": [
+        [
+          "STRONG",
+          "Your piece should center on a single thing, stated in a sentence, ideally somewhere close to the beginning."
+        ]
+      ],
+      "zh": "一篇文章要围绕一件事展开。用一句话把它说出来，最好就放在开头附近。"
+    },
+    {
+      "type": "p",
+      "en": "(Even now you may feel an internal twitch that says \"I should start with the bigger picture before getting down to specifics.\" Stick with it anyway.) And state it in a way someone could reasonably argue with. That's the difference between a subject and a claim. A subject lets you talk about everything you know, and you slowly drift. A claim makes you persuade.",
+      "zh": "（读到这儿，你心里可能已经有个声音在说：“我得先交代大背景，再往细里讲吧。”先忍住，还是照上面说的试试。）而且要把它写成一句别人有理由反驳的话。这就是话题和主张之间的区别。给你一个话题，你知道多少就能讲多少，慢慢地就跑偏了。有了一个主张，你就得想办法说服人。"
+    },
+    {
+      "type": "quote",
+      "en": "Every successful piece of nonfiction should leave the reader with one provocative thought that he or she didn't have before. Not two thoughts, or five, just one. - William Zinsser, On Writing Well",
+      "em": [
+        [
+          "EM",
+          "On Writing Well"
+        ]
+      ],
+      "zh": "“每一篇成功的非虚构作品，都该让读者带走一个以前没想过、又足以引人深思的念头。两个嫌多，五个更不用说。就一个。”——威廉·津瑟，《写作法宝》"
+    },
+    {
+      "type": "p",
+      "en": "The claim should be one only you could make. I have a rubric for checking my paragraphs. Ask yourself: \"could I copy and paste this paragraph into someone else's article about the same topic?\" If the answer is yes, no matter how well written, it's fluff. Trim it down to the unique, original, worth-reading parts: your measurement, your anecdote, your counterargument, your change of mind.",
+      "zh": "这个主张应该只有你才提得出来。我有一条检查段落的标准。问问自己：“这段话能不能原封不动地贴进别人写的同题文章？”如果能，写得再好也是空话。删到只剩下那些独到、原创、值得一读的东西。你测到的数字，你亲历的小故事，你的反驳，你怎么改变了想法。"
+    },
+    {
+      "type": "p",
+      "en": "If your entire draft is fluff, you have a content problem, not a writing problem. Every sentence needs to earn its place.",
+      "em": [
+        [
+          "STRONG",
+          "If your entire draft is fluff, you have a content problem, not a writing problem. Every sentence needs to earn its place."
+        ]
+      ],
+      "zh": "如果整篇草稿删完什么都不剩，该回头想的是你究竟有什么可写。光改文笔解决不了。每句话都得有留下来的理由。"
+    },
+    {
+      "type": "p",
+      "en": "Most of the time, fluff isn't a matter of too little content; it's a matter of the writer deciding the piece needs to be longer than the core insight, or the writer imitating some formula they've seen (think intro paragraphs that aren't intros, concluding paragraphs that don't conclude). Trim the fluff; you're better off writing a short, great piece than a long, boring one.",
+      "zh": "多数时候，废话多并非因为没内容可写。作者可能认定，一篇文章总得比那个核心发现更长才像样。又或者，他在模仿见过的某种套路，譬如开头那段根本没起到引入的作用，结尾那段也没收住什么。把这些都剪掉。写一篇短小出色的文章，总好过写一篇冗长乏味的。"
+    },
+    {
+      "type": "heading",
+      "en": "Clear",
+      "zh": "清楚"
+    },
+    {
+      "type": "p",
+      "en": "Be specific. You might be wrong, but you can't be unverifiable.",
+      "em": [
+        [
+          "STRONG",
+          "You might be wrong, but you can't be unverifiable."
+        ]
+      ],
+      "zh": "把话说具体。你可以说错，但不能让人无从查证。"
+    },
+    {
+      "type": "quote",
+      "en": "Prefer the specific to the general, the definite to the vague, the concrete to the abstract -  Strunk & White, The Elements of Style",
+      "em": [
+        [
+          "EM",
+          "The Elements of Style"
+        ]
+      ],
+      "zh": "“能说具体就别泛泛而谈，能说明确就别含混其词，能说实在的事就别只讲抽象概念。”——斯特伦克与怀特，《风格的要素》"
+    },
+    {
+      "type": "p",
+      "en": "Don't lean on \"studies show\" or \"experts agree\" either.  When you do this, you make the reader trust a source they can't really see. You should either be specific and cite a source or tell your reader it's what you think personally. Similarly, you should be specific when you're referring to humans in situations. For example, \"the release slipped\" is something that happened. \"I slipped the release because I underestimated how much time the migration would take\" is a person with reasons and accountability.",
+      "zh": "也别动不动就说“研究表明”或“专家一致认为”。这么写，等于要读者去相信一个他根本看不见的来源。要么具体说明并注明出处，要么告诉读者这就是你的个人看法。写到事情里的当事人时，也得具体。比如，“版本延期了”，只说出发生了一件事。“我低估了迁移要花的时间，推迟了版本发布”，这就有了人，有了原因，也有人担起了责任。"
+    },
+    {
+      "type": "p",
+      "en": "If there's no specific person who can be identified, use the word \"you.\" It makes you engage the reader directly.",
+      "zh": "如果找不到一个可以指明的人，就用“你”。这个字会让你直接跟读者说话。"
+    },
+    {
+      "type": "p",
+      "en": "Use the plain word, and break the long sentence.",
+      "em": [
+        [
+          "STRONG",
+          "Use the plain word, and break the long sentence."
+        ]
+      ],
+      "zh": "用寻常的词，把长句拆开。"
+    },
+    {
+      "type": "p",
+      "en": "Short words and single-idea sentences read more easily than long words and sentences that express more than one idea. A simple style is the result of thorough thinking. Ornate prose often indicates that the writer still doesn't have a clear picture of what they are trying to say.",
+      "zh": "用短词，一句话讲一个意思，读起来总比用长词、把几个意思塞进一个句子里容易。想得透，才写得简洁。文辞华丽，往往说明作者自己还没想清楚究竟要说什么。"
+    },
+    {
+      "type": "quote",
+      "en": "Never use a long word where a short one will do -  George Orwell, Politics and the English Language",
+      "em": [
+        [
+          "EM",
+          "Politics and the English Language"
+        ]
+      ],
+      "zh": "“短词能说清的地方，绝不用长词。”——乔治·奥威尔，《政治与英语》"
+    },
+    {
+      "type": "p",
+      "en": "Don't use fancy metaphor either. \"The connective tissue of the system.\" \"A load-bearing assumption.\" These are convoluted ways of saying something that can be said simply. \"Crucial,\" \"pivotal,\" and \"transformative\" are close to useless. They say \"this thing is important\" rather than saying what happens. Let the reader decide how important it is.",
+      "zh": "也别用花哨的比喻。“系统的结缔组织。”“一个承重的假设。”明明几句平常话就能说清，偏要绕弯子。“至关重要”“举足轻重”“具有变革性”这类词几乎没用。它们只是在喊“这事儿很重要”，却没说究竟会发生什么。让读者自己判断有多重要。"
+    },
+    {
+      "type": "p",
+      "en": "When editing, flag every passage that you suspect might be superfluous. Then consider whether the piece still works without it.",
+      "em": [
+        [
+          "STRONG",
+          "When editing, flag every passage that you suspect might be superfluous. Then consider whether the piece still works without it."
+        ]
+      ],
+      "zh": "改稿时，凡是你怀疑多余的地方都先标出来。接着想想，抽掉它，文章还成立吗？"
+    },
+    {
+      "type": "p",
+      "en": "If it does, remove it. Hedges are okay, but use them sparingly. Eliminating every \"probably\" and \"I think\" makes writing read as though it was written by no one. Some hedging is a sign the writer is uneasy about a claim; eliminate it. If the writer is genuinely unsure, leave it in.",
+      "zh": "如果成立，就删掉。留点余地没问题，但要节制。把每一个“也许”“我觉得”都拿掉，文章读起来会像是没人写的。有些含糊其词只因作者不敢把话说实，那就删。如果作者确实没把握，就留下。"
+    },
+    {
+      "type": "p",
+      "en": "Watch out for two incomplete sentences sitting next to each other. e.g. \"The benchmark is saturated. The model still fails in production.\"",
+      "zh": "当心两句各自没把意思说完的话挨在一起。比如，“这项基准测试已经饱和了。模型在生产环境中仍会出错。”"
+    },
+    {
+      "type": "p",
+      "en": "On a fast scan, it reads as an argument. But what is it arguing? What causes what? It's impossible to tell. Try to wedge a word between them: \"because,\" \"although,\" \"so.\" If it doesn't work without you making up the relationship, there isn't a relationship. In this case \"although\" works. Put it in and you've got something somebody could go and test: the benchmark isn't tracking what ships anymore.",
+      "zh": "匆匆扫一眼，像是在论证什么。可到底在论证什么？什么导致了什么？根本看不出来。试着在两句之间塞进一个词，比如“因为”“尽管”或“所以”。如果非得凭空编出一层关系才能接上，那两句话之间就没这层关系。上面这个例子用“尽管”就合适。加上它，你就提出了一个别人可以动手检验的判断——这项基准测试已经反映不出实际上线的产品表现了。"
+    },
+    {
+      "type": "p",
+      "en": "You'll see the same fake reasoning in other kinds of AI-written text and are probably used to \"It's not X, it's Y\", lists of three and overly generic claims. These end up having the look of an argument you're not actually making and happens to be one of the first things that can catch a reader's eye when reading something an agent wrote, but a human didn't take time to even edit.",
+      "zh": "其他 AI 生成的文字里，也能看到这种貌似在推理的写法。你大概已经看惯了“不是 X，而是 Y”的句式、动辄三项的排比，以及泛泛而谈的断言。它们让文章看起来像在论证一个你其实没在论证的观点。智能体写完，连人都没花时间改一遍，这往往是读者最先看出来的破绽之一。"
+    },
+    {
+      "type": "heading",
+      "en": "Yours",
+      "zh": "写出你自己"
+    },
+    {
+      "type": "p",
+      "en": "People want to read opinions, especially well informed ones. Take a stance.",
+      "em": [
+        [
+          "STRONG",
+          "People"
+        ],
+        [
+          "STRONG",
+          "want"
+        ],
+        [
+          "STRONG",
+          "to read opinions, especially well informed ones. Take a stance."
+        ]
+      ],
+      "zh": "人们想看观点，尤其是有见识的观点。亮出你的立场。"
+    },
+    {
+      "type": "p",
+      "en": "How do you really feel about topics? If you play both sides your audience is going to see through that and shy away. So tell them what your position is. It's okay to point out any bias you have as well as any doubts or unresolved questions you have. You can then look for the best counter-argument or cede the point.",
+      "zh": "你心里究竟怎么看这些事？如果两边都想讨好，读者会看穿，转身就走。告诉他们你站在哪里。你有什么偏见，有什么疑虑，还有哪些问题没想明白，都可以坦白。接着，去找最有力的反驳，或者承认这一点上对方说得对。"
+    },
+    {
+      "type": "p",
+      "en": "Write like you speak. Read your writing aloud. If you wouldn't say it to your peer over lunch, don't write it.",
+      "em": [
+        [
+          "STRONG",
+          "Write like you speak. Read your writing aloud. If you wouldn't say it to your peer over lunch, don't write it."
+        ]
+      ],
+      "zh": "平时怎么说，就怎么写。把写好的话大声念出来。午饭时你都不会这样跟同事说话，那就别这样写。"
+    },
+    {
+      "type": "p",
+      "en": "That's why it's okay to use contractions, \"but\" at the beginning of a sentence, first person: writing is a two-person transaction. Hiding one of the people throws away half the potential.",
+      "zh": "所以，英文里用缩略形式、拿“但是”开头、用第一人称，都没问题。写作是两个人之间的交流。藏起其中一个人，就白白丢掉了一半的可能。"
+    },
+    {
+      "type": "quote",
+      "en": "Never say anything in writing that you wouldn't comfortably say in conversation. - William Zinsser, On Writing Well",
+      "em": [
+        [
+          "EM",
+          "On Writing Well"
+        ]
+      ],
+      "zh": "“如果有句话在日常交谈中你没法自在地说出口，就永远别把它写进文章里。”——威廉·津瑟，《写作法宝》"
+    },
+    {
+      "type": "p",
+      "en": "Don't perform, either. No affectation of false erudition, false humility, roughness, or studiedness.",
+      "zh": "也别演。别装博学，别装谦虚，别故作粗犷，也别刻意摆出字斟句酌的样子。"
+    },
+    {
+      "type": "heading",
+      "en": "Making it",
+      "zh": "把文章写出来"
+    },
+    {
+      "type": "p",
+      "en": "Use the first sentence to invite the second. Effective openings are often a startling fact, a scene-setting description, a number, a provocative claim, or a leading question. A definition of the topic or an explanation of your intent will not work.",
+      "em": [
+        [
+          "STRONG",
+          "Use the first sentence to invite the second."
+        ]
+      ],
+      "zh": "第一句要引人去读第二句。好开头常常是一个出人意料的事实，一段把人带入现场的描写，一个数字，一个让人忍不住想反驳的判断，或者一个把读者引进去的问题。上来先给主题下定义，或解释自己打算写什么，都不管用。"
+    },
+    {
+      "type": "p",
+      "en": "From there, each paragraph must justify the next. It should be the answer to the previous question or the setup for the next. To check, cover your writing and see if you can predict the next step. If all your structure is driven by your headings, you've written a list, not an essay.",
+      "em": [
+        [
+          "STRONG",
+          "From there, each paragraph must justify the next."
+        ]
+      ],
+      "zh": "往下写时，每一段都要让下一段的出现顺理成章。它可以回答上一段提出的问题，也可以为下一个问题做铺垫。想检查，就把后面的文字遮住，看看自己能不能猜到下一步该讲什么。如果全文全靠小标题撑起结构，写出来的也就只是一份清单，离文章还差一步。"
+    },
+    {
+      "type": "p",
+      "en": "End when the thought is complete. Often bad endings are because the author is returning to summarize a laundry list of things to avoid, be wary of, or be aware of. Other times, it's because the writer is looking for a clever, quotable last line. Good endings often have the author returning to a concrete point from the article, pointing out what remains relevant, and stopping. It might feel abrupt and incomplete, but that's better than vague, corny optimism.",
+      "em": [
+        [
+          "STRONG",
+          "End when the thought is complete."
+        ]
+      ],
+      "zh": "意思说完，就收笔。很多糟糕的结尾，是作者又回过头去，把要避免的、要当心的、要留意的事项挨个总结一遍。有时是作者一心想憋出一句机灵、适合被人摘引的金句。好的结尾往往只是回到文中一件具体的事上，点出其中至今仍要紧的部分，然后停住。也许显得突然，让人觉得还没收完，但总好过空泛又俗套的乐观展望。"
+    },
+    {
+      "type": "p",
+      "en": "Rewriting is reorganizing, not smoothing. Rewriting is moving the third paragraph to the first, deleting the most prideful part of your first draft, and finding the real sentence that's buried in your written one. Smoothing, editing a rough, real sentence into a boring one and polishing away the interesting part of your draft, is not rewriting. Don't just chop, though. Writing that's only been pared down is correct but cold. After you cut, put back the life, the quip, or the picture you might have trimmed.",
+      "em": [
+        [
+          "STRONG",
+          "Rewriting is reorganizing, not smoothing."
+        ]
+      ],
+      "zh": "重写的要领在于重新组织。把第三段搬到开头，删掉初稿里自己最得意的那一段，从已经写在纸上的句子里，挖出你真正想说的那句话。把一句粗糙却真切的话磨得无聊，连初稿里最有意思的部分也一并磨掉，那只是磨平了棱角，算不上重写。不过也别只管删。只精简过的文章挑不出错，却冷冰冰的。剪完以后，把那些不小心剪掉的生气、俏皮话或画面添回来。"
+    },
+    {
+      "type": "quote",
+      "en": "Rewriting is the essence of writing well: it's where the game is won or lost -  William Zinsser, On Writing Well",
+      "em": [
+        [
+          "EM",
+          "On Writing Well"
+        ]
+      ],
+      "zh": "“要写得好，精髓在重写。成败就在这一关。”——威廉·津瑟，《写作法宝》"
+    },
+    {
+      "type": "p",
+      "en": "Read your writing aloud before you post it. My ear catches what my eye skips over: a plodding paragraph, an out-of-breath clause, three sentences in a row that all have the same sentence structure. If you stumble on reading it, the sentence is wrong.",
+      "em": [
+        [
+          "STRONG",
+          "If you stumble on reading it, the sentence is wrong."
+        ]
+      ],
+      "zh": "发表前，把文章大声读一遍。眼睛溜过去的地方，耳朵听得出来。拖沓的一段话，一口气念不完的从句，连续三句一模一样的句式。读到哪里打了磕巴，那句话就有问题。"
+    },
+    {
+      "type": "heading",
+      "en": "Getting it on the page",
+      "zh": "怎样把想法落到纸上"
+    },
+    {
+      "type": "p",
+      "en": "There's more than one way to get from what you think to a finished draft, and asking an agent to write it is only one of them. Once you know what you want to say, it's often better to just write it yourself. You'll spend less time than you would asking a model for a draft and then pulling the AI patterns back out of it.",
+      "em": [
+        [
+          "STRONG",
+          "Once you know what you want to say, it's often better to just write it yourself."
+        ]
+      ],
+      "zh": "从心里有个想法到手里有篇成稿，路有好几条，让智能体代笔只是其中一条。想好要说什么以后，直接自己写，往往效果更好。比起让模型拟稿再把里面的 AI 腔一一挑出来，自己写还更省时间。"
+    },
+    {
+      "type": "p",
+      "en": "I'm also a really big fan of voice dictation. Talking out loud through a piece is a great way to preserve your own voice and style. I've used this approach on a number of articles. I clean it up afterward, and sometimes I'll have an agent help with that part.",
+      "zh": "我也特别喜欢用语音听写。把一篇文章从头到尾讲出来，很能保留你自己的口吻和风格。我有好几篇文章都是这样写的。讲完我再收拾一遍，有时候会请智能体帮我做这一步。"
+    },
+    {
+      "type": "p",
+      "en": "If you do have an agent write a full draft, or the whole thing end to end, I think you'd probably want to spend some time with Pangram.",
+      "zh": "如果你确实打算让智能体写一份完整草稿，甚至从头包办到尾，我想你大概该花点时间试试 Pangram。"
+    },
+    {
+      "type": "p",
+      "en": "I kind of love and hate Pangram, because it can take a lot of time to get to a high or even a reasonable score, compared to just writing the thing yourself from the start. I've learned that a few times while tracking its releases. It's not perfect. But it's actually pretty good at telling you whether a piece of writing, overall, is likely to read as human or AI.",
+      "zh": "我对 Pangram 有点又爱又恨。跟从一开始就自己写相比，想把分数提到很高，甚至只是提到还算过得去，都可能花掉很多时间。一路跟着它的新版本用下来，这个教训我已经领过好几回了。它并不完美。不过，要判断一篇文字整体读起来更像人写的还是 AI 写的，它确实做得挺好。"
+    },
+    {
+      "type": "p",
+      "en": "What I've seen is that it does pretty well at rewarding a unique perspective and personal stories, so it's been a good check on me to make sure those are in my writing, though not everything is going to benefit from them.",
+      "zh": "我观察下来，它对独到见解和亲身故事给的评价相当高。这对我是个很好的提醒，让我检查自己有没有把这些写进去。当然，也不是每篇文章加上它们都会更好。"
+    },
+    {
+      "type": "p",
+      "en": "Take Pangram as a guide, not the end goal. The end goal is writing that feels authentically human: your values, your stories, your experience. Pangram helps me with that, because if I'm forgetting them or not doing a good enough job, the score calls me out. Yes, there are occasional cases where it flags things incorrectly. I've run into some over time and I've generally emailed the team, but for the most part I think it does a pretty decent job of pointing at the places you could be better. I encourage you to try it.",
+      "em": [
+        [
+          "STRONG",
+          "Take Pangram as a guide, not the end goal."
+        ]
+      ],
+      "zh": "把 Pangram 当个参考就好。最后要追求的，还是让人读到一个真实的人，读到你的价值观、你的故事、你的经历。Pangram 在这件事上帮得上我。我要是忘了写，或写得还不到位，分数就会提醒我。没错，它偶尔也会误判。这些年我碰到过几次，通常会写信告诉他们团队。不过总体而言，我觉得它很善于指出你还可以在哪些地方做得更好。建议你也试试。"
+    },
+    {
+      "type": "p",
+      "en": "I've used Pangram on everything from my articles on X, which is why you'll see a Pangram score at the end of many of my articles, to at least one book I'm working on in the background. That one was interesting. I have a version of the book where I didn't use Pangram and one where I did, and the one that does well on Pangram happens to have a lot more personal stories in it. That was exactly what the first version was missing.",
+      "zh": "我用 Pangram 看过各种稿子，从我在 X 上写的文章，到我私下还在写的至少一本书。很多文章末尾都有 Pangram 的分数，原因就在这儿。书的例子尤其有意思。我手头有两版，一版写的时候没用 Pangram，另一版用了。结果，在 Pangram 上得分好的那一版，恰好也多了许多我自己的故事。这正是第一版所欠缺的。"
+    },
+    {
+      "type": "p",
+      "en": "Human writing still has a lot of value, and we need to keep it. You don't want a reader a few paragraphs into your article to realize it's heavily AI-generated and think, \"Wait, is this person asking me to read slop? Why are they asking me to read slop?\"",
+      "zh": "人亲手写出来的文字依然很有价值，我们得把它留住。你不会希望读者刚看了几段，就发现大部分是 AI 生成的，心想：“等等，这人是在让我读机器批量糊出来的垃圾吗？他干吗要让我读这种东西？”"
+    },
+    {
+      "type": "p",
+      "en": "But there's a silver lining. Comparing the two drafts of my book, what stands out to me most in the second version are the stories that weren't yet in the first. AI models will keep getting better at constructing sentences, and you can use them to help craft those. The rest of whatever you write will still improve the same way my book did: by adding more of you. After all, only you were there.",
+      "zh": "不过，这里面也有个好消息。把那本书的两版稿子放在一起看，第二版最让我眼前一亮的，恰恰是第一版里还没有的那些故事。AI 模型会越来越擅长造句，你大可以让它们在这件事上搭把手。至于文章的其他部分，想写得更好，办法跟我改那本书时一样——多放一点你自己进去。毕竟，当时在场的，只有你。"
+    },
+    {
+      "type": "p",
+      "en": "Good writing is useful, clear, and yours.",
+      "em": [
+        [
+          "STRONG",
+          "Good writing is useful, clear, and yours."
+        ]
+      ],
+      "zh": "好文章，有用，清楚，而且是你自己的。"
+    },
+    {
+      "type": "figure",
+      "src": "https://pbs.twimg.com/media/HY-7pEobUAAx7cQ.png",
+      "file": "assets/good-writing/figure-02.png",
+      "width": 856,
+      "height": 306,
+      "caption": "Pangram 分析结果",
+      "rows": [
+        [
+          "Fully Human-Written",
+          "判定为完全由人类撰写。"
+        ],
+        [
+          "AI 0% · AI-assisted 0% · Human 100%",
+          "AI 写作 0%，AI 辅助 0%，人类写作 100%。"
+        ],
+        [
+          "Analysis by Pangram",
+          "Pangram 的分析表明，这段文字由人类撰写。"
+        ]
+      ]
+    }
+  ]
+}

@@ -1,0 +1,1036 @@
+{
+  "index": 9,
+  "slug": "ambition",
+  "author": "Addy Osmani",
+  "date": "2026-12-01",
+  "kind": "X 长文",
+  "url": "https://x.com/i/article/2127631642999336960",
+  "canonical": "https://x.com/addyosmani/article/2128026328871952420",
+  "title": {
+    "en": "Your Ambition is your Agent's Bottleneck.",
+    "zh": "你的抱负决定了智能体的上限"
+  },
+  "blocks": [
+    {
+      "type": "figure",
+      "src": "https://pbs.twimg.com/media/HYghARTagAAW8ET?format=jpg&name=medium",
+      "file": "assets/ambition/figure-01.jpg",
+      "width": 1200,
+      "height": 480,
+      "caption": "你的抱负决定了智能体的上限",
+      "rows": [
+        [
+          "2x · 5x · 10x · 100x",
+          "2 倍、5 倍、10 倍、100 倍。"
+        ],
+        [
+          "Every zero is a new bottleneck",
+          "每多一个零，就会遇到一道新的瓶颈。"
+        ]
+      ]
+    },
+    {
+      "type": "p",
+      "en": "The 10-100x more ambitious version of your goals may be more achievable with today's models than you think. You may be holding yourself back. That's because you need to overcome not just your own but also the model's estimate of its capabilities. If you do, you will rarely be blocked by its ability to do the work; you'll be blocked by the need to verify it, make decisions about it, or kill it. So the essay is mostly about these.",
+      "em": [
+        [
+          "STRONG",
+          "The 10-100x more ambitious version of your goals may be more achievable with today's models than you think"
+        ]
+      ],
+      "zh": "把目标定得比现在大 10 到 100 倍，用今天的模型去实现，可能比你想的容易。拖住你的也许正是你自己。因为你要突破两重预判，既有你对模型能力的估计，也有模型对自身能力的估计。一旦跨过去，卡住你的就很少是模型干不干得了这活儿，更多是你得验证成果、做决定，或干脆砍掉它。本文主要讲的就是这几件事。"
+    },
+    {
+      "type": "heading",
+      "en": "The engine and the motor",
+      "zh": "蒸汽机与电动机"
+    },
+    {
+      "type": "p",
+      "en": "Starting around 1900, US factories began swapping steam engines for electric motors. But many kept the old layout which was line shafts and belts running through the building and multiple floors to keep every machine close to a shaft. Productivity didn't change much!",
+      "zh": "大约从 1900 年起，美国工厂开始用电动机替换蒸汽机。可许多工厂仍然沿用旧布局。传动轴和皮带贯穿整栋厂房，为了让每台机器都靠近一根传动轴，厂房还分了好几层。生产率几乎没变！"
+    },
+    {
+      "type": "p",
+      "en": "It wasn't until the 1920s that factories were widely built around the motor (one per machine), single stories, and layouts designed for the workflow. The economic historian Paul David uses this example in his 1990 paper The Dynamo and the Computer to explain why computers were also failing to turn up in productivity stats.",
+      "zh": "直到 20 世纪 20 年代，工厂才普遍开始围绕电动机重新设计。一台机器配一台电动机，厂房只建一层，按照工作流程安排布局。经济史学家保罗·戴维在 1990 年的论文《发电机与计算机》中用这个例子解释，为什么当时同样看不到计算机给生产率统计数字带来什么变化。"
+    },
+    {
+      "type": "figure",
+      "src": "https://pbs.twimg.com/media/HYgcqgoaQAA0CLq.jpg",
+      "file": "assets/ambition/figure-02.jpg",
+      "width": 1200,
+      "height": 795,
+      "caption": "约 1900 年的工厂",
+      "rows": [
+        [
+          "steam engine (gone) · electric motor",
+          "虚线是已拆走的蒸汽机，橙色是新安装的电动机。"
+        ],
+        [
+          "old line shaft and belts",
+          "原有的传动轴和皮带。"
+        ],
+        [
+          "Around 1900",
+          "大约在 1900 年，蒸汽机被拆下，电动机装了上去。传动轴、皮带和楼层布局都留了下来。"
+        ]
+      ]
+    },
+    {
+      "type": "p",
+      "en": "If you put a new motor in the same building as the old engine, you get the same old results.",
+      "zh": "把新电动机装进为旧蒸汽机设计的厂房，得到的还是老结果。"
+    },
+    {
+      "type": "p",
+      "en": "The common take is about process. David's explanation is partly economic: it often didn't pay to replace a plant that still worked. The factory owners weren't stupid. But I think there's a lesson about courage here for us, because trying a new design now costs far less than rebuilding a factory. Swapping the engine still feels like the obvious choice, and a completely new design still feels unreasonable. Every week, I see teams do the same with agents: \"We'll get a 3x speedup, this is going to take 30 days instead of 90.\" They keep the same plan, same three features, but faster. They give the agent the same small task they'd give an intern, and judge it by its performance on that.",
+      "zh": "这个故事通常被用来讲流程。戴维的解释里也有经济上的原因，换掉一座仍能运转的工厂，往往不划算。厂主们并不傻。但我觉得，今天这个故事还可以教我们一点关于勇气的事，因为如今试一套新设计的成本，远低于重建一座工厂。换个动力源依然像是顺理成章的选择，彻底重新设计依然显得不合常理。每周我都看到有团队这样用智能体。“我们能提速 3 倍，原来 90 天的活儿，30 天就能干完。”计划照旧，还是那三个功能，只是做得快了些。他们把本来会交给实习生的小任务交给智能体，再拿它在这件事上的表现来评判它。"
+    },
+    {
+      "type": "p",
+      "en": "Astro Teller, who runs X, Alphabet's moonshot factory, has been saying for years that a 10x improvement is often easier than a 10% one. A 10% improvement is in the same framework, but a 10x is a different framework. There was a time when this was advice for a few moonshot teams. It's now normal for any team building a product. So the essay says plainly: be more ambitious than feels reasonable with agents. Often, you can get the 10x or 100x version of your goal with today's models, but both you and the model think it won't work. We'll explore why and what you have to build to make sure it doesn't end up as scaled-up slop.",
+      "zh": "负责 Alphabet 旗下前沿创新实验室 X 的阿斯特罗·特勒多年来一直在说，做到原来的 10 倍，往往比提高 10% 更容易。提高 10% 仍在原来的框架里，做到 10 倍则需要换一套框架。曾经，这种建议只给少数挑战极限的团队听。现在，任何做产品的团队都会面对这样的选择。所以我想把话说直白点，用智能体时，不妨把目标定得大到自己都觉得有点不合理。很多时候，今天的模型已经能帮你把目标放大 10 倍、100 倍，只是你和模型都觉得行不通。我们要看看这是为什么，以及你得建立哪些机制，才能避免最后只把粗制滥造的东西放大了同样多倍。"
+    },
+    {
+      "type": "p",
+      "en": "10x production is easy these days, but I'd say 10x validated production is the goal now. By validation, I mean doing well on three things: verifying that the work is right, deciding whether it's worth shipping and killing it when it isn't. colleague Felix Rieseberg's essay, How to be more ambitious: A tutorial for humans with models)",
+      "links": [
+        [
+          "How to be more ambitious: A tutorial for humans with models",
+          "https://felixrieseberg.com/how-to-be-more-ambitious-a-tutorial-for-humans-with-models/"
+        ]
+      ],
+      "zh": "如今把产出提高到 10 倍并不难。我认为现在的目标应该是把经过验证的产出提高到 10 倍。这里的验证包含三件事，核实成果是否正确，判断它是否值得发布，不值得就砍掉。（参见同事 Felix Rieseberg 的文章《怎样更有抱负，写给有模型可用的人类的教程》。）"
+    },
+    {
+      "type": "heading",
+      "en": "You're usually the limiting factor",
+      "zh": "限制往往出在你自己身上"
+    },
+    {
+      "type": "p",
+      "en": "There's a pattern I've seen dozens of times. Someone asks an agent to do something small, benign and bounded. The agent does well, so they feel good and ask it to do another small, benign task. Six months later, they describe the agent as \"good for small stuff.\" Your agent is only 'good for small stuff' because that's all you've asked it to do.",
+      "em": [
+        [
+          "STRONG",
+          "Your agent is only 'good for small stuff' because that's all you've asked it to do."
+        ]
+      ],
+      "zh": "有一种情形我见过几十次。有人让智能体做件很小、无害、范围清楚的事。智能体做得不错，这人很满意，又交给它一件小而无害的事。半年后，他评价这个智能体“挺适合干小活儿”。你觉得它只适合干小活儿，是因为你从头到尾只给过它小活儿。"
+    },
+    {
+      "type": "p",
+      "en": "We tend to hobble our agents by being under ambitious with the tasks we give them. The job we give an agent is the ceiling for what we can discover about its ability. If we only ever ask for something small, we won't discover the ability to build the more ambitious features or products. If we don't try to discover that ability, it looks like it doesn't exist.",
+      "em": [
+        [
+          "STRONG",
+          "The job we give an agent is the ceiling for what we can discover about its ability."
+        ]
+      ],
+      "zh": "我们常常因为任务定得太保守，反倒束缚了智能体。你交给它多大的任务，就决定了你最多能发现它有多大本事。要是永远只提小要求，就无从发现它有没有能力做出更有抱负的功能或产品。你不去试着发掘这种能力，它看起来就像根本不存在。"
+    },
+    {
+      "type": "figure",
+      "src": "https://pbs.twimg.com/media/HYgdotjaQAEechp.png",
+      "file": "assets/ambition/figure-03.png",
+      "width": 1200,
+      "height": 822,
+      "caption": "交付的任务越大，能发现的能力越多",
+      "rows": [
+        [
+          "good for small stuff",
+          "左侧，“擅长做小事”。只试过小任务，上方的功能、产品、业务三层都是虚线。"
+        ],
+        [
+          "the superintelligent version",
+          "右侧，交给超级智能的任务版本。从小任务、功能、产品一直到业务，都有机会得到检验。"
+        ],
+        [
+          "the task you give · what you found out",
+          "橙线是你给的任务，线下是你实际探明的能力。箭头指示扩大任务范围。"
+        ],
+        [
+          "The job we give an agent is the ceiling",
+          "我们给智能体多大的任务，就决定了我们最多能发现它有多大的本事。"
+        ]
+      ]
+    },
+    {
+      "type": "p",
+      "en": "Pretend your agent is a superintelligence. It doesn't matter if you believe it's true, just run that superintelligent version of the task. If you assume they have super intelligence (whether you believe that or not), more often than not they can surprise you at what they can complete.",
+      "zh": "假装你的智能体是个超级智能。信不信无所谓，就把你原本会交给超级智能的那一版任务拿去跑一遍。只要先这样假设，不管你心里信不信，它最后能完成的东西往往会让你吃惊。"
+    },
+    {
+      "type": "p",
+      "en": "The model's own estimates are another thing to watch out for. Models learned what work is from humans, so at times they just recite our memory of how long things take. The same inheritance makes models modest about scope. Sometimes it's an intelligent thing to do, but often it's just the reflex of cautious humans who wrote the texts they learned from. You should push models further than even they might suggest they can go. So there are two estimates to get past both yours and the model's. Give the agent the bigger goal, guardrails, and a clear definition of done. Don't script the steps. Let a real thought out check help decide.",
+      "zh": "还得留意模型对自己的估计。模型从人类那里学会了什么叫工作，所以有时只是把我们记忆中做一件事要花多久复述了一遍。同样的影响也让它在任务范围上偏保守。有时这么做很明智，但很多时候，只是写下训练文本的那些谨慎的人留下的条件反射。你应该让模型走得比它自己说能走到的地方更远。你要跨过自己的预估，也要跨过模型的预估。给智能体更大的目标，划清边界，说清楚怎样算做完。别把每一步都写成剧本。让一套真正经过仔细设计的检查来帮助判断。"
+    },
+    {
+      "type": "heading",
+      "en": "Slop also scales",
+      "zh": "粗制滥造也能成倍放大"
+    },
+    {
+      "type": "p",
+      "en": "This subject is awkwardly symmetric: any factor that reduces the cost of getting things right also reduces the cost of getting things wrong - and, actually, more than reduces it, because no one is validating anything. There is plenty of evidence that slop is now 1000x cheaper to build than it was two years ago.",
+      "zh": "这里有一种令人尴尬的对称性。凡是能降低把事情做对的成本的因素，也会降低把事情做错的成本。实际上，后者降得还更多，因为根本没人费心验证。有充分迹象表明，如今制造粗糙劣质内容的成本，只有两年前的千分之一。"
+    },
+    {
+      "type": "p",
+      "en": "Ambition sets the target you're after and verification helps the agent know how well its reached it.",
+      "zh": "抱负决定你想达到什么目标，验证则帮助智能体知道自己离目标还有多远。"
+    },
+    {
+      "type": "p",
+      "en": "In fact, we've seen this before. It was some decades after the invention of the printing press that books became cheap, but it took the same amount of time for confident gibberish to also become cheap. And then it took another couple centuries to build the infrastructure for validating good books (editors, trustworthy publishers, eventually peer-reviewed scientific publications) — the bottleneck moved from production to validation.",
+      "zh": "其实我们早就经历过类似的事。印刷机发明几十年后，书变便宜了。把一本正经的胡说八道印出来，也只用了同样长的时间就变得很便宜。之后人类又花了几个世纪，才逐渐建立起辨别好书的基础设施，从编辑、可信赖的出版商，到后来有同行评审的科学出版物。瓶颈从生产转移到了验证。"
+    },
+    {
+      "type": "figure",
+      "src": "https://pbs.twimg.com/media/HYgdzgya8AAhK0Q.jpg",
+      "file": "assets/ambition/figure-04.jpg",
+      "width": 1200,
+      "height": 739,
+      "caption": "从印刷到验证",
+      "rows": [
+        [
+          "press → printed → validated",
+          "印刷机 → 印出来的大批书籍 → 经过验证的少量书籍。"
+        ],
+        [
+          "Books got cheap within a few decades of the press.",
+          "印刷机出现后，只用几十年书就变便宜了。建立验证机制又多花了几个世纪。"
+        ]
+      ]
+    },
+    {
+      "type": "p",
+      "en": "For product teams, validation means more than the tests passing:",
+      "zh": "对产品团队来说，验证远不止看测试有没有通过。"
+    },
+    {
+      "type": "figure",
+      "src": "https://pbs.twimg.com/media/HYgUsgEaQAAgtL7.png",
+      "file": "assets/ambition/figure-05.png",
+      "width": 1199,
+      "height": 465,
+      "caption": "产品团队的验证分层",
+      "rows": [
+        [
+          "Layer · What it looks like",
+          "层次与具体做法。"
+        ],
+        [
+          "Automated rejection",
+          "自动拦截。测试、评估、类型系统、视觉差异对比、性能预算。"
+        ],
+        [
+          "Safe exposure",
+          "安全地开放给用户。预览环境、功能开关、分批发布、紧急关停开关。"
+        ],
+        [
+          "Real signal",
+          "真实信号。可信的遥测数据，尽快拿到真实用户的反馈。"
+        ],
+        [
+          "A spec written down first",
+          "先写好规格说明。在动工之前就“怎样算好”达成共识。团队通常会跳过这一步。"
+        ]
+      ]
+    },
+    {
+      "type": "p",
+      "en": "Many of the \"AI just produces slop\" complaints I hear are from orgs who don't have a spec for what \"good\" is, so there's nothing to check the result against and the model guesses.",
+      "zh": "我听到许多“AI 只会生产垃圾”的抱怨，都来自一些连怎样才算“好”都没写清楚的组织。没有标准可用来核对结果，模型只好猜。"
+    },
+    {
+      "type": "p",
+      "en": "If an agent wrote fifty reasonable-looking features for you, how many of those would you be able to ship to production this Friday and say \"this is my product, I stand by it\"? Not fifty. That's your real velocity.",
+      "zh": "假如智能体给你写出了五十个看着都挺像样的功能，这周五你能把其中几个上线，并且说“这是我的产品，我愿意为它负责”？肯定不到五十个。那个数字才是你真正的交付速度。"
+    },
+    {
+      "type": "heading",
+      "en": "The ladder: 2x, 5x, 10x, 100x",
+      "zh": "从 2 倍、5 倍，到 10 倍、100 倍"
+    },
+    {
+      "type": "p",
+      "en": "When I get asked how to be more ambitious, I ask the person to choose a multiplier. Not as a productivity statement, but as a question: if this was 2x, 5x, 10x or 100x cheaper to make, what would I do? What is helpful about using multipliers is that they break at different points.",
+      "zh": "有人问我怎样才能更有抱负，我会请他选一个倍数。这个倍数用来提问，不用来宣称生产率提高了多少。如果成本降到原来的二分之一、五分之一、十分之一或百分之一，我会怎么做？倍数有用，是因为每到一个量级，原来的做法就会在不同的地方撑不住。"
+    },
+    {
+      "type": "figure",
+      "src": "https://pbs.twimg.com/media/HYgd-VRaEAAQml3.jpg",
+      "file": "assets/ambition/figure-06.jpg",
+      "width": 1200,
+      "height": 747,
+      "caption": "每个倍数对应的瓶颈",
+      "rows": [
+        [
+          "What breaks",
+          "哪一环最先撑不住？图中的梯子由上到下列出四个量级。"
+        ],
+        [
+          "100x · decisions",
+          "100 倍，决策。"
+        ],
+        [
+          "10x · verification",
+          "10 倍，验证。"
+        ],
+        [
+          "5x · process",
+          "5 倍，流程。"
+        ],
+        [
+          "2x · tools",
+          "2 倍，工具。"
+        ]
+      ]
+    },
+    {
+      "type": "p",
+      "en": "You can't get to 5x if you just double down on the 2x approach. You have to change something. What that something is is a sign of where the bottleneck actually is.",
+      "zh": "光把做到 2 倍时那一套再使劲做一遍，到不了 5 倍。你得改点什么。而非改不可的那件事，恰好暴露了瓶颈到底在哪儿。"
+    },
+    {
+      "type": "figure",
+      "src": "https://pbs.twimg.com/media/HYgU7EvaIAAYfgh.png",
+      "file": "assets/ambition/figure-07.png",
+      "width": 1186,
+      "height": 1158,
+      "caption": "从 2 倍到 100 倍，究竟要变什么",
+      "rows": [
+        [
+          "Multiplier · What you’re really doing · What has to change · Where the bottleneck moves · The question to ask",
+          "倍数、实际在做什么、必须改变什么、瓶颈转向哪里、该问什么问题。"
+        ],
+        [
+          "2x · The same thing, faster",
+          "2 倍。同一件事做得更快，智能体替你做原本要自己做的活儿。要变的是工具，瓶颈从敲代码转向评审。“我可以把什么交给别人做？”"
+        ],
+        [
+          "5x · Things differently",
+          "5 倍。换个做法，几路工作并行推进，不等交接。要变的是流程，瓶颈从评审转向协调。“我在等什么？”"
+        ],
+        [
+          "10x · Different things",
+          "10 倍。做不同的事。接下来一口气做十个功能，原本只打算做三个。几周走完一季度的路线图。要变的是验证，瓶颈从协调转向检查。“如果开发成本只有原来的十分之一，我们会做什么？”"
+        ],
+        [
+          "100x · Different questions",
+          "100 倍。问不同的问题。用二十次实验取代一场争论，试试原来拿不准的产品，或下一款产品。要变的是决策，瓶颈从检查转向判断力和品味。“如果尝试几乎免费，我们会试什么？”"
+        ]
+      ]
+    },
+    {
+      "type": "p",
+      "en": "The bottleneck column is really a plot of the next few years of software. Two rows line up with Felix's framing: 2x (doing the same thing faster) is his Speed, and 100x (asking different questions) is close to his Range.",
+      "zh": "表里的“瓶颈”一栏，几乎画出了未来几年软件业的发展轨迹。有两行和 Felix 的说法对得上。2 倍，也就是把同样的事做得更快，对应他所说的“速度”（Speed）。100 倍，也就是换一批问题来问，接近他所说的“范围”（Range）。"
+    },
+    {
+      "type": "p",
+      "en": "Every zero is a new bottleneck to go hunt. Ambition is the habit of finding the bottleneck.",
+      "em": [
+        [
+          "STRONG",
+          "Every zero is a new bottleneck to go hunt. Ambition is the habit of finding the bottleneck."
+        ]
+      ],
+      "zh": "每多一个零，就得再去找一道新的瓶颈。有抱负，就是养成寻找瓶颈的习惯。"
+    },
+    {
+      "type": "p",
+      "en": "A few takeaways from the table above:",
+      "zh": "从上面这张表里，可以得到几点启发。"
+    },
+    {
+      "type": "ul",
+      "en": "Most people I talk to are at 2x but they think they're at 10x. I don't mean this as a criticism. 2x is real and important, and that's where everyone starts. But if a team is at 2x but thinks they're at 10x, they'll never build the verification needed to be at 10x, then conclude that AI just produces slop.",
+      "restart": true,
+      "zh": "和我聊过的大多数人其实在 2 倍这一档，却觉得自己已经到了 10 倍。我无意批评谁。2 倍是实实在在的重要进步，大家也都是从这里起步的。可要是团队只做到了 2 倍，却以为自己做到了 10 倍，就永远不会去建真正支撑 10 倍产出的验证机制，最后只会得出一个结论，AI 只会生产垃圾。"
+    },
+    {
+      "type": "ul",
+      "en": "Start with the hardest version you can check. You can skip rungs, but you can't skip the checks. A team that jumps straight to twenty experiments but doesn't have a way to coordinate them will get eaten alive by coordination problems. A team that tries 10x but doesn't have automated validation will get eaten alive by review problems.",
+      "zh": "从你有能力检验的最难版本开始。台阶可以跳，检查不能省。一支团队一口气做二十个实验，如果没有办法协调它们，很快就会被协调问题拖垮。想做到 10 倍却没有自动化验证，团队就会被评审工作淹没。"
+    },
+    {
+      "type": "ul",
+      "en": "The top two rows are the product world. 2x and 5x are just a faster pair of hands. At 10x, the plan changes. At 100x, the company changes. It's a product problem, not an engineering problem.",
+      "zh": "倍数最高的两档，进入了产品的范畴。2 倍和 5 倍只是多了一双更快的手。到了 10 倍，计划会变。到了 100 倍，公司会变。这时要解决的是产品问题，单靠工程手段已经不够了。"
+    },
+    {
+      "type": "heading",
+      "en": "Why not tomorrow?",
+      "zh": "为什么不能明天就做完？"
+    },
+    {
+      "type": "p",
+      "en": "When people talk about ambitious things, it usually translates to a \"respectable\" discount. \"With AI, we can build this in 30 days instead of 90.\" Everyone nods. It sounds ambitious, but it's usually a 3x efficiency gain on a human-typing approach, and nobody questions why it can't be done in three days.",
+      "zh": "大家谈起要有多大抱负，最后往往只是给工期打个“说得过去”的折扣。“有了 AI，原来要 90 天，现在 30 天就能做完。”人人点头。听起来挺有雄心，可通常只是在原本人手敲代码的做法上把效率提到了 3 倍。没人问一句，为什么三天不行？"
+    },
+    {
+      "type": "p",
+      "en": "Estimates are a recollection of the past. Everything you've ever heard about \"how long something takes\" is a series of stories based on how many sprints it took to do the same thing before, which were based on how long it takes a human to type. But if implementation costs go down, your estimates don't update automatically; they just get discounted.",
+      "zh": "估期其实是在回忆过去。你听过的每一种“这事得花多久”，背后都是从前做同样的事花了几个迭代的故事，再往下追，依据又是人手敲代码的速度。实现成本降下来后，你脑子里的估算不会自动更新，只会在原有数字上打个折扣。"
+    },
+    {
+      "type": "p",
+      "en": "Here's an exercise you can use on any individual estimate. Take the estimate and divide by 30: three months becomes three days, three weeks becomes tomorrow. Don't commit to this estimate, instead ask yourself \"what would it take to make this happen by (date)?\" Write down all the answers, and notice that they fall into three categories:",
+      "zh": "任何一项估期都能拿来做这个练习。把时间除以 30，三个月变三天，三周变成明天。先别把它当成承诺，问问自己，“要在那个日期前做到，得满足哪些条件？”把所有答案都写下来，你会发现它们可以分成三类。"
+    },
+    {
+      "type": "figure",
+      "src": "https://pbs.twimg.com/media/HYgVFTkbcAAIiaT.png",
+      "file": "assets/ambition/figure-08.png",
+      "width": 1200,
+      "height": 581,
+      "caption": "三类限制与应对办法",
+      "rows": [
+        [
+          "Pile · Sounds like · What to do with it",
+          "类别、常听到的说法、怎么处理。"
+        ],
+        [
+          "Real constraints",
+          "真实限制。“得过法务审核。”“迁移跑完要 40 个小时。”“企业客户需要提前两周通知。”这些才是你真正要安排的工作。趁还没动手开发，今天就并行启动。"
+        ],
+        [
+          "Inherited constraints",
+          "沿袭下来的限制。“我们一向先过设计评审。”“测试团队需要一周。”“这活儿得占一个迭代。”“智能体说要一周。”逐条质疑。许多要求是按人干活的速度定的，现在会悄然消失。"
+        ],
+        [
+          "Verification constraints",
+          "验证能力的限制。“我们没法知道它到底有没有用。”“没人能在一天内评审这么多东西。”在这里投入资源，这才是真正限制速度的地方。"
+        ]
+      ]
+    },
+    {
+      "type": "p",
+      "en": "Let's take a very boring example: adding SSO to support enterprise customers. The project is scoped for a quarter. Divided by 30, it's clear that the development portion isn't the constraint - an agent can have a working integration with a test IdP in a day. The real constraints are security review and coordination with your enterprise customers' IT admins. You can start on those today. The assumed constraint is a two-round design doc process, designed for a feature you couldn't prototype. The missing verification is automated tests against real IdP sandboxes. It might take two weeks instead of three days, but it definitely isn't a quarter, and now you know why.",
+      "zh": "举个很平常的例子，为了服务企业客户，要加单点登录（SSO）。项目原计划做一个季度。工期除以 30 之后，很容易看出，开发本身没卡住你。智能体一天就能和一个测试身份提供商（IdP）完成可用的对接。真正的限制是安全评审，以及和企业客户的 IT 管理员协调。这些今天就能启动。你以为存在的限制，是设计文档要过两轮评审。那套流程是为当初做不出原型的功能设计的。缺少的验证，是针对真实 IdP 提供的沙箱做自动化测试。最后也许得花两周，三天做不完，但怎么也用不了一季度，而且现在你知道为什么了。"
+    },
+    {
+      "type": "p",
+      "en": "The Empire State Building took about thirteen months to build. In fact, the steel framework went up several floors a week. That wasn't because of some super-human engineering feat; it was because the entire project was designed for speed. Materials were carefully timed to arrive on-site when they were needed. Components were pre-cut and designed for a fast assembly. Work was coordinated so that workers weren't waiting on each other. Speed was a property of the plan, not of the people.",
+      "em": [
+        [
+          "STRONG",
+          "Speed was a property of the plan, not of the people."
+        ]
+      ],
+      "zh": "帝国大厦大约花了十三个月建成，钢结构每周就能往上盖好几层。工程师没有什么超人的本领，关键是整个项目从设计之初就把速度摆在首位。材料精确安排到场时间，需要时刚好送到。部件事先裁好，设计上便于快速组装。工序协调得当，工人不用互相等。速度来自计划本身，没靠个人拼命。"
+    },
+    {
+      "type": "figure",
+      "src": "https://pbs.twimg.com/media/HYgeGXTbwAAgG4O.png",
+      "file": "assets/ambition/figure-09.png",
+      "width": 1200,
+      "height": 822,
+      "caption": "帝国大厦的建造进度",
+      "rows": [
+        [
+          "steel on schedule · several floors a week",
+          "钢材按计划送到，每周盖好几层。"
+        ],
+        [
+          "The Empire State Building took about thirteen months.",
+          "帝国大厦用时约十三个月建成。材料在需要时正好到场。"
+        ]
+      ]
+    },
+    {
+      "type": "p",
+      "en": "A few caveats. First, don't see this as a commitment; it's an experiment. Try the \"tomorrow\" version under the radar. At minimum, it will show you where the three weeks of work was. It's better than you can hope for with most estimates. Second, remember that speed matters because of what it means. If you can ship in a day instead of a month, you'll have a month of real users, not a month of speculating.",
+      "zh": "有两点提醒。第一，把它当成实验，别当成承诺。不妨私下试试“明天就做完”的版本。最起码，你能看出那三周的工作量到底花在哪儿了。多数估期都给不了你这么多信息。第二，别忘了速度为什么重要。如果一个月的活儿一天就能上线，你就有了一个月观察真实用户的机会，不用猜上整整一个月。"
+    },
+    {
+      "type": "p",
+      "en": "Speed isn't the point. It gets you evidence sooner, so you can decide sooner what to keep and what to kill.",
+      "zh": "追求速度的价值，在于更早拿到证据，因而能更早决定什么该留、什么该砍。"
+    },
+    {
+      "type": "heading",
+      "en": "Product ambition 1: Clear out your agreed-upon backlog",
+      "zh": "产品上的抱负之一，把已经达成共识的待办清掉"
+    },
+    {
+      "type": "p",
+      "en": "All product teams have a backlog. The backlog is a prioritized list of items that have been specified, estimated, and agreed upon. Your backlog is a list of things you already decided were worth doing, and then didn't. It was a capacity issue, and that capacity changed.",
+      "zh": "每个产品团队都有一份待办清单。里面的事项已经写过需求、估过工期、达成了共识，还排好了优先级。说白了，这张清单列的都是你们早就觉得值得做、后来却没做的事。当时人手和时间有限，如今这个限制已经变了。"
+    },
+    {
+      "type": "p",
+      "en": "Instead of asking \"which three can we do next?\", the ambitious question is \"what would it take to ship the top fifty items on our backlog in a month?\" Once you really think about it, you'll see a lot of things that stand in the way of next month's top fifty. Fifty code reviews. Vague specifications (\"improve onboarding\"). Conflicting requirements. Customers who can't absorb fifty changes. None of these are \"write the code.\"",
+      "zh": "平时你问的是“接下来能做哪三项？”更有抱负的问法是“要在一个月内把待办清单最前面的五十项都发布出去，需要什么条件？”认真一想，就会看到许多拦在你和下个月这五十项成果之间的东西。五十次代码评审，含糊的需求（“改善新用户引导”），相互冲突的要求，还有根本消化不了五十项变化的客户。没一条叫作“把代码写出来”。"
+    },
+    {
+      "type": "figure",
+      "src": "https://pbs.twimg.com/media/HYgeNnnaoAAOJR4.png",
+      "file": "assets/ambition/figure-10.png",
+      "width": 1200,
+      "height": 761,
+      "caption": "按风险和验证难度整理待办",
+      "rows": [
+        [
+          "easy to verify · hard to verify",
+          "左列容易验证，右列难以验证。上排风险低，下排风险高。"
+        ],
+        [
+          "low risk · batch it · ship small, watch",
+          "低风险。好验证的批量处理，难验证的小范围发布、观察效果。"
+        ],
+        [
+          "high risk · review evidence · your human time",
+          "高风险。好验证的要审查证据，难验证的值得投入你的时间亲自处理。"
+        ]
+      ]
+    },
+    {
+      "type": "p",
+      "en": "Try organizing your backlog by priority, but also by risk and verification.",
+      "zh": "试试在按优先级整理待办之余，再按风险和验证难度分一次类。"
+    },
+    {
+      "type": "figure",
+      "src": "https://pbs.twimg.com/media/HYgVLenaUAATz-A.png",
+      "file": "assets/ambition/figure-11.png",
+      "width": 1200,
+      "height": 518,
+      "caption": "风险与验证难度矩阵 · 各类待办怎么做",
+      "rows": [
+        [
+          "Low risk · Easy to verify",
+          "低风险、容易验证。成批处理细小的体验问题、文案修改、无障碍问题、小幅性能改进。让智能体开发，用自动检查把关，用功能开关控制发布。无需开会。"
+        ],
+        [
+          "Low risk · Hard to verify",
+          "低风险、难以验证。先小范围发布给一部分用户，观察后决定保留或回滚。"
+        ],
+        [
+          "High risk · Easy to verify",
+          "高风险、容易验证。让智能体开发，然后亲自检查测试、影子运行和指标等证据。"
+        ],
+        [
+          "High risk · Hard to verify",
+          "高风险、难以验证。这里才是真正需要你做的产品工作，比如定价、核心用户体验，以及一切用户信任你、托付给你的事。把你的时间花在这里。"
+        ]
+      ]
+    },
+    {
+      "type": "p",
+      "en": "So much of the backlog is the top left. Teams often go years without working on it because it feels too small to bring up in sprint planning. Many companies try to make up for it with a yearly \"fixit week\". But with agents and good verification you can make this a nightly habit. The point isn't to ship 50 things for the sake of it. It's to let good verification carry the 45 routine ones, so your judgment goes to the 5 that need it.",
+      "zh": "待办里相当多的事都落在左上角。因为小到似乎不值得摆上迭代计划会，团队常常一放就是好几年。不少公司试着每年办一回集中修补周来还账。有了智能体和可靠的验证，你可以把它变成每天晚上的习惯。没必要为了凑数硬发 50 项。让可靠的验证机制扛起其中 45 项常规活儿，好把你的判断力留给真正需要它的那 5 项。"
+    },
+    {
+      "type": "heading",
+      "en": "Product ambition 2: Experiment 20 times, don't argue once",
+      "zh": "产品上的抱负之二，做二十次实验，省下一场争论"
+    },
+    {
+      "type": "p",
+      "en": "We've all been here: a meeting to decide on a new onboarding UX, where there are three ideas under consideration. The designer has created two wireframes, and a senior leader has a hard belief in the third. Four meetings over three weeks end with a decision to ship one of the three. The next sprint is spent building that one, and we never find out if the other two ideas would have been better.",
+      "zh": "这种场景我们都经历过。开会决定新版新用户引导要怎么做，桌面上有三个想法。设计师画出了其中两个的线框图，一位资深领导对第三个深信不疑。三周里开了四次会，终于决定上线其中一个。下个迭代就拿来做选中的方案，另外两个会不会更好，我们永远也不知道。"
+    },
+    {
+      "type": "p",
+      "en": "This model made sense when it took a sprint to build a variant. It makes less sense when it takes an afternoon. When build time < meeting time, don't have the meeting.",
+      "zh": "做一个版本要花整整一个迭代时，这套模式有道理。要是一个下午就能做完，道理就没那么足了。当动手做的时间比开会还短，就别开会了。"
+    },
+    {
+      "type": "p",
+      "en": "It's embarrassing to learn, but Ronny Kohavi, who ran personalization at Amazon and Microsoft, says that more than half of the changes Amazon tested didn't move the metrics they were trying to move. And these were changes that had already passed the prioritization filter. Booking.com took this level of humility and embedded it in their product culture. As their engineers describe it, they're running over a thousand tests at any given time.",
+      "links": [
+        [
+          "Booking.com",
+          "https://booking.com/"
+        ]
+      ],
+      "zh": "有个事实说来有点尴尬。曾在亚马逊和微软负责个性化业务的 Ronny Kohavi 说，亚马逊测试过的改动里，超过一半都没能推动原本想改变的指标。别忘了，这些改动已经经过优先级筛选。Booking.com 把这种谦逊融入了自己的产品文化。按他们工程师的说法，随便挑一个时间点，都有一千多个测试在同时运行。"
+    },
+    {
+      "type": "p",
+      "en": "But we aren't all Booking.com. In the past, this was a good enough answer. But now that build time is no longer the constraint, the only legitimate objection is \"but you probably don't have enough traffic to run twenty different A/B tests\". Which is true. So don't. But test in a funnel. Use a cheaper test at each stage:",
+      "links": [
+        [
+          "Booking.com",
+          "https://booking.com/"
+        ]
+      ],
+      "zh": "可我们又不都是 Booking.com。过去这话足以当个理由。如今开发时间不再是瓶颈，真正站得住脚的反驳只剩“你可能根本没有足够的流量同时做二十个不同的 A/B 测试”。确实如此。那就别这样测。把测试设计成一个漏斗，每一关先用成本更低的办法筛选。"
+    },
+    {
+      "type": "ul",
+      "en": "Build ten real prototypes, not wireframes. They should be real code, with a working UI, real backend interactions, running in a sandbox.",
+      "restart": true,
+      "zh": "做出十个真正能跑的原型。别停在线框图上。要有真实代码、能用的界面、和后端的真实交互，在沙箱里运行。"
+    },
+    {
+      "type": "ul",
+      "en": "Dogfood all ten for a day. Chances are you'll kill five of them, and probably for reasons you wouldn't have imagined from the wireframes.",
+      "zh": "团队自己把十个原型都用上一天。很可能有五个当场就被砍掉，原因多半是看线框图时根本想不到的。"
+    },
+    {
+      "type": "ul",
+      "en": "Run five real-user tests for each of the remaining. The classic Jakob Nielsen wisdom that you find most usability problems when you test five users still holds up, though he has always been more focused on the cheap iterations than the number five.",
+      "zh": "剩下的每个原型，分别找五位真实用户来测试。雅各布·尼尔森的经典经验今天仍然管用，找五位用户测试就能发现大部分可用性问题。不过，比起“五”这个数字，他一向更看重低成本的多轮迭代。"
+    },
+    {
+      "type": "ul",
+      "en": "Test the final two or three with a fake-door or small cohort test and track early metrics.",
+      "zh": "最后剩下的两三个，用假门测试（先放出功能入口，观察是否有人尝试使用）或小范围用户测试，跟踪早期指标。"
+    },
+    {
+      "type": "ul",
+      "en": "A/B test the final one against the current version, with the traffic you have.",
+      "zh": "用现有的流量，把最后胜出的那个方案和当前版本做一次 A/B 测试。"
+    },
+    {
+      "type": "figure",
+      "src": "https://pbs.twimg.com/media/HYgeaPLbMAATQGc.png",
+      "file": "assets/ambition/figure-12.png",
+      "width": 1200,
+      "height": 679,
+      "caption": "产品实验的筛选漏斗",
+      "rows": [
+        [
+          "10 built → 5 after dogfooding",
+          "做出 10 个方案，团队自用后剩下 5 个。"
+        ],
+        [
+          "2–3 to a small cohort → 1 to A/B test",
+          "选出 2–3 个给小范围用户试用，最终 1 个进入 A/B 测试。"
+        ],
+        [
+          "Most ideas get cut at the top.",
+          "多数想法在漏斗前端的团队自用和五人用户测试中就被淘汰了。"
+        ]
+      ]
+    },
+    {
+      "type": "p",
+      "en": "Most ideas get cut at the top, in the dogfooding and five-user-test stage. You're not a spec-writer anymore. You're designing the test funnel, setting the thresholds and success criteria. The prototype is your spec. The learning log becomes your PRD.",
+      "zh": "多数想法会在漏斗前端，也就是团队自用和五人用户测试阶段就被淘汰。你已经不再只是写需求说明的人。你要设计测试漏斗，设定门槛和成功标准。原型就是你的规格说明，记录学到什么的日志也就成了你的产品需求文档（PRD）。"
+    },
+    {
+      "type": "heading",
+      "en": "Product ambition 3: Build what you don't know",
+      "zh": "产品上的抱负之三，把拿不准的东西做出来"
+    },
+    {
+      "type": "p",
+      "en": "Product orgs often have a list of possible features they might do in the future. Should we have a public API? Should we build a mobile app? Three of our competitors have done a Slack integration, so should we?",
+      "zh": "产品团队通常会列一些未来也许要做的功能。要不要开放公共 API？要不要做移动应用？已经有三家竞争对手接入了 Slack，我们也该接吗？"
+    },
+    {
+      "type": "p",
+      "en": "It sits in the planning docs for months or years. In the past, the cost of discovery was nearly equal to the cost of commitment. So we made decisions by arguing and analogizing. \"Competitor X has this, so we should do this too.\" Analogy, not data. They're going all-in for their users. But now, the cost of discovery is almost zero. Just build a decent guess, flag it, show it to the users who asked for it, and you know a week later.",
+      "zh": "这些问题在规划文档里一躺就是几个月，甚至几年。过去，弄清一件事值不值得做，成本和下决心把它做出来差不多。于是我们靠争论、靠类比做决定。“竞争对手 X 有这个功能，我们也应该做。”依据是类比，手头没有数据。人家是在为自己的用户全力投入。可如今，探索的成本已经接近于零。按你觉得靠谱的猜想先做一版，用功能开关控制，拿给提过需求的用户看。一周以后，你就有答案了。"
+    },
+    {
+      "type": "p",
+      "en": "Being cheap to build means being cheap to know. Now, for the real counter and counter-counter-argument: being cheap to build does not mean being cheap to maintain. Every feature you build, you're also adding support ticket volume, documentation, edge cases, security exposure, and one more thing that your users are going to ignore. It's rare for a product to be expensive to build, but it's common for a product to be expensive to maintain. That means that any organization that builds everything that's cheap to build is quickly going to be left with a bunch of features, a bunch of confusion, and a bunch of incomprehensible product.",
+      "zh": "做出来便宜，弄明白也就便宜。接下来才是真正的反驳和对反驳的回应。开发便宜，并不意味着维护也便宜。每多做一个功能，就多了一些客服工单、文档、边界情况、安全风险，也多了一件用户可能压根不会理睬的东西。如今产品做起来很贵的情况少见，养起来很贵却再常见不过。哪家公司要是把所有便宜好做的功能都做了，很快就会留下一堆功能、一堆困惑，还有一款谁都看不懂的产品。"
+    },
+    {
+      "type": "p",
+      "en": "Code is cheap. Promises aren't.",
+      "zh": "代码便宜，承诺可不便宜。"
+    },
+    {
+      "type": "p",
+      "en": "Here's a path forward that explicitly distinguishes between build for learning and build for maintaining:",
+      "zh": "有个办法能把“做出来是为了弄明白”和“做出来准备长期维护”明确区分开来。"
+    },
+    {
+      "type": "ul",
+      "en": "Put your metrics upfront: \"If 15% of requesters are actively using this weekly after 30 days, we'll keep it.\" Document the metric. Date it. Before you launch.",
+      "restart": true,
+      "zh": "事先定指标。“30 天后，如果当初提过需求的用户里有 15% 每周都在活跃使用，就保留它。”把指标写下来，标上日期。上线前就做。"
+    },
+    {
+      "type": "ul",
+      "en": "Put a kill date on it: \"If we don't keep it by [date], it gets killed.\" And by default, it gets killed. If you've planned for it, killing is cheap too.",
+      "zh": "定下砍掉它的日期。“如果到［日期］还没决定保留，就下线。”默认结果是下线。提前做好安排，砍掉它的成本也很低。"
+    },
+    {
+      "type": "ul",
+      "en": "Minimize blast radius: Mark it, put it in a cohort, label it \"experimental,\" make it explicit.",
+      "zh": "缩小影响范围。加开关，只开放给一组用户，标上“实验性”，明明白白告诉大家它还在试验。"
+    },
+    {
+      "type": "ul",
+      "en": "Celebrate the kill: Teller's lab at X is famous for incentivizing people to kill their own ideas early, rather than the norm across companies of quietly frowning on it. If killing is a career-impacting activity, nobody is going to really run an experiment.",
+      "zh": "砍得好也值得庆祝。特勒在 X 的实验室出了名地鼓励人们尽早否决自己的点子，很多公司平时却暗暗不赞成这么做。如果砍项目会影响职业发展，就没人会真正做实验。"
+    },
+    {
+      "type": "heading",
+      "en": "Product ambition 4: The next product, the next business",
+      "zh": "产品上的抱负之四，下一个产品，下一门生意"
+    },
+    {
+      "type": "p",
+      "en": "In 1985, Intel was in a deep hole. Their core business – the memory chip market they'd started in – was becoming a commodity, an unprofitable death spiral. So Andy Grove asked Gordon Moore the question that is now management legend: if we got fired, and the board hired a new CEO, what would they do? Moore answered instantly: they'd get out of the memory business. Grove then said basically, \"why don't we just get up from our desks, walk out of the room, come back in, and do that?\"",
+      "zh": "1985 年，英特尔陷入了困境。公司赖以起家的核心业务存储芯片逐渐沦为同质化商品，利润消失，生意陷入恶性循环。于是安迪·格鲁夫问了戈登·摩尔一个如今已成为管理界传奇的问题。假如我们被开除，董事会请来一位新 CEO，他会怎么做？摩尔不假思索地答道，他会退出存储芯片业务。格鲁夫接下来的话，大意是“那我们为什么不干脆从桌前站起来，走出房间，再走回来，就这么干呢？”"
+    },
+    {
+      "type": "p",
+      "en": "And that's how Intel became a microprocessor business. That's the 100x question: what would a new team in your market build? Not another feature – but a new product if you started today?",
+      "zh": "英特尔就这样转向了微处理器业务。这就是那个 100 倍的问题。如果有一支新团队今天进入你所在的市场，它会做什么？先别想再添一个功能。假如你今天从头开始，会做出怎样一款新产品？"
+    },
+    {
+      "type": "figure",
+      "src": "https://pbs.twimg.com/media/HYgekgkbEAASg2b.png",
+      "file": "assets/ambition/figure-13.png",
+      "width": 1199,
+      "height": 706,
+      "caption": "假如换一支新团队，他们会做什么？",
+      "rows": [
+        [
+          "walk out → come back in",
+          "黑色箭头表示走出去，橙色箭头表示再走回来。"
+        ],
+        [
+          "Walk out, come back in, and ask what a new team would build.",
+          "走出门去，再走回来，问问自己，一支新团队会做什么？"
+        ]
+      ]
+    },
+    {
+      "type": "p",
+      "en": "Look at the internal tools that are secretly products (Slack started as a chat tool for a failing game studio, Basecamp as a project tool for a web design agency), and at the workarounds your customers run around you: the Monday CSV export, the Zapier automation, the intern manually porting data between your product and the other one. Every workaround is a half-assed product someone really needed.",
+      "zh": "看看那些其实已经是产品的内部工具。Slack 最初是一家经营不下去的游戏工作室内部的聊天工具，Basecamp 最初是一家网页设计公司的项目管理工具。再看看客户为了绕过你产品的限制，自己想出的权宜之计。每周一导出一份 CSV，用 Zapier 串起一套自动化流程，或让实习生手动在你的产品和另一款产品之间搬数据。每种权宜之计，都是某个人确实需要、只好先凑合着做出来的半成品。"
+    },
+    {
+      "type": "p",
+      "en": "And look at the startup that'd run you out of town. Imagine you were a startup today. How'd you pitch the company that'd take you out of business? Imagine that startup had a small team, and AI agents built into the core. Now imagine what that startup's early prototype would look like. Not a strategy slide deck, but a piece of code that you prototype over a few weeks, with one or two engineers. Run that up against your product and see what you learn. If you learn that someone could build a better product, that's the single most important thing you learn this year. It's way better to learn that than to watch someone's launch. Build the company that'll replace you before someone else does.",
+      "zh": "再想想哪家创业公司有可能把你挤出市场。假设今天你要创业，你会怎样介绍那家足以让自己现在的公司关门的企业？想象它只有一个小团队，AI 智能体从一开始就在核心位置。它最早的原型会是什么样？先把战略幻灯片放一边，让一两名工程师花几周写出一版能跑的代码。拿它和你的产品正面比一比，看看能学到什么。如果你发现别人有可能做出更好的产品，那就是你今年最重要的发现。自己先发现，远比等着看别人的发布会好。赶在别人之前，自己把那家会取代你的公司做出来。"
+    },
+    {
+      "type": "p",
+      "en": "Obviously you can fool yourself here. It's still hard work to do the expensive parts: distribution, trust, sales, support, and a thousand other judgment calls on what not to build. Building was never the only hard part. Now it's a much smaller one. Now, you don't have to raise money or spin up a division to explore if a new idea is worth the expensive parts.",
+      "zh": "当然，这里也很容易自欺欺人。真正费钱费力的部分依旧很难，分发、信任、销售、支持，以及上千个关于哪些东西不该做的判断。把产品做出来从来都只是难题之一，如今它占的分量小了很多。想知道一个新点子值不值得投入那些昂贵的环节，现在不用先去融资或成立一个新事业部了。"
+    },
+    {
+      "type": "heading",
+      "en": "What actually stops you at 10x and 100x",
+      "zh": "到了 10 倍和 100 倍，真正拦住你的是什么"
+    },
+    {
+      "type": "p",
+      "en": "As building gets cheaper, the constraint moves to verifying the work, deciding what deserves to ship, and killing what doesn't. Agents can help with all three, but people still own the judgment. This is the factory floor we opened with. Spin up the motor, leave the floor alone, and here's where you run into the walls.",
+      "zh": "开发越便宜，制约因素就越往别处转移。你得验证成果，决定什么值得发布，再砍掉不值得发布的东西。这三件事智能体都能帮忙，但判断的责任还在人身上。回到开头的工厂车间。只让新电动机转起来，车间布局却丝毫不动，接下来就会在这些地方碰壁。"
+    },
+    {
+      "type": "figure",
+      "src": "https://pbs.twimg.com/media/HYgVTVxa8AAW9nq.png",
+      "file": "assets/ambition/figure-14.png",
+      "width": 1200,
+      "height": 833,
+      "caption": "智能体解决不了的五种限制",
+      "rows": [
+        [
+          "Constraint · Why agents don’t fix it · What to do about it",
+          "限制是什么、智能体为什么解决不了、可以怎么做。"
+        ],
+        [
+          "Customer attention",
+          "客户的注意力。人能消化的东西有限。功能变成十倍，价值不会变成十倍，反而常常更低。把相关改动组织成连贯的版本来发布，避免零碎更新不断涌来。除了生产，也让智能体帮忙打磨和删减。"
+        ],
+        [
+          "Decision cadence",
+          "决策节奏。如果组织每季度才拍一次板，开发再快，也只是让更多成品排队等批准。让决策靠近实际工作，事先商定淘汰标准，让实验结果说话。"
+        ],
+        [
+          "The rest of the company",
+          "公司其他部门。工程提速到 10 倍，支持、文档、销售和法务还在 1 倍，只会把瓶颈推到下游。带着这些部门一起改进。做功能时，智能体可以同步起草文档、客服快捷回复和推广培训材料。"
+        ],
+        [
+          "Collisions",
+          "相互冲突。二十路工作同时改同一块地方，必然互相踩脚。明确各自的职责和接口。持续做集成检查，不要留到最后才做。"
+        ],
+        [
+          "Taste",
+          "品味。认清什么不该做依然很难，这种能力也更值钱了。把省下来的时间用在只有人能做的决定上。"
+        ]
+      ]
+    },
+    {
+      "type": "p",
+      "en": "Lean manufacturing has a great phrase for the second row: \"inventory\". The stuff that's done, but hasn't shipped yet. Not a great thing to leave sitting there, not going anywhere, until it expires. Many of the teams taking this path are about to find out they're actually operating a warehouse.",
+      "zh": "精益生产有个词特别适合形容第二行的情况，叫“库存”。东西做好了，却还没交付。让它们一动不动地堆到过期，实在不妙。许多走上这条路的团队很快就要发现，自己经营的其实是一座仓库。"
+    },
+    {
+      "type": "figure",
+      "src": "https://pbs.twimg.com/media/HYgez_Vb0AA1EQu.png",
+      "file": "assets/ambition/figure-15.png",
+      "width": 1200,
+      "height": 734,
+      "caption": "库存",
+      "rows": [
+        [
+          "inventory · done, not shipped",
+          "已经完成，尚未交付。"
+        ],
+        [
+          "Work that is done but has not shipped is inventory.",
+          "做完了却还没交付的工作，就是库存。"
+        ]
+      ]
+    },
+    {
+      "type": "p",
+      "en": "The row I think about most is the last one. When it was expensive to build, scarcity did a lot of our decision-making for us. It made sense that we didn't build everything. Now we don't have to rely on scarcity. We need new ways to force discipline, and they're all rooted in humans with judgment, and the guts to use it.",
+      "zh": "我想得最多的是最后一行。过去做东西成本很高，资源稀缺替我们做了许多决定。我们没把所有东西都做出来，合情合理。现在不用再靠稀缺来约束自己了。我们需要新的办法逼自己保持克制。说到底，都得靠有判断力、也有胆量用它做决定的人。"
+    },
+    {
+      "type": "p",
+      "en": "The stuff you choose not to build is the product.",
+      "zh": "你选择不做什么，塑造了你的产品。"
+    },
+    {
+      "type": "heading",
+      "en": "Earning each zero",
+      "zh": "每多一个零，都得靠自己挣来"
+    },
+    {
+      "type": "figure",
+      "src": "https://pbs.twimg.com/media/HYgVZINagAAUlFb.png",
+      "file": "assets/ambition/figure-16.png",
+      "width": 1200,
+      "height": 936,
+      "caption": "迈向下一个量级需要什么",
+      "rows": [
+        [
+          "Next level · Prerequisites · You’ve arrived when",
+          "下一个量级、前提条件、达到这一档的标志。"
+        ],
+        [
+          "2x · Prerequisites",
+          "2 倍的前提。能把任务写清楚，能在本地测试、评审代码差异。"
+        ],
+        [
+          "2x · You’ve arrived when",
+          "对于定义明确的简单任务，你信得过智能体交来的改动。"
+        ],
+        [
+          "5x · Prerequisites",
+          "5 倍的前提。每个智能体分支都跑 CI，每次变更都有预览环境，PR 足够小，有多个并行环境，评审依据是测试输出、截图、数据等证据。"
+        ],
+        [
+          "5x · You’ve arrived when",
+          "能轻松地同时做三到五件事，过后几乎不用回滚。"
+        ],
+        [
+          "10x · Prerequisites",
+          "10 倍的前提。自动化评估和保障措施（评测、视觉回归、性能预算、契约测试），功能开关和分批发布，还有写下来的产品质量达标标准。"
+        ],
+        [
+          "10x · You’ve arrived when",
+          "大多数变更无需人工逐行评审就能合并，回滚率也没有上升。"
+        ],
+        [
+          "100x · Prerequisites",
+          "100 倍的前提。有一套实验流程，包括功能开关、分组、可信指标、事先定好的门槛和终止日期。把决策频率从每季一次提到每周一次，把砍掉功能当成日常工作。"
+        ],
+        [
+          "100x · You’ve arrived when",
+          "实验触及预先设定的门槛后，没人再争论结果。"
+        ]
+      ]
+    },
+    {
+      "type": "p",
+      "en": "Track one signal for each constraint: revert rate for verification, time from evidence to decision for deciding, and the share of missed-threshold experiments you actually kill on time for killing.",
+      "zh": "每个瓶颈跟踪一个信号。看验证质量，就看回滚率。看决策效率，就量一量从拿到证据到做出决定花了多久。看能不能及时收手，就统计没达到门槛的实验里，有多大比例真的按时砍掉了。"
+    },
+    {
+      "type": "p",
+      "en": "Revert rate is your slop meter, so watch it first.",
+      "zh": "回滚率就是衡量粗制滥造程度的仪表，先盯住它。"
+    },
+    {
+      "type": "figure",
+      "src": "https://pbs.twimg.com/media/HYgfJm-awAAWY1W.jpg",
+      "file": "assets/ambition/figure-17.jpg",
+      "width": 1199,
+      "height": 706,
+      "caption": "一次加一个零，盯住回滚率",
+      "rows": [
+        [
+          "revert rate · 2x / 5x / 10x / 100x",
+          "纵轴为回滚率，横轴依次为 2 倍、5 倍、10 倍、100 倍。示意图没有标出纵轴的具体数值。"
+        ],
+        [
+          "checks skipped",
+          "橙色虚线表示跳过检查，越往后回滚率升得越快。"
+        ],
+        [
+          "checks built",
+          "黑色实线表示建立了相应的检查，回滚率仅略有上升。"
+        ],
+        [
+          "Add zeros one at a time, and watch the revert rate.",
+          "每次只加一个零，同时留意回滚率。"
+        ]
+      ]
+    },
+    {
+      "type": "p",
+      "en": "If you're adding a zero and the revert rate is climbing, go back a level and build the checks you skipped. Only add zeros as fast as your checks can keep up.",
+      "em": [
+        [
+          "STRONG",
+          "Only add zeros as fast as your checks can keep up."
+        ]
+      ],
+      "zh": "如果产出的倍数刚多了一个零，回滚率也开始攀升，就先退回上一档，把跳过的检查补上。增加产出的速度，不能超过检查能力提升的速度。"
+    },
+    {
+      "type": "heading",
+      "en": "Keep an impossible list",
+      "zh": "留一份“不可能清单”"
+    },
+    {
+      "type": "p",
+      "en": "Keep an IMPOSSIBLE.md in your repo: what your agent tried and failed at, with the task, the prompt, the context and the check that failed. When someone asks you, \"but can the AI really make the leap?\", the best thing you can say is your impossible list and how your list has evolved. Models are changing every few months. If someone says confidently \"this agent can't do X\" it's likely that in three months they will be wrong. The next time you re-run your impossible list, try a better input and a better check, because many things that are impossible are simply underspecified.",
+      "zh": "在仓库里放一份 IMPOSSIBLE.md，记录智能体尝试过却没做成的事情。把任务、提示词、上下文和没通过的检查都记下来。有人问你“AI 真的能迈过这道坎吗？”，最好的回答就是把你的“不可能清单”拿给他看，再告诉他这份清单是怎么变化的。模型每隔几个月就变一回。今天有人斩钉截铁地说“这个智能体做不了 X”，三个月后很可能就错了。下次重跑清单时，试试给更好的输入，设计更好的检查。很多所谓的不可能，其实只是要求没说清楚。"
+    },
+    {
+      "type": "p",
+      "en": "Your impossible list tests both estimates, yours and the model's, against what actually happened. As models and your checks improve, rerun it and let your ambition rise with the results.",
+      "zh": "这份清单把你和模型各自的预估，都拿来和实际结果对照。随着模型和检查手段进步，重新跑一遍，让你的目标跟着结果一起往上提。"
+    },
+    {
+      "type": "p",
+      "en": "Some prompts I'd use to push a plan:",
+      "zh": "如果想把计划再往前推一把，我会用下面这几条提示。"
+    },
+    {
+      "type": "figure",
+      "src": "https://pbs.twimg.com/media/HYgbRZJbcAA0XrI.png",
+      "file": "assets/ambition/figure-18.png",
+      "width": 1199,
+      "height": 679,
+      "caption": "用来重新审视计划的提示词",
+      "rows": [
+        [
+          "Here's our roadmap for next quarter: [roadmap]. Here's our prioritized backlog: [backlog].",
+          "这是我们下个季度的路线图 [roadmap]。这是按优先级排好的待办清单 [backlog]。"
+        ],
+        [
+          "Assume it's now 10x cheaper to build things, but we have the same review capacity, the same amount of user attention and the same decision-making process. Taking that seriously, how would you rewrite the roadmap? What could we try that isn't on it?",
+          "假设现在开发成本只剩十分之一，但我们的评审能力、能得到的用户注意力和决策流程都没变。认真按这个前提想一想，你会怎样重写路线图？还有哪些不在上面的事值得试？"
+        ],
+        [
+          "Divide each estimate by 30. What would have to be true to hit that, sorted into real constraints, inherited constraints and verification gaps?",
+          "把每项估期除以 30。要做到这一点，需要满足哪些条件？请按真实限制、沿袭下来的限制和验证缺口分类。"
+        ],
+        [
+          "Which decisions are we debating that we should test instead, and what's the cheapest test, with success criteria and kill dates?",
+          "哪些正在争论的决定，其实该用实验来检验？成本最低的测试怎么做？请附上成功标准和终止日期。"
+        ],
+        [
+          "What would we need to ship safely at this pace? What should we stop doing? Don't water the answer down to fit our current pace.",
+          "按这样的节奏安全发布，我们还需要什么？哪些事该停下来？不要为了迎合我们现在的速度而给答案打折扣。"
+        ],
+        [
+          "If you were a two-person startup starting today with the latest AI tools, going after our product's customers, where would you start, what would you deliberately not build, and what do our users put up with today that you'd get rid of?",
+          "假设你是一家今天刚成立、只有两个人的创业公司，手里有最新的 AI 工具，目标是争取我们产品的客户。你会从哪里入手？会刻意不做什么？现在用户不得不忍受的哪些麻烦，你会替他们消除？"
+        ],
+        [
+          "Which of those could we build ourselves in two weeks, and what would stop us?",
+          "其中哪些是我们自己用两周就能做出来的？又有什么会挡住我们？"
+        ]
+      ]
+    },
+    {
+      "type": "heading",
+      "en": "Move the machines",
+      "zh": "挪动机器"
+    },
+    {
+      "type": "p",
+      "en": "Pick a project soon, ideally one you've been putting off because it seems too big. Take the estimate and divide it by a number like 30. Then ask what would have to be true to hit that date. Write down everything in the way.",
+      "em": [
+        [
+          "STRONG",
+          "Pick a project soon, ideally one you've been putting off because it seems too big."
+        ]
+      ],
+      "zh": "尽快挑一个项目，最好是你因为觉得太大而一直拖着没做的那个。把预计工期除以一个数，比如 30。然后问自己，要赶上这个日期，必须满足哪些条件？把所有挡路的东西都写下来。"
+    },
+    {
+      "type": "p",
+      "en": "Start on those today. Some of it will be there because building used to be slow. Try the project without those steps. The rest will be checks you don't have yet. Build those first. Then give the agent the goal, along with guardrails, a clear definition of done and a way to check its work. See how far it gets.",
+      "zh": "今天就开始处理。有些步骤之所以存在，只是因为过去开发太慢。试着跳过这些步骤做一次。其余的可能是你还没建立的检查机制。先把这些建好。然后把目标交给智能体，划好边界，清楚定义完成标准，再给它一个检查自身成果的方法。看看它能走多远。"
+    },
+    {
+      "type": "p",
+      "en": "If it works, try something bigger! If it doesn't, find out why.",
+      "em": [
+        [
+          "STRONG",
+          "If it works, try something bigger! If it doesn't, find out why."
+        ]
+      ],
+      "zh": "成功了，就试点更大的！没成功，就弄清原因。"
+    },
+    {
+      "type": "p",
+      "en": "Maybe the goal was vague, the checks were missing or the model can't do it yet. Fix what you can, add the rest to IMPOSSIBLE.md, and try again when the next model comes out. Keep an eye on your revert rate, how long decisions take, and whether you kill things on time. If reverts start climbing, fix your checks before you add another zero.",
+      "zh": "也许目标太模糊，也许少了检查，也许模型暂时办不到。能修的先修，剩下的放进 IMPOSSIBLE.md，等下一个模型出来再试。留意回滚率，做决定要花多久，以及该砍的事有没有按时砍掉。回滚开始增多，就先把检查修好，再考虑让倍数多一个零。"
+    },
+    {
+      "type": "p",
+      "en": "Electric motors helped factories, but many still had layouts built around the old shafts. To get more out of the motors, they had to move the machines.",
+      "zh": "电动机确实帮到了工厂，但许多厂房依旧围绕旧传动轴布局。想让电动机发挥更大作用，就得挪动机器。"
+    },
+    {
+      "type": "p",
+      "en": "Your plan was probably made when building was expensive. Before you ask an agent to do it faster, ask if you'd still make the same plan today. If you wouldn't, start there.",
+      "em": [
+        [
+          "STRONG",
+          "Before you ask an agent to do it faster, ask if you'd still make the same plan today. If you wouldn't, start there."
+        ]
+      ],
+      "zh": "你的计划很可能是在开发成本还很高的时候做的。让智能体加快执行速度之前，先问问自己，换到今天，你还会制订同样的计划吗？如果不会，就从这里改起。"
+    },
+    {
+      "type": "p",
+      "en": "I know I'm writing this from the perspective of someone at an AI lab and most folks have to think about a token budget. I'm not suggesting you burn through these. Pick one ambitious task on your existing plan that would teach you most about what your agent can do and start there.",
+      "em": [
+        [
+          "EM",
+          "I know I'm writing this from the perspective of someone at an AI lab and most folks have to think about a token budget. I'm not suggesting you burn through these. Pick one ambitious task on your existing plan that would teach you most about what your agent can do and start there."
+        ]
+      ],
+      "zh": "我知道，写这篇文章时我站在 AI 实验室员工的角度，而大多数人得考虑 token 预算。我不建议大家把预算一口气烧光。就在现有计划里挑一件有挑战性的任务，选最能让你摸清智能体本事的那一件，从那里开始。"
+    },
+    {
+      "type": "figure",
+      "src": "https://pbs.twimg.com/media/HYg8-c4bcAAYTQJ.png",
+      "file": "assets/ambition/figure-19.png",
+      "width": 850,
+      "height": 290,
+      "caption": "Pangram 分析结果",
+      "rows": [
+        [
+          "Fully Human-Written",
+          "判定为完全由人类撰写。"
+        ],
+        [
+          "AI 1% · AI-assisted 0% · Human 99%",
+          "AI 写作 1%，AI 辅助 0%，人类写作 99%。"
+        ],
+        [
+          "Analysis by Pangram",
+          "Pangram 的分析表明，这段文字由人类撰写。"
+        ]
+      ]
+    }
+  ]
+}

@@ -1,0 +1,5 @@
+{
+  "accountId": "replace-with-your-cloudflare-account-id",
+  "name": "my-bilingual-reader",
+  "hostname": "reader.example.com"
+}

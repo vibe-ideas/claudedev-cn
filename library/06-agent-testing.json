@@ -1,0 +1,613 @@
+{
+  "index": 6,
+  "slug": "agent-testing",
+  "author": "Addy Osmani",
+  "date": "2026-12-17",
+  "kind": "X 长文",
+  "url": "https://x.com/i/article/2133335290442067968",
+  "canonical": "https://x.com/addyosmani/article/2133821323004760171",
+  "title": {
+    "en": "Testing for coding agents",
+    "zh": "如何为编程智能体设计测试"
+  },
+  "blocks": [
+    {
+      "type": "figure",
+      "src": "https://pbs.twimg.com/media/HZy7mYNbUAA7Emz?format=jpg&name=medium",
+      "file": "assets/agent-testing/figure-01.jpg",
+      "width": 1200,
+      "height": 480,
+      "caption": "编程智能体的测试层次",
+      "rows": [
+        [
+          "Testing for coding agents",
+          "如何为编程智能体设计测试。"
+        ],
+        [
+          "TLA+ · property-based · end-to-end · integration · unit · types, lint, build",
+          "从上到下为 TLA+、基于属性的测试、端到端测试（高亮）、集成测试、单元测试，以及类型检查、静态检查和构建。"
+        ]
+      ]
+    },
+    {
+      "type": "p",
+      "en": "The most effective thing you can do to improve agent performance is to give it a way to check its work.  This lets it self-correct. The more automated validation you can run, the more you can give to agents. I'm going to cover how I think different kinds of tests fit in agentic coding.",
+      "zh": "要提高智能体的表现，最有效的一件事就是让它有办法检查自己的工作。这样它就能自行纠错。能自动验证的东西越多，能交给智能体的工作就越多。下面我想谈谈，在智能体参与的编程过程中，各类测试分别能派上什么用场。"
+    },
+    {
+      "type": "figure",
+      "src": "https://pbs.twimg.com/media/HZy7aCla0AAO6QM.jpg",
+      "file": "assets/agent-testing/figure-02.jpg",
+      "width": 1200,
+      "height": 675,
+      "caption": "编程智能体的测试金字塔",
+      "rows": [
+        [
+          "TLA+",
+          "遍历系统设计中步骤的每一种可能顺序。"
+        ],
+        [
+          "Property-based",
+          "基于属性的测试。生成大量输入，检查一条规则是否始终成立。"
+        ],
+        [
+          "End-to-end",
+          "端到端测试。在运行中的应用里测试一条完整的用户流程。"
+        ],
+        [
+          "Integration",
+          "集成测试。检查各部分是否能正确配合。"
+        ],
+        [
+          "Unit",
+          "单元测试。用已知的输入和输出，单独检查某一部分。"
+        ],
+        [
+          "Types, lint, build",
+          "类型检查、静态检查和构建。无须运行代码就能发现错误。"
+        ]
+      ]
+    },
+    {
+      "type": "p",
+      "en": "Without a validation check, agents will stop when their code appears to be correct. This leaves you finding the bug, describing the bug, and waiting for another attempt. With a validation check, agents can see the check fail and read the error message, allowing them to retry before you ever get involved.",
+      "zh": "缺少验证手段时，只要代码看起来没问题，智能体就会停下来。接着就得由你找出 bug、描述 bug，再等它试一次。有了验证手段，智能体自己就能看到哪项检查失败了，读到错误信息，在需要你介入之前就再试一遍。"
+    },
+    {
+      "type": "p",
+      "en": "This matters more the more agents you have. You might be able to carefully review one diff at a time, but you certainly can’t do that for ten at once. About 90% of the Claude Code team’s code is written by Claude. Without verification loops you can really only run one or two Claudes at a time, and with them you can run dozens.",
+      "zh": "你用的智能体越多，这一点就越重要。一次一份代码差异，你也许还能仔细审，但十份一起摆到面前，肯定顾不过来。Claude Code 团队大约 90% 的代码是 Claude 写的。没有反复验证的机制，你一次其实只能带一两个 Claude。有了这套机制，就可以同时跑几十个。"
+    },
+    {
+      "type": "heading",
+      "en": "What an agent needs from a check",
+      "em": [
+        [
+          "STRONG",
+          "What an agent needs from a check"
+        ]
+      ],
+      "zh": "智能体需要什么样的检查"
+    },
+    {
+      "type": "p",
+      "en": "For the agent to be able to validate, you need to be able to rely on it to run that validation on its own:",
+      "zh": "要让智能体自己验证，你得能放心地把执行验证这件事也交给它。这对检查有几个要求。"
+    },
+    {
+      "type": "ul",
+      "en": "The agent must be able to run the validation in one step (no manual login or starting a service)",
+      "zh": "智能体只用一步就能运行检查，无须有人手动登录或启动服务。",
+      "restart": true
+    },
+    {
+      "type": "ul",
+      "en": "The validation must clearly pass or fail (no need for the agent to interpret the output)",
+      "zh": "检查要明确给出通过或失败的结果，无须智能体自己揣摩输出。"
+    },
+    {
+      "type": "ul",
+      "en": "The validation must include useful information in the failure case (“Expected total $40, got $45” is better than just “Test failed”)",
+      "zh": "失败时要提供有用的信息。“预期总额为 40 美元，实际为 45 美元”比一句“测试失败”有用。"
+    },
+    {
+      "type": "ul",
+      "en": "The validation must be deterministic (the agent shouldn’t be able to get away with flaky tests by just re-running)",
+      "zh": "检查结果必须可复现，不能让智能体靠反复重跑偶发失败的测试蒙混过关。"
+    },
+    {
+      "type": "ul",
+      "en": "The validation should be fast enough to run many times (a test that takes an hour will just run at the end)",
+      "zh": "检查要快到能反复运行。跑一遍要一个小时的测试，只会留到最后再跑。"
+    },
+    {
+      "type": "p",
+      "en": "Type checkers, linters, and builds already do all of this, so turn those on first.",
+      "zh": "类型检查器、静态检查工具和构建流程本来就能满足这些要求，先把它们用起来。"
+    },
+    {
+      "type": "figure",
+      "src": "https://pbs.twimg.com/media/HZy9zwwbQAAi6dy.jpg",
+      "file": "assets/agent-testing/figure-03.jpg",
+      "width": 1200,
+      "height": 675,
+      "caption": "类型检查、静态检查与构建",
+      "rows": [
+        [
+          "Catches errors without running the code",
+          "代码还没运行就能发现错误。"
+        ],
+        [
+          "const sum: number = \"45\"",
+          "第 2 行把字符串 \"45\" 赋给了声明为 number 的 sum。"
+        ],
+        [
+          "Type 'string' is not assignable to type 'number'",
+          "不能把 string 类型的值赋给 number 类型。"
+        ],
+        [
+          "0 lines run",
+          "已运行 0 行。类型检查器在代码运行前就发现了错误。"
+        ]
+      ]
+    },
+    {
+      "type": "p",
+      "en": "They catch a lot of small issues, but can’t say whether the application is correct. That’s the job of tests, and different types of tests will catch different issues.",
+      "zh": "它们能抓出许多小问题，但说不准应用的行为究竟对不对。那是测试的工作。不同类型的测试能抓住不同的问题。"
+    },
+    {
+      "type": "heading",
+      "en": "Unit and integration tests",
+      "em": [
+        [
+          "STRONG",
+          "Unit and integration tests"
+        ]
+      ],
+      "zh": "单元测试与集成测试"
+    },
+    {
+      "type": "p",
+      "en": "Unit tests check small pieces of your code – you can test a lot but it doesn’t mean the app works. If the agent is writing both the code and the test, it can easily get both wrong in the same direction.",
+      "zh": "单元测试检查的是一小块一小块的代码。你可以测很多地方，应用却未必能用。如果实现和测试都由同一个智能体写，它很容易在两边犯同一个错。"
+    },
+    {
+      "type": "p",
+      "en": "For example, you might ask an agent to implement a 10% discount for orders over $100. The agent might read that as “$100 or more”, write code to compute total >= 100, and then write a test to confirm that an order of $100 triggers a discount. The test passes, but it only proves that the code behaves the way the agent thought you wanted.",
+      "zh": "比如，你让智能体实现“订单超过 100 美元打九折”。它可能把这理解成“满 100 美元”，在代码里写下 total >= 100，再写个测试确认 100 美元的订单能触发折扣。测试通过了，但它只能证明代码符合智能体以为你想要的行为。"
+    },
+    {
+      "type": "figure",
+      "src": "https://pbs.twimg.com/media/HZy8vH0a0AAnAnz.jpg",
+      "file": "assets/agent-testing/figure-04.jpg",
+      "width": 1200,
+      "height": 675,
+      "caption": "单元测试",
+      "rows": [
+        [
+          "Tests isolated parts with known inputs and outputs",
+          "用已知的输入和输出单独检查一个部分。"
+        ],
+        [
+          "$101 → applyDiscount() → $90.90",
+          "给单个函数 applyDiscount() 传入已知的 101 美元，检查它是否输出 90.90 美元。"
+        ]
+      ]
+    },
+    {
+      "type": "p",
+      "en": "Unit tests written by agents can be improved by giving them the inputs and outputs. “A $100 order should cost $100, a $101 order should cost $90.90” is one line and there’s nothing left to guess. Have the agent write the test first and watch it fail. If it’s never failed, you don’t know if the test actually checks anything. For bug fixes, ask for a reproduction test before the fix. That way you know the fix caused the test to pass.",
+      "zh": "想让智能体写出更好的单元测试，可以直接给出输入和输出。“100 美元的订单实付 100 美元，101 美元的订单实付 90.90 美元。”只要一行，就没什么好猜的了。让智能体先写测试，亲眼看它失败。如果测试从未失败过，你就不知道它到底有没有检查到什么。修 bug 时，要求它在修复前先写出能复现问题的测试。这样你才知道是修复让测试通过了。"
+    },
+    {
+      "type": "heading",
+      "en": "Integration tests",
+      "em": [
+        [
+          "STRONG",
+          "Integration tests"
+        ]
+      ],
+      "zh": "集成测试"
+    },
+    {
+      "type": "p",
+      "en": "Unit tests are great for fast feedback, but they’re not enough on their own.",
+      "zh": "单元测试能很快给出反馈，但光靠它还不够。"
+    },
+    {
+      "type": "p",
+      "en": "Integration tests check that those pieces work together, like your API and your database. They will find issues that don’t belong to one part or the other, like something renamed in your code but not in your migration, or a date that’s stored in one timezone but read in another, or an API returning null when a consumer expects an empty list.",
+      "zh": "集成测试检查各个部分能否协同工作，比如 API 和数据库。它能发现一些单看哪一边都找不到的问题。比如代码里改了名字，数据库迁移里却没改。日期按一个时区存储，又按另一个时区读取。或者调用方等着拿空列表，API 却返回了 null。"
+    },
+    {
+      "type": "figure",
+      "src": "https://pbs.twimg.com/media/HZy9BKIb0AA1ZEP.jpg",
+      "file": "assets/agent-testing/figure-05.jpg",
+      "width": 1200,
+      "height": 675,
+      "caption": "集成测试",
+      "rows": [
+        [
+          "Tests that separate parts work correctly together",
+          "验证不同部件之间能否正确协作。"
+        ],
+        [
+          "cart / payments / database · checked here",
+          "购物车、支付服务、数据库。橙色圆点标出检查位置，这里检查购物车与支付服务如何交换数据。"
+        ]
+      ]
+    },
+    {
+      "type": "p",
+      "en": "Wherever possible, use real services in your integration tests. A real Postgres instance in a container will catch invalid queries or missing constraints, for example, whereas using a mocked database won’t.",
+      "zh": "做集成测试，能用真实服务就尽量用。比如，在容器里跑一个真正的 Postgres 实例，就能发现无效查询或缺失的约束，模拟出来的数据库却查不到这些问题。"
+    },
+    {
+      "type": "p",
+      "en": "Mock out services you can’t control, like a payment provider, but try to use their test mode if available.",
+      "zh": "支付服务商这类不受你控制的外部服务可以用模拟对象替代，不过对方要是提供了测试模式，尽量用他们的测试模式。"
+    },
+    {
+      "type": "heading",
+      "en": "End-to-end tests",
+      "em": [
+        [
+          "STRONG",
+          "End-to-end tests"
+        ]
+      ],
+      "zh": "端到端测试"
+    },
+    {
+      "type": "p",
+      "en": "End-to-end tests go through your app like a user would. If you sell things, one user journey is finding a product, adding it to the cart and paying for it. Your end-to-end test contract with the agent is: don’t change the test, just make this pass.",
+      "em": [
+        [
+          "STRONG",
+          "End-to-end tests"
+        ]
+      ],
+      "zh": "端到端测试会像用户一样操作应用。如果你卖东西，一条用户路径就是找到商品、放进购物车、付款。围绕端到端测试，你和智能体的约定很简单——测试别动，让它通过。"
+    },
+    {
+      "type": "p",
+      "en": "This is harder for an agent to cheat on because it isn’t part of the implementation. The agent can completely rewrite the cart, switch to a different state library, restructure the API, and still get the same result from the test, which is that a user can buy a product. Because of this, end-to-end tests are a good way to hand off a big change where you agree on what the user should be able to do and leave the implementation to the agent.",
+      "zh": "这种测试独立于具体实现，智能体更难取巧。它可以把购物车整个重写，换一个状态管理库，重构 API，测试验证的结果依然一样，也就是用户能买到商品。因此，要把一项大改动交出去时，端到端测试很合适。先就用户应该能做什么达成共识，再把怎么实现交给智能体。"
+    },
+    {
+      "type": "figure",
+      "src": "https://pbs.twimg.com/media/HZy9PPjaQAAw-21.jpg",
+      "file": "assets/agent-testing/figure-06.jpg",
+      "width": 1200,
+      "height": 675,
+      "caption": "端到端测试",
+      "rows": [
+        [
+          "Tests a complete user workflow in the running app",
+          "在运行中的应用里测试完整的用户流程。"
+        ],
+        [
+          "find a product → add to cart → pay → Order confirmed",
+          "找到商品 → 加入购物车 → 付款 → 订单已确认。测试跟着用户从第一次点击一直走到订单确认。"
+        ]
+      ]
+    },
+    {
+      "type": "p",
+      "en": "Of course, harder to cheat on doesn’t mean impossible. The agent could always just hardcode the response or special case for the test user. Testing at multiple points can help, such as verifying both that the total is correct on the confirmation page after payment and that the order appears in the order history.",
+      "zh": "当然，更难取巧依然有可能取巧。智能体总可以把返回结果写死，或者给测试用户开特例。在流程中多设几道检查会有帮助。比如，付款后既要核对确认页上显示的总额，又要检查订单出现在了历史订单列表里。"
+    },
+    {
+      "type": "p",
+      "en": "You only know about the journeys you test, though, so start with the ones that matter most. A good way to pick those is to ask what you’d want to be woken up for in the middle of the night. Signing up, logging in, and purchasing are usually on the list, while changing an avatar is usually not. Then add the ways those journeys can go wrong, like a payment failing or an item in the cart running out of stock.",
+      "zh": "你能掌握的毕竟只有测过的路径，所以要从最重要的开始。一个好办法是问自己，哪些事情出了问题，我愿意半夜被叫醒？注册、登录、购买通常都在名单里，换头像通常就不在。接着，补上这些路径可能出错的情形，比如支付失败、购物车里的商品售罄。"
+    },
+    {
+      "type": "p",
+      "en": "End-to-end tests are slower than unit tests, and a big reason why they’re flaky is lack of investment. Seeded data, reliable selectors, a hermetic environment and running them in parallel all help a lot.",
+      "zh": "端到端测试比单元测试慢。它们之所以经常不稳定，很大一部分原因是团队投入不够。预置测试数据、使用可靠的选择器、提供隔离环境，以及并行运行测试，都能帮上很大的忙。"
+    },
+    {
+      "type": "p",
+      "en": "Seeded data means each test starts with a known state. Every test should have its own user and data so there’s no dependency on previous tests. Reliable selectors find the “Add to cart” button by its label like a user would, so a CSS change won’t break your test. A hermetic environment means the test doesn’t depend on anything outside itself, so run the app, the database and any mocks locally. Running in parallel works only if there’s no shared data, so make sure you have data seeding correct first.",
+      "zh": "预置数据，意味着每项测试都从已知状态开始。每个测试都该有独立的用户和数据，避免依赖之前的测试。可靠的选择器会像用户一样，通过按钮上的文字找到“加入购物车”，这样改一下 CSS 就不会把测试弄坏。完全隔离的环境意味着测试不依赖外部的东西，所以应用、数据库和各种模拟服务都要在本地运行。只有不共享数据，测试才能可靠地并行跑。先把测试数据的准备工作做对。"
+    },
+    {
+      "type": "p",
+      "en": "Another common cause of flakiness is waiting. Artificially waiting for two seconds is too short for slow machines and wasteful for fast machines. Instead, wait for something like the confirmation message to appear. Flaky tests should be treated as bugs. Teams learn to ignore a flaky test suite, and agents can’t distinguish between flakes and genuine bugs.",
+      "zh": "等待是另一个常见的不稳定因素。硬等两秒，在慢机器上不够，在快机器上又浪费。改成等某个明确的条件满足，比如确认消息出现。不稳定的测试要当作 bug 来处理。久而久之，团队会学会忽略一套时过时不过的测试，智能体也分不清哪次是偶发失败，哪次是真出了 bug。"
+    },
+    {
+      "type": "heading",
+      "en": "Property-based tests",
+      "em": [
+        [
+          "STRONG",
+          "Property-based tests"
+        ]
+      ],
+      "zh": "基于属性的测试"
+    },
+    {
+      "type": "p",
+      "en": "Property-based tests are great as well – rather than writing test cases, write down what should always be true, like the cart total never going below zero, and have fast-check or Hypothesis generate the cases. It’s harder for the agent to write code to fit the inputs because it doesn’t know what they’ll be.",
+      "em": [
+        [
+          "STRONG",
+          "Property-based tests"
+        ]
+      ],
+      "zh": "基于属性的测试也很好用。你只要写下哪些条件应该始终成立，比如购物车总额永远不能低于零，把生成具体用例的工作交给 fast-check 或 Hypothesis。智能体事先不知道输入会是什么，就更难写出只对给定输入有效的代码。"
+    },
+    {
+      "type": "figure",
+      "src": "https://pbs.twimg.com/media/HZy9byha4AExteV.jpg",
+      "file": "assets/agent-testing/figure-07.jpg",
+      "width": 1200,
+      "height": 675,
+      "caption": "基于属性的测试",
+      "rows": [
+        [
+          "Checks that a rule holds for many generated inputs",
+          "用大量自动生成的输入检查规则是否成立。"
+        ],
+        [
+          "rule: total ≥ 0, for every cart",
+          "规则是对任何购物车，总额都应 ≥ 0。"
+        ],
+        [
+          "generated inputs · no items, 1¢ coupon → total = −1¢",
+          "工具把触发失败的输入缩减到仍能失败的最简单情形。没有商品，使用一张 1 美分的优惠券，结果总额为 −1 美分。"
+        ]
+      ]
+    },
+    {
+      "type": "p",
+      "en": "For the cart, it’ll try an empty cart with a coupon, or a coupon that’s more than the order, without you needing to come up with it. When something fails it shrinks it down to the simplest case, like “no items, 1 cent coupon”, and you can hand that straight to an agent.",
+      "zh": "拿购物车来说，它会自己试出各种情况，比如空购物车使用优惠券，或者优惠券面额超过订单金额，不用你逐个去想。遇到失败，它会把用例缩减为最简单的形式，比如“没有商品，优惠券面额 1 美分”。你可以把这个用例直接交给智能体。"
+    },
+    {
+      "type": "p",
+      "en": "Generating properties is the hardest part of property-based testing. You’ll see these patterns a lot:",
+      "zh": "做基于属性的测试，最难的是想出要检查的属性。下面这几种模式很常见。"
+    },
+    {
+      "type": "ul",
+      "en": "Round trips: saving something and loading it will give you back the same thing.",
+      "zh": "往返一致性。存下一个东西再读出来，拿到的应该跟原来一样。",
+      "restart": true
+    },
+    {
+      "type": "ul",
+      "en": "Boundaries: a total will never be negative, inventory will never be negative.",
+      "zh": "边界。总额不能为负数，库存也不能为负数。"
+    },
+    {
+      "type": "ul",
+      "en": "Idempotence: doing something twice is the same as doing it once. For example, processing a webhook twice will have the same result as processing it once.",
+      "zh": "幂等性。做两遍和做一遍效果相同。例如，同一条 webhook 处理两次，结果应该和处理一次相同。"
+    },
+    {
+      "type": "ul",
+      "en": "Consistency: a fast implementation will produce the same result as a slow one that is known to be correct.",
+      "zh": "一致性。一个快速实现应该和一个已知正确的慢速实现给出相同结果。"
+    },
+    {
+      "type": "p",
+      "en": "It’s rare you can get away with a single property. A cart total that always returns zero will never go below zero either. Pair it with another property, like when no coupon is passed, the total is the sum of the price times the quantity. You can ask an agent to come up with properties. But ultimately it’s up to you to choose the properties that are true for your application. Areas to look for are pricing, permissions, parsing, and dates.",
+      "zh": "只靠一条属性很少能解决问题。购物车总额如果始终返回零，也永远不会低于零。再配上一条属性，比如没有优惠券时，总额应该等于各项商品单价乘以数量后再求和。你可以让智能体帮你想属性，但最终哪些属性对你的应用确实成立，得由你决定。不妨从定价、权限、解析和日期处理入手。"
+    },
+    {
+      "type": "heading",
+      "en": "TLA+ specs",
+      "em": [
+        [
+          "STRONG",
+          "TLA+ specs"
+        ]
+      ],
+      "zh": "TLA+ 规格说明"
+    },
+    {
+      "type": "p",
+      "en": "TLA+ specs are used to design concurrent, queueing, and distributed protocols. You write down the design, and a model checker goes through the different orders things can happen in and looks for the ones that break it. You can do that before you write any code.",
+      "em": [
+        [
+          "STRONG",
+          "TLA+ specs"
+        ]
+      ],
+      "zh": "TLA+ 规格说明用于设计并发协议、排队协议和分布式协议。你把设计写下来，模型检验器就会遍历事件可能发生的各种顺序，找出哪些顺序会让设计出错。这件事在写第一行代码之前就能做。"
+    },
+    {
+      "type": "figure",
+      "src": "https://pbs.twimg.com/media/HZy9m87bwAAaxG7.jpg",
+      "file": "assets/agent-testing/figure-08.jpg",
+      "width": 1200,
+      "height": 675,
+      "caption": "TLA+ 模型检验",
+      "rows": [
+        [
+          "Checks every possible order of steps in a system’s design",
+          "检查系统设计中各步骤所有可能的执行顺序。"
+        ],
+        [
+          "start → bad state",
+          "从起始状态出发，TLA+ 探索每条路径，找出会到达错误状态的路径。"
+        ]
+      ]
+    },
+    {
+      "type": "p",
+      "en": "Imagine a job queue where a worker grabs a job, does it, and marks it as done. When a worker fails, its claim will eventually expire and be picked up by another worker. Seems OK, but what if the first worker just wasn’t finished yet? Then it completes, and the customer is billed twice. This is hard to catch with regular tests because it only happens when things run in a particular order.",
+      "zh": "想象一个作业队列。一个工作进程领取作业，执行，然后标记为已完成。如果进程故障，它对作业的认领最终会过期，另一个进程就能接手。听上去没问题，可万一第一个进程只是还没做完呢？等它也完成时，客户就被扣了两次钱。常规测试很难抓住这种问题，因为它只在事件以特定顺序发生时才出现。"
+    },
+    {
+      "type": "p",
+      "en": "A model checker will try every possible order in your model. When it finds a failure, you get a sequence of events that can cause it, and you can then adjust your design. For example, you could give every claim a number, and have the billing step reject old claims. Then you can re-run the checker to see if it’s fixed.",
+      "zh": "模型检验器会尝试模型里所有可能的顺序。一旦发现失败，它就会给出能触发失败的一串事件，你可以据此调整设计。比如，给每次认领分配一个编号，让计费步骤拒绝过期的认领。然后再跑一次检验器，看看问题是否解决。"
+    },
+    {
+      "type": "p",
+      "en": "You still have to test the code itself. The checker looks at the design, usually in a simple way, e.g., with three workers and two jobs. It knows nothing about whether your code actually implements the design, but you can translate the same rules to the code as property-based tests or as assertions.",
+      "zh": "代码本身还是得测。检验器检查的是设计，通常还用的是简化模型，比如 3 个工作进程和 2 个作业。至于代码有没有忠实实现这套设计，它一无所知。不过，你可以把同样的规则写成代码里的属性测试或断言。"
+    },
+    {
+      "type": "p",
+      "en": "Writing TLA+ is costly and tedious, but agents are good at writing and maintaining formal specs, so it’s much easier to maintain them now. You still have to check the spec says what you meant. Read through the rules closely (they’re usually only a few lines) and ask the agent to explain them in natural language. Then, have it break the design on purpose and make sure the checker complains. If it doesn’t, then you’re checking something different than you think.",
+      "zh": "手写 TLA+ 费时又烦琐，好在智能体擅长编写和维护形式化规格，如今维护起来容易多了。你仍然得确认规格写的正是你想表达的意思。仔细读一遍规则（通常只有几行），让智能体用自然语言解释。然后让它故意把设计改坏，确认检验器确实报错。如果它没吭声，你实际检查的东西就跟自己以为的不一样。"
+    },
+    {
+      "type": "p",
+      "en": "This is probably not necessary for most apps. But if you have multiple things touching the same state, and it’s costly to get wrong, like payments, locking, retries, or device sync, it can be worth it.",
+      "zh": "大多数应用可能都不需要做到这一步。但如果有多个操作会触及同一份状态，而且出错的代价很高，比如支付、加锁、重试或设备同步，那就值得考虑。"
+    },
+    {
+      "type": "heading",
+      "en": "Building an e2e suite with Claude Code",
+      "em": [
+        [
+          "STRONG",
+          "Building an e2e suite with Claude Code"
+        ]
+      ],
+      "zh": "用 Claude Code 搭建一套端到端测试"
+    },
+    {
+      "type": "p",
+      "en": "If you don’t have a comprehensive e2e test suite, you can have Claude Code build one for you. Use this workflow / prompt:",
+      "zh": "如果你还没有一套完整的端到端测试，可以让 Claude Code 帮你建。下面这套流程可以直接当提示词用。"
+    },
+    {
+      "type": "ol",
+      "en": "Identify the critical user journeys based on the codebase",
+      "zh": "根据代码库找出关键用户路径。",
+      "restart": true
+    },
+    {
+      "type": "ol",
+      "en": "Help me check the list",
+      "zh": "帮我核对这份清单。"
+    },
+    {
+      "type": "ol",
+      "en": "Set up the test framework (Playwright is a good default choice)",
+      "zh": "搭好测试框架（默认选 Playwright 就不错）。"
+    },
+    {
+      "type": "ol",
+      "en": "Make one of the user journeys pass using seeded data and a one-line command",
+      "zh": "用预置数据和一行命令，先跑通其中一条用户路径。"
+    },
+    {
+      "type": "ol",
+      "en": "Add the rest of the journeys – write each test one by one and make it pass",
+      "zh": "补齐其余路径。一次写一个测试，让它通过，再写下一个。"
+    },
+    {
+      "type": "ol",
+      "en": "Make it run on a real browser – make sure it finds things the way a user would, like a button by its label",
+      "zh": "在真实浏览器里运行。要像用户那样找界面元素，比如根据标签文字找按钮。"
+    },
+    {
+      "type": "ol",
+      "en": "Put the test command in CLAUDE.md – then write a hook that stops the agent from changing tests without asking, and another that makes sure the test command gets run",
+      "zh": "把测试命令写进 CLAUDE.md。再写两个钩子，一个阻止智能体未经询问就修改测试，另一个确保测试命令确实运行。"
+    },
+    {
+      "type": "p",
+      "en": "Checking the list is the most important step, as the rest builds on it. Your code tells you what the app can do but it can’t tell you what the business cares about, so iterate on the list of user journeys and make sure it includes what’s important and excludes what’s not critical.",
+      "zh": "核对清单是最重要的一步，后面的工作都建立在它上面。代码能告诉你应用可以做什么，却没法告诉你业务最看重什么。所以要反复调整用户路径清单，确保重要的都在里面，不关键的都剔除出去。"
+    },
+    {
+      "type": "p",
+      "en": "Check that the expected behavior for each journey is correct (and not a bug) and fix it if needed.",
+      "zh": "检查每条路径的预期行为是否正确，别把 bug 当成预期。必要时就改正。"
+    },
+    {
+      "type": "p",
+      "en": "For the first journey, pick a complex one that uses most of the system, like checkout. That way you can solve logging in, seeding, and third-party services in one go. Make sure you read the test carefully, because this will be the pattern for the rest. If you write a new test that fails, ask Claude if the test or the app is wrong before it changes anything. You’ll probably find actual bugs! Once a test passes, try and break the feature on purpose to ensure the test fails.",
+      "zh": "第一条路径，挑一个会用到系统大部分功能的复杂流程，比如结账。这样一次就能解决登录、预置数据和第三方服务这些问题。一定要认真读第一个测试，因为后面的测试都会照着它写。如果新写的测试失败了，让 Claude 在动手改任何东西之前，先判断是测试错了还是应用错了。你很可能会发现真正的 bug！等测试通过了，再故意把功能改坏，确认测试会失败。"
+    },
+    {
+      "type": "p",
+      "en": "CLAUDE.md provides instructions for Claude, but it’s still an instruction and can be skipped. A hook is a script that Claude Code runs automatically. Once you have a test suite, you should turn these on or else the first one will interrupt you on every new test.",
+      "zh": "CLAUDE.md 能给 Claude 提供指令，但指令毕竟可能被跳过。钩子是 Claude Code 会自动执行的脚本。等你有了一套测试再启用这些钩子，否则每加一条测试，第一个钩子都会打断你。"
+    },
+    {
+      "type": "p",
+      "en": "There are a few important things to keep in mind with these hooks. The first hook, the one that protects your tests, only applies to editing tools that Claude can use. You can still update a test file using a shell command like sed. To prevent problems, run the test suite as part of your CI workflow, and make sure that pull requests that affect the e2e folder require manual review. The second hook runs your test command every time Claude completes a turn. If the full end-to-end test suite is too slow to run on every interaction, consider running a handful of the most important flows and leave the rest for your CI workflow.",
+      "zh": "用这两个钩子时，有几点要记住。第一个钩子负责保护测试，它只能约束 Claude 可以使用的编辑工具。用 sed 之类的 Shell 命令，照样可以修改测试文件。为了防止出问题，把测试套件纳入 CI，并要求所有涉及 e2e 目录的拉取请求都经过人工评审。第二个钩子会在 Claude 每完成一轮工作时执行测试命令。如果每次交互都跑全套端到端测试实在太慢，可以只跑几条最重要的流程，其余的留给 CI。"
+    },
+    {
+      "type": "heading",
+      "en": "Your test suite decides what you can delegate",
+      "em": [
+        [
+          "STRONG",
+          "Your test suite decides what you can delegate"
+        ]
+      ],
+      "zh": "测试套件决定了你能把多少工作交出去"
+    },
+    {
+      "type": "p",
+      "en": "Great engineering is writing tests so you can make changes.",
+      "zh": "出色的工程实践，是写好测试，让自己敢于改动。"
+    },
+    {
+      "type": "p",
+      "en": "Engineering teams tend to be able to use their intuition to hide the fact that their test suite is weak. Someone on the team might remember that you can’t touch the date handling code without breaking the billing code, or that you have to manually test a specific page before making a release. Agents mostly can’t do that. They have to work from the repository and the prompts they receive. So a rule that only exists in someone’s head is basically non-existent.",
+      "zh": "工程团队往往能凭直觉补上测试的缺口，以至于大家看不出测试有多薄弱。可能有同事记得，动日期处理代码就会搞坏计费逻辑，或者每次发布前得手动测一下某个特定页面。智能体大多做不到这一点。它们只能依据仓库里的东西和收到的提示来工作。所以，一条只存在于某个人脑子里的规则，对它们而言基本等于不存在。"
+    },
+    {
+      "type": "p",
+      "en": "Every time you identify something that you would have tested but didn’t, convert it into a test case. You only need to explain this once, and then it becomes a fact that the agent and new team members always know.",
+      "zh": "每当你意识到有件事本来该测却没测，就把它变成一个测试用例。你只需解释一次，之后，这就成了智能体和新同事随时都能查到的事实。"
+    },
+    {
+      "type": "p",
+      "en": "When the critical paths are covered with tests you trust, you can give an agent a large change and check the result works. If they aren’t, stick with smaller changes and read the diff – or have the agent write the tests first.",
+      "zh": "如果关键路径都有你信得过的测试覆盖，就可以把大改动交给智能体，再检查结果能不能用。如果还做不到，就把改动控制在较小范围内，仔细读代码差异，或者先让智能体把测试补上。"
+    },
+    {
+      "type": "p",
+      "en": "You still have to make some of the calls yourself. A test suite can’t tell you if it’s worth building a feature, if the UI/UX looks right, or if the code will be maintainable in a year. You also need to evaluate the security of your code. The test suite mainly covers the expected user flows.",
+      "zh": "有些判断仍然得你自己做。某个功能值不值得开发，界面和体验对不对劲，一年以后代码是否仍好维护，测试套件都回答不了。你还得评估代码的安全性。测试套件主要覆盖的是预期中的用户流程。"
+    },
+    {
+      "type": "p",
+      "en": "If you don’t know where to begin, pick a critical user journey that you don’t want to break, and get it passing with a single command.",
+      "zh": "如果不知道从哪里开始，就选一条你最不希望出问题的关键用户路径，做到用一条命令就能把它跑通。"
+    },
+    {
+      "type": "p",
+      "en": "The quality of your test suite decides how much you can safely offload to agents, and you can also use them to write the tests you’re missing.",
+      "zh": "测试套件的质量决定了你能放心交给智能体多少工作。反过来，你也可以用智能体补上缺少的测试。"
+    },
+    {
+      "type": "figure",
+      "src": "https://pbs.twimg.com/media/HZy29tYbEAA_XfL.png",
+      "file": "assets/agent-testing/figure-09.png",
+      "width": 852,
+      "height": 292,
+      "caption": "Pangram 分析结果",
+      "rows": [
+        [
+          "Human-Written",
+          "判定为人类撰写。"
+        ],
+        [
+          "AI 4% · AI-assisted 0% · Human 96%",
+          "AI 写作 4%，AI 辅助 0%，人类写作 96%。"
+        ],
+        [
+          "Analysis by Pangram",
+          "Pangram 的分析表明，这段文字大部分由人类撰写。"
+        ]
+      ]
+    }
+  ]
+}

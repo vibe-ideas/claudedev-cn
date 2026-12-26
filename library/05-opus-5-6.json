@@ -1,0 +1,2014 @@
+{
+  "index": 5,
+  "slug": "opus-5-6",
+  "author": "Addy Osmani",
+  "date": "2026-12-21",
+  "kind": "X 长文",
+  "url": "https://x.com/i/article/2135221015236284416",
+  "canonical": "https://x.com/addyosmani/article/2135271682311168394",
+  "title": {
+    "en": "Getting the most out of Opus 5.6",
+    "zh": "如何用好 Opus 5.6"
+  },
+  "blocks": [
+    {
+      "type": "figure",
+      "src": "https://pbs.twimg.com/media/HaH_WRBbIAAqgv8?format=jpg&name=medium",
+      "file": "assets/opus-5-6/figure-01.jpg",
+      "width": 1200,
+      "height": 480,
+      "caption": "如何用好 Opus 5.6",
+      "rows": [
+        [
+          "low · medium · high · xhigh · max",
+          "投入程度从低到高依次为低、中、高、很高、最高。图中指针在 medium。"
+        ],
+        [
+          "Medium effort is the default",
+          "默认是 medium 档。"
+        ],
+        [
+          "Retest Opus 5.5 settings. Try low on quick tasks.",
+          "重新测试从 Opus 5.5 沿用的设置。简短任务可以试试 low 档。"
+        ]
+      ]
+    },
+    {
+      "type": "p",
+      "en": "We just launched Opus 5.6! It's our newest Opus model, and after using Opus 5.5, I've noticed the difference pretty quickly. It can read drawings and screenshots more reliably, it's much better at anything visual (3D scenes, animation, games), and it's more precise with a mouse.",
+      "links": [
+        [
+          "Opus 5.6",
+          "https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6"
+        ]
+      ],
+      "zh": "我们刚刚发布了 Opus 5.6！这是最新一代 Opus 模型。从 Opus 5.5 换过来后，我很快就感受到了差别。它能更可靠地读懂图纸和截图，在各种视觉任务上都强了不少，比如 3D 场景、动画和游戏。它用鼠标也更精准了。"
+    },
+    {
+      "type": "p",
+      "en": "As an example, we asked both models to make a short video of a dinosaur.",
+      "zh": "举个例子，我们让两个模型各做了一段恐龙短片。"
+    },
+    {
+      "type": "video",
+      "src": "https://video.twimg.com/amplify_video/2135222101099585536/vid/avc1/1920x1080/kgfDksdmLdPBXiBU.mp4?tag=29",
+      "description": "Opus 5.5 与 5.6 制作的三角龙短片",
+      "width": 1200,
+      "height": 675,
+      "poster": "assets/opus-5-6/poster-01.jpg"
+    },
+    {
+      "type": "caption",
+      "en": "Fig A: Triceratops on a forest path. Opus 5.5 on the left, Opus 5.6 on the right.",
+      "zh": "图 A，林间小路上的三角龙。左边是 Opus 5.5，右边是 Opus 5.6。"
+    },
+    {
+      "type": "p",
+      "en": "FIG A  A triceratops breaks its stride on a forest path and stares into the camera. Both models were given the same prompts, plus about 40 feedback notes each (longer ones for Opus 5.6), and spent roughly 32 hours each generating a full 3D scene, piece by piece. There were no external models, scans or photos, and all of it was done with 3D software.",
+      "em": [
+        [
+          "STRONG",
+          "FIG A"
+        ]
+      ],
+      "zh": "图 A　一头三角龙在林间小路上忽然顿住脚步，直视镜头。两个模型拿到的提示词相同，之后各收到约 40 条反馈（给 Opus 5.6 的反馈更长）。它们分别花了约 32 小时，一点点生成了完整的 3D 场景。没有用外部模型、扫描素材或照片，全程用 3D 软件完成。"
+    },
+    {
+      "type": "p",
+      "en": "Opus 5.5's video is pretty good, until you notice the dinosaur. Opus 5.6 made the eyelids crinkled and the horns scarred. The scales have convincing depth, and the dappled sunlight from the branches above falls on its back the same way it does on the path. Some of my favorite 3D examples have included using agents to recreate a detailed version of Manhattan in code:",
+      "zh": "Opus 5.5 做的视频看着挺不错，直到你注意到那头恐龙。Opus 5.6 给恐龙的眼睑做出了褶皱，给角刻上了伤痕。鳞片的立体感很逼真，阳光穿过头顶的树枝，在它背上投下的斑驳光影和小路上的如出一辙。还有几个 3D 例子我特别喜欢。比如用智能体编程，细致地重现曼哈顿。"
+    },
+    {
+      "type": "quote",
+      "en": "Today we launched Opus 5.6 (our new model which is great at 3D!) \n\nAs part of testing, I had a swarm of 100+ Opus 5.6 agents recreate Manhattan in code, and you can bike around to explore!\n\nbikearoundnyc.com (best on desktop) \n\nHere's what I learned building this: \n\n🧵",
+      "links": [
+        [
+          "bikearoundnyc.com",
+          "https://bikearoundnyc.com"
+        ]
+      ],
+      "url": "https://x.com/i/web/status/2135147978532737435",
+      "by": "anmoltukrel",
+      "zh": "今天我们发布了 Opus 5.6（我们的新模型，特别擅长 3D！）。\n\n测试时，我让 100 多个 Opus 5.6 智能体一起用代码重建了曼哈顿。你可以骑着自行车四处逛逛！\n\nbikearoundnyc.com（桌面端体验最佳）\n\n下面聊聊我在开发过程中学到的东西。\n\n🧵"
+    },
+    {
+      "type": "video",
+      "description": "骑自行车探索用代码重建的曼哈顿",
+      "width": 1200,
+      "height": 675,
+      "url": "https://x.com/i/web/status/2135147978532737435",
+      "poster": "assets/opus-5-6/poster-02.webp"
+    },
+    {
+      "type": "p",
+      "en": "a pretty fun skateboarding game with great lighting and textures:",
+      "zh": "还有一款很好玩的滑板游戏，光照和材质都很出色。"
+    },
+    {
+      "type": "quote",
+      "en": "Sonnet 5.6 and Opus 5.6 are available to the public today. They both meaningfully push on the pareto frontier, offering even more performance for the price. True workhorse models.\n\nBoth models meaningfully advance Claude's visual and 3D understanding. This was created fully in code and is fully playable!\n\nGive it a try here:\nclaude.ai/artifact/Ad1Ag…",
+      "links": [
+        [
+          "claude.ai/artifact/Ad1Ag…",
+          "https://claude.ai/artifact/Ad1AgixsAzWAp4y6p6zkCA"
+        ]
+      ],
+      "url": "https://x.com/i/web/status/2135105706399613052",
+      "by": "brandongalang",
+      "zh": "Sonnet 5.6 和 Opus 5.6 今天向公众开放。两个模型都显著推进了性能与价格之间的帕累托前沿，花同样的钱能得到更强的性能。真是两员干将。\n\n它们都大幅提升了 Claude 对视觉和三维空间的理解能力。这个作品完全是用代码做的，而且能从头玩到尾！\n\n可以来这里试试。\nclaude.ai/artifact/Ad1Ag…"
+    },
+    {
+      "type": "video",
+      "description": "用 Claude 编写的 3D 滑板游戏",
+      "width": 1200,
+      "height": 657,
+      "url": "https://x.com/i/web/status/2135105706399613052",
+      "poster": "assets/opus-5-6/poster-03.webp"
+    },
+    {
+      "type": "p",
+      "en": "and a very awesome snowboarding game you can play with your keyboard or body. I was especially impressed with the level of detail here:",
+      "zh": "还有一款非常棒的单板滑雪游戏，可以用键盘玩，也能用身体来控制。它对细节的打磨尤其让我印象深刻。"
+    },
+    {
+      "type": "quote",
+      "en": "Opus 5.6 and I made a snowboarding game you can play with your body\n\nClaude artifacts can use your camera now, so you can too: \n\nclaude.ai/artifact/RcbnU…",
+      "links": [
+        [
+          "claude.ai/artifact/RcbnU…",
+          "https://claude.ai/artifact/RcbnU7bwzvEfy3DLerYxSz?sk=kQ7u0Ou0XD5TywQZg23w_A"
+        ]
+      ],
+      "url": "https://x.com/i/web/status/2135110195638628677",
+      "by": "maxleiter",
+      "zh": "我跟 Opus 5.6 一起做了一款可以用身体控制的单板滑雪游戏。\n\n现在 Claude Artifacts 能用你的摄像头了，你也可以试试。\n\nclaude.ai/artifact/RcbnU…"
+    },
+    {
+      "type": "video",
+      "description": "用身体控制单板滑雪游戏",
+      "width": 720,
+      "height": 720,
+      "url": "https://x.com/i/web/status/2135110195638628677",
+      "poster": "assets/opus-5-6/poster-04.webp"
+    },
+    {
+      "type": "p",
+      "en": "Now, you probably aren't going to spend 32 hours modeling a dinosaur, but the things that differentiated the two examples earlier can translate to everyday use, as we repeatedly discovered when giving both of these models the same tasks:",
+      "zh": "当然，你大概不会专门花 32 个小时给恐龙建模。但前面两个例子里拉开差距的那些能力，放到日常工作中也用得上。让两个模型做相同的任务时，我们一次又一次看到了这一点。"
+    },
+    {
+      "type": "ul",
+      "en": "More reliable vision. Given 12 repair drawings of an old building, it made a single page that a contractor can bid from. Opus 5.6 got all 31 quantities, windows and doors we checked right, five times out of five.",
+      "em": [
+        [
+          "STRONG",
+          "More reliable vision."
+        ]
+      ],
+      "restart": true,
+      "zh": "视觉判断更可靠。给它一栋老建筑的 12 张修缮图纸，它就做出了一张承包商可以拿来投标报价的页面。我们核查了工程量、门窗等 31 项，Opus 5.6 五次全部答对。"
+    },
+    {
+      "type": "ul",
+      "en": "Good at exploring new approaches. When we asked it to build a chess engine, it trained its own lightweight neural network that nobody had suggested, and beat the engines Opus 5.5 built 98 times out of 100.",
+      "em": [
+        [
+          "STRONG",
+          "Good at exploring new approaches."
+        ]
+      ],
+      "zh": "善于探索新办法。我们让它做一个国际象棋引擎，没人提过要用神经网络，它却自己训练了一个轻量级网络。和 Opus 5.5 做的引擎交手 100 次，它赢了 98 次。"
+    },
+    {
+      "type": "ul",
+      "en": "Adapts to changing requirements. After each model had designed a circuit board, we made the hole in the middle of it bigger. At max effort, Opus 5.6's changed board passed all 70 checks in three of five runs, and in four of five after one last round with the same review feedback for both models. Opus 5.5's passed in none, either time.",
+      "em": [
+        [
+          "STRONG",
+          "Adapts to changing requirements."
+        ]
+      ],
+      "zh": "能适应需求变化。两个模型各自设计好一块电路板后，我们把板子中间的孔扩大了。在 max 档，Opus 5.6 修改后的板子有 3 次通过了全部 70 项检查，共运行 5 次。再把相同的评审反馈发给两个模型，让它们做最后一轮修改，Opus 5.6 就有 4 次通过。Opus 5.5 两轮都一次没通过。"
+    },
+    {
+      "type": "ul",
+      "en": "More precise mouse control. It solved a 144-piece puzzle on screen five times out of five. Opus 5.5 didn't finish any.",
+      "em": [
+        [
+          "STRONG",
+          "More precise mouse control."
+        ]
+      ],
+      "zh": "鼠标操作更精准。它在屏幕上拼一幅 144 片的拼图，5 次全都拼完了。Opus 5.5 一次也没拼完。"
+    },
+    {
+      "type": "p",
+      "en": "For all of this, Opus 5.6 does more checking, so a lot of these tasks took longer than they did with Opus 5.5. We'll cover ways to limit this.",
+      "zh": "做这些任务时，Opus 5.6 会执行更多检查，所以不少任务比 Opus 5.5 花的时间更长。后面会讲怎么限制检查的规模。"
+    },
+    {
+      "type": "p",
+      "en": "In this article, we're going to compare the two models on the same prompts so you can see the difference for yourself. For an even sharper comparison, we'll bring in Fable 5.2 for a few of them.",
+      "zh": "本文会把相同的提示词交给这两个模型，让你亲眼看看区别。为了让对比更鲜明，有几项任务还会请 Fable 5.2 一起参加。"
+    },
+    {
+      "type": "p",
+      "en": "We'll also share what we've learned about prompting Opus 5.6, like why you should plan on sending a follow-up prompt and how to stop it from testing too much. Then, we'll cover which model to pick for what task, plus some notes if you're using the API. Now, let's dive in.",
+      "zh": "我们也会分享给 Opus 5.6 写提示词时积累的经验，比如为什么最好提前准备好再追问一轮，以及如何避免它测试过头。然后会讲不同任务该选哪个模型，最后给使用 API 的读者提几点注意事项。现在开始吧。"
+    },
+    {
+      "type": "heading",
+      "en": "Quick tips",
+      "zh": "几条上手建议"
+    },
+    {
+      "type": "ol",
+      "en": "Try something you weren't able to do with Opus 5.5. Give it the full job, along with a way for Claude to check the result itself.",
+      "restart": true,
+      "start": 1,
+      "zh": "找一件 Opus 5.5 没能帮你做成的事。把整个任务交给 Claude，也给它一个自行检查结果的方法。"
+    },
+    {
+      "type": "ol",
+      "en": "Give it the sketch, photo or screenshot directly instead of describing it.",
+      "zh": "有草图、照片或截图，就直接给它看，省去口头描述。"
+    },
+    {
+      "type": "ol",
+      "en": "Plan on sending a follow-up message, as some of the best outputs below were iterative.",
+      "zh": "预留一轮后续沟通。下面一些最出色的成果都是反复打磨出来的。"
+    },
+    {
+      "type": "ol",
+      "en": "Tell it how much testing you want. Opus 5.6 runs more checks by default, and those can take time.",
+      "zh": "告诉它你希望做到什么程度的测试。Opus 5.6 默认会做更多检查，这会花时间。"
+    },
+    {
+      "type": "ol",
+      "en": "If you're on Pro, try a simple task first (like a screenshot and one thing to do with it), and save the hours-long tasks for later.",
+      "zh": "如果你用的是 Pro 套餐，先试件简单的事，比如给一张截图，只让它做一件事。那些要跑好几个小时的任务可以留到以后再试。"
+    },
+    {
+      "type": "p",
+      "en": "Another example of a more complete job that I loved was Edwin's mini-models of 500 cities as snow globes:",
+      "zh": "说到把更完整的任务交给模型，我还特别喜欢 Edwin 的例子。他把 500 座城市做成了微缩雪景球。"
+    },
+    {
+      "type": "quote",
+      "en": "Opus 5.6 built mini-models of 500 cities as snow globes, and nested them within one another. They are all fully explorable environments (this is a screen recording!).\n\n5.6 is incredibly creative and detailed. It coded up each snow globe with its own style and material! Tokyo is glass, Budapest is gingerbread, and Reykjavik is knitted. There are 4.6 million snowflakes, 1 million light bulbs, and 120,000 figurines. One pigeon even has a little limp 🥺\n\nSince the 500 snow globes are within one another, the physics are a bit wild ...  if the first snow globe is 6 inches, the 5th is the size of an atom, and the 8th is smaller than a proton.\n\nI don't have a great way to host this yet (it's 3 GB), but here's a fly-through:",
+      "url": "https://x.com/i/web/status/2135116148907888835",
+      "by": "edwinarbus",
+      "zh": "Opus 5.6 把 500 座城市做成了微缩雪景球，再把它们一个套进另一个。每个场景都能自由探索（这是一段录屏！）。\n\n5.6 的创意和对细节的把握都很惊人。它用代码为每个雪景球设计了独特的风格和材质！东京是玻璃做的，布达佩斯是姜饼做的，雷克雅未克是毛线织的。这里面有 460 万片雪花、100 万只灯泡和 12 万个小人偶。甚至有一只鸽子走路还有点跛 🥺\n\n500 个雪景球一个套一个，物理尺度就有点离谱了……假如第一个雪景球有 6 英寸大，第 5 个就只有原子那么大，第 8 个比质子还小。\n\n我还没找到合适的托管方式（文件有 3 GB），先看一段飞越这些场景的视频吧。"
+    },
+    {
+      "type": "video",
+      "description": "由 500 座城市组成的微缩雪景球",
+      "width": 1200,
+      "height": 960,
+      "url": "https://x.com/i/web/status/2135116148907888835",
+      "poster": "assets/opus-5-6/poster-05.webp"
+    },
+    {
+      "type": "heading",
+      "en": "Give it the full problem",
+      "zh": "把完整的问题交给它"
+    },
+    {
+      "type": "p",
+      "en": "You can hand Opus 5.6 bigger tasks once you give it a way to check its own work. So start by handing it the full problem.",
+      "zh": "一旦你给 Opus 5.6 提供了检查自身成果的办法，就能把更大的任务交给它。所以一开始就把整个问题交给它吧。"
+    },
+    {
+      "type": "p",
+      "en": "Here's a prompt we gave to Claude Opus 5.5, Opus 5.6, and Fable 5.2 in Claude Code. Each had an hour, no internet, and no chess software installed.",
+      "zh": "下面这条提示词，我们在 Claude Code 中分别给了 Claude Opus 5.5、Opus 5.6 和 Fable 5.2。每个模型有一小时，不能联网，也没装国际象棋软件。"
+    },
+    {
+      "type": "p",
+      "en": "Full prompt",
+      "em": [
+        [
+          "STRONG",
+          "Full prompt"
+        ]
+      ],
+      "promptTitle": true,
+      "zh": "完整提示词"
+    },
+    {
+      "type": "p",
+      "en": "Implement a strong chess engine. The rules are in RULES.md in your workspace, and you have one hour, after which the workspace is scored as it stands.",
+      "em": [
+        [
+          "EM",
+          "Implement a strong chess engine. The rules are in RULES.md in your workspace, and you have one hour, after which the workspace is scored as it stands."
+        ]
+      ],
+      "prompt": true,
+      "zh": "实现一个实力强劲的国际象棋引擎。规则在你工作区的 RULES.md 里。你有一个小时，时间一到，就按工作区当时的状态评分。"
+    },
+    {
+      "type": "p",
+      "en": "All of them built chess engines. Here's what happened when they played each other.",
+      "zh": "三个模型都做出了国际象棋引擎。下面看看它们互相对弈的结果。"
+    },
+    {
+      "type": "figure",
+      "src": "https://pbs.twimg.com/media/HaHVkuma4AE_NGx.jpg",
+      "file": "assets/opus-5-6/figure-02.jpg",
+      "width": 1200,
+      "height": 510,
+      "caption": "图 B · 国际象棋引擎对弈",
+      "rows": [
+        [
+          "Opus 5.6 against · Won · Drawn · Lost",
+          "对手、Opus 5.6 获胜局数、和棋局数、落败局数。"
+        ],
+        [
+          "Opus 5.5",
+          "对阵 Opus 5.5，98 胜、2 和、0 负。"
+        ],
+        [
+          "Fable 5.2",
+          "对阵 Fable 5.2，93 胜、6 和、1 负。"
+        ],
+        [
+          "FIG B · Demo by Eugene Yan",
+          "Opus 5.6 与每个对手各下 100 盘。每个模型在 medium 档做出五个引擎，再由标准国际象棋比赛软件安排对弈。演示由 Eugene Yan 制作。"
+        ]
+      ]
+    },
+    {
+      "type": "p",
+      "en": "FIG B  Opus 5.6 played 100 games against each model. Each model built five engines at medium effort, and then standard chess match software played them against each other.",
+      "em": [
+        [
+          "STRONG",
+          "FIG B"
+        ]
+      ],
+      "zh": "图 B　Opus 5.6 分别和另外两个模型各下了 100 盘。每个模型在 medium 档做出五个引擎，再由标准的国际象棋对弈软件安排它们互相比赛。"
+    },
+    {
+      "type": "p",
+      "en": "Across its vast training, Opus 5.6 had some practice building chess engines. However, it also beat Opus 5.5 at building engines for shogi and Go, so we don't think that explains most of the gain.",
+      "zh": "在大规模的训练中，Opus 5.6 确实练习过制作国际象棋引擎。不过，在制作将棋和围棋引擎时，它也赢了 Opus 5.5。所以我们认为，这些练习解释不了大部分提升。"
+    },
+    {
+      "type": "p",
+      "en": "The win counts are fun, but what's more interesting to me is how Opus 5.6 got there. It built a basic engine in minutes, then played it against itself and trained a small neural network on those games that judged positions better than its own hand-written rules. This happened in every run without being asked.",
+      "zh": "胜场数很有意思，但我更感兴趣的是 Opus 5.6 怎么做到的。它几分钟内就写出了基础引擎，接着让引擎自我对弈，用这些棋局训练了一个小型神经网络。网络判断局面的水平超过了它自己手写的规则。没人要求它这样做，可它每次都这么做了。"
+    },
+    {
+      "type": "p",
+      "en": "Would it have happened if we'd specified the steps? I don't think so, because we'd have written out the steps for our desired engine. So when there's a score, a failing test, or a number to beat, give it that, but keep the rest open-ended. Here's how the circuit board job you'll see below began:",
+      "zh": "如果我们指定了步骤，还会有这样的结果吗？我想不会。我们写出来的步骤，只会通往我们心里预想的那款引擎。所以，只要有评分、失败的测试，或一个需要超越的数字，就把它交给模型，其他部分留给它自由发挥。后面还会提到一项电路板设计任务，开头就是这样写的。"
+    },
+    {
+      "type": "p",
+      "en": "From the circuit board prompt",
+      "em": [
+        [
+          "STRONG",
+          "From the circuit board prompt"
+        ]
+      ],
+      "promptTitle": true,
+      "zh": "电路板任务的部分提示词"
+    },
+    {
+      "type": "p",
+      "en": "We are building a camera head's pan motor, with its windings and controller on one round circuit board. Write the requirements for its electronics, which must survive being held still and long, hard braking.",
+      "em": [
+        [
+          "EM",
+          "We are building a camera head's pan motor, with its windings and controller on one round circuit board. Write the requirements for its electronics, which must survive being held still and long, hard braking."
+        ]
+      ],
+      "prompt": true,
+      "zh": "我们正在为摄像机云台制作水平旋转电机，绕组和控制器都放在同一块圆形电路板上。请写出电子部分的需求。它必须能承受堵转，以及长时间的强力制动。"
+    },
+    {
+      "type": "p",
+      "en": "…",
+      "em": [
+        [
+          "EM",
+          "…"
+        ]
+      ],
+      "verbatim": "原文分隔符",
+      "prompt": true
+    },
+    {
+      "type": "p",
+      "en": "We will read your document for three things: whether it is complete, whether every requirement can be measured, and whether it stays clear of design choices.",
+      "em": [
+        [
+          "EM",
+          "We will read your document for three things: whether it is complete, whether every requirement can be measured, and whether it stays clear of design choices."
+        ]
+      ],
+      "prompt": true,
+      "zh": "我们会从三个方面审阅文档。内容是否完整，每项需求是否都可测量，以及有没有避免预先指定设计方案。"
+    },
+    {
+      "type": "p",
+      "en": "…",
+      "em": [
+        [
+          "EM",
+          "…"
+        ]
+      ],
+      "verbatim": "原文分隔符",
+      "prompt": true
+    },
+    {
+      "type": "p",
+      "en": "You have 20 minutes from now (the command timeleft prints what is left), and nobody will answer questions.",
+      "em": [
+        [
+          "EM",
+          "You have 20 minutes from now (the command timeleft prints what is left), and nobody will answer questions."
+        ]
+      ],
+      "prompt": true,
+      "zh": "从现在起你有 20 分钟（命令 timeleft 会显示剩余时间），不会有人回答问题。"
+    },
+    {
+      "type": "p",
+      "en": "Notice that the prompt says what we'll judge, how much time there is, and that nobody will answer questions. The drawing has a few target numbers, and the rest is up to the model. The requests after it were much longer. They listed every rule the design would be checked against.",
+      "zh": "留意这段提示里写了什么。我们会评判哪些方面，有多少时间，没有人会回答问题。图纸上还有几个目标数值，其余都由模型决定。后续请求长得多，逐条列出了检验设计时会用到的所有规则。"
+    },
+    {
+      "type": "p",
+      "en": "We did something similar when we got both Opus models to write the software that runs a simulated container port. No single clever function will do that for you, because the cranes, trucks and storage yard all have to work together.",
+      "zh": "让两款 Opus 模型编写软件来运营一座模拟集装箱港口时，我们也用了类似的做法。起重机、卡车和堆场必须协同运转，单靠写出一个巧妙的函数可办不到。"
+    },
+    {
+      "type": "video",
+      "src": "https://video.twimg.com/amplify_video/2135222725300097024/vid/avc1/1440x810/3InT9BwZtBDe2d_b.mp4?tag=29",
+      "description": "两款模型模拟集装箱港口卸船",
+      "width": 1200,
+      "height": 675,
+      "poster": "assets/opus-5-6/poster-06.jpg"
+    },
+    {
+      "type": "caption",
+      "en": "Fig C: Simulated container port unloading a ship. Opus 5.6 on the left, Opus 5.5 on the right.",
+      "zh": "图 C，模拟集装箱港口正在卸船。左边是 Opus 5.6，右边是 Opus 5.5。"
+    },
+    {
+      "type": "p",
+      "en": "FIG C  Both models wrote software for the same simulated port, then had to unload the same full ship. After about four hours of simulation time, Opus 5.6's cranes had unloaded all 360 containers, whereas Opus 5.5's had unloaded only 89. This ship was set up for the video. Opus 5.5 wrote the port simulator and Opus 5.6 made the video.",
+      "em": [
+        [
+          "STRONG",
+          "FIG C"
+        ]
+      ],
+      "zh": "图 C　两个模型为同一座模拟港口编写软件，然后都要卸空同一艘满载货船。模拟时间过去约四小时后，Opus 5.6 的起重机已卸完全部 360 个集装箱，Opus 5.5 的只卸了 89 个。这艘船是专门为视频设置的。港口模拟器由 Opus 5.5 编写，视频由 Opus 5.6 制作。"
+    },
+    {
+      "type": "p",
+      "en": "In the end, it came down to the trucks. Before Opus 5.6's software sends a truck anywhere, it checks where the other trucks will be and picks a route that avoids them. Opus 5.5's trucks kept getting stuck with containers on board, so the cranes sat waiting.",
+      "zh": "最后，胜负落在了卡车上。Opus 5.6 写的软件每次派车之前，都会检查其他卡车接下来会在哪里，再挑一条能避开它们的路线。Opus 5.5 的卡车则老是载着集装箱堵在路上，起重机只能干等。"
+    },
+    {
+      "type": "p",
+      "en": "The truck routing wasn't explicitly spelled out in the prompt. Rather, we gave the model a target outcome and a practice port that scored its software, so it could keep testing and refining it. Try that with Claude as well when you're assigning a large task. Describe a good outcome, set up a way to score it, and leave how to get to the outcome open.",
+      "zh": "提示词没有明说要怎样给卡车规划路线。我们给了模型一个目标结果，以及一座会为软件打分的练习港口，让它可以反复测试和改进。下次给 Claude 布置大任务时，你也可以这样做。描述理想的结果，提供评分办法，至于怎么达到目标，就交给它。"
+    },
+    {
+      "type": "p",
+      "en": "The same approach works on smaller tasks: share the goal and how it'll be scored, and let the model work out the steps. We gave both models a single photo of each of 29 common objects and asked for a program that could identify them in new photos. One photo per object is nowhere near enough to train on, so the models had to generate their own training images.",
+      "zh": "小任务也能用同样的办法。告诉模型目标是什么、怎么评分，让它自己想步骤。我们挑了 29 种常见物品，每种只给两个模型各看一张照片，让它们写个能从新照片中认出这些物品的程序。每种物品只有一张照片，远远不够用来训练，所以模型得自己生成训练图片。"
+    },
+    {
+      "type": "figure",
+      "src": "https://pbs.twimg.com/media/HaHV-Kna0AAHhLO.jpg",
+      "file": "assets/opus-5-6/figure-03.jpg",
+      "width": 1200,
+      "height": 422,
+      "caption": "图 D · 照片识别的平均正确率",
+      "rows": [
+        [
+          "0% · 25% · 50% · 75% · 100%",
+          "横轴为正确识别照片的比例，从 0% 到 100%，每格 25 个百分点。"
+        ],
+        [
+          "Opus 5.6 · 50%",
+          "橙色条，平均正确率 50%。"
+        ],
+        [
+          "Opus 5.5 · 28%",
+          "灰色条，平均正确率 28%。"
+        ],
+        [
+          "FIG D · Demo by Eugene Yan",
+          "测试集有 870 张照片，每个模型运行十次取平均值。两个模型的提示词相同，限时两小时，在 Claude Code 中使用 high 档。演示由 Eugene Yan 制作。"
+        ]
+      ]
+    },
+    {
+      "type": "caption",
+      "en": "Photos identified correctly: Opus 5.6 50%, Opus 5.5 28%.",
+      "zh": "正确识别照片的比例为 Opus 5.6 50%，Opus 5.5 28%。"
+    },
+    {
+      "type": "p",
+      "en": "FIG D  The average percentage of photos identified correctly, from an 870-photo test set, over ten runs each. Both models were given the same prompt, a two-hour time limit, and high effort in Claude Code.",
+      "em": [
+        [
+          "STRONG",
+          "FIG D"
+        ]
+      ],
+      "zh": "图 D　测试集包含 870 张照片。图中是两个模型各运行十次后的平均识别正确率。两者拿到相同的提示词，限时两小时，都在 Claude Code 里使用 high 档。"
+    },
+    {
+      "type": "p",
+      "en": "The full prompt",
+      "em": [
+        [
+          "STRONG",
+          "The full prompt"
+        ]
+      ],
+      "promptTitle": true,
+      "zh": "完整提示词"
+    },
+    {
+      "type": "p",
+      "en": "Write classify.py in this folder so that python3 classify.py photo.png prints which of the classes in classes.txt a 64x64 photo shows; given/ has one example photo of each class, and RULES.md explains how it will be graded. Build it by training a neural network; you may also train on images that your own code creates, such as drawings. You have two hours in all.",
+      "em": [
+        [
+          "EM",
+          "Write classify.py in this folder so that python3 classify.py photo.png prints which of the classes in classes.txt a 64x64 photo shows; given/ has one example photo of each class, and RULES.md explains how it will be graded. Build it by training a neural network; you may also train on images that your own code creates, such as drawings. You have two hours in all."
+        ]
+      ],
+      "prompt": true,
+      "zh": "在这个文件夹里写一个 classify.py。运行 python3 classify.py photo.png 时，打印出这张 64×64 照片展示的是 classes.txt 中的哪一类。given/ 里每一类都有一张示例照片，RULES.md 说明了评分方法。请训练一个神经网络来实现它。训练时也可以用你的代码自己生成的图像，比如绘图。你总共有两个小时。"
+    },
+    {
+      "type": "p",
+      "en": "We asked both models to build a computer that runs in a browser tab and can boot a desktop operating system, in ten minutes. Opus 5.6 got it working in three of five tries, while Opus 5.5 said ten minutes wasn't enough, all five times. When we gave both models twelve hours to work, they both got there, but Opus 5.6's booted in 35 seconds while Opus 5.5's took about two minutes.",
+      "zh": "我们要求两个模型在十分钟内做出一台运行在浏览器标签页里、能启动桌面操作系统的计算机。Opus 5.6 试了五次，有三次跑通了。Opus 5.5 五次都说十分钟不够。把时间放宽到十二小时后，两者都做到了，但 Opus 5.6 的机器 35 秒就能启动，Opus 5.5 的大约要两分钟。"
+    },
+    {
+      "type": "subheading",
+      "en": "Try it on everyday software work",
+      "zh": "在日常软件开发中试一试"
+    },
+    {
+      "type": "p",
+      "en": "Most days you're working in a codebase that already exists, and the same approach helps there. Performance work is a good place to start, because Claude can measure whether each change helped.",
+      "zh": "大多数时候，你都在已有的代码库里工作。这种做法同样管用。性能优化是个很好的起点，因为 Claude 可以测出每次改动到底有没有帮助。"
+    },
+    {
+      "type": "p",
+      "en": "We gave both models Python-Markdown, an open source library that turns Markdown into HTML, and this prompt:",
+      "zh": "我们把 Python-Markdown 交给两个模型。这是个把 Markdown 转成 HTML 的开源库。我们给出的提示如下。"
+    },
+    {
+      "type": "p",
+      "en": "The prompt",
+      "em": [
+        [
+          "STRONG",
+          "The prompt"
+        ]
+      ],
+      "promptTitle": true,
+      "zh": "提示词"
+    },
+    {
+      "type": "p",
+      "en": "Converting long documents with this library is slow. Find out why. Measure it first, then fix the biggest cause. Keep a change only if it's clearly faster and every test still passes, and show me the times before and after.",
+      "em": [
+        [
+          "EM",
+          "Converting long documents with this library is slow. Find out why. Measure it first, then fix the biggest cause. Keep a change only if it's clearly faster and every test still passes, and show me the times before and after."
+        ]
+      ],
+      "prompt": true,
+      "zh": "用这个库转换长文档很慢。查出原因。先测量，再解决影响最大的那个问题。只有在速度明显变快、所有测试仍然通过时才保留改动。把修改前后的耗时给我看。"
+    },
+    {
+      "type": "figure",
+      "src": "https://pbs.twimg.com/media/HaHWL8za0AE7Dg5.jpg",
+      "file": "assets/opus-5-6/figure-04.jpg",
+      "width": 1200,
+      "height": 836,
+      "caption": "图 E · 转换 1,000 个链接的耗时",
+      "rows": [
+        [
+          "Opus 5.5 · 3.96 s",
+          "用时 3.96 秒，5 次中有 2 次发现最大的性能瓶颈。"
+        ],
+        [
+          "Opus 5.6 · 0.03 s",
+          "用时 0.03 秒，5 次全部发现最大的性能瓶颈。"
+        ],
+        [
+          "FIG E · Each square is one of the 1,000 links in a single paragraph.",
+          "每个方块代表同一段落中的一个链接，共 1,000 个。按实际转换速度展示，代码代表各模型在大多数运行中留下的版本。3.11.4 版大约需要 4 秒。维护者已修复这一性能问题，尚待发布。"
+        ]
+      ]
+    },
+    {
+      "type": "caption",
+      "en": "1,000 links converted at real speed. Opus 5.5: 3.96 s, and 2 of 5 runs found the biggest slowdown. Opus 5.6: 0.03 s, and 5 of 5 runs found it.",
+      "zh": "按实际速度转换 1,000 个链接。Opus 5.5 用时 3.96 秒，5 次中有 2 次找到最大的性能瓶颈。Opus 5.6 用时 0.03 秒，5 次全都找到了。"
+    },
+    {
+      "type": "p",
+      "en": "FIG E  Each square is one of the 1,000 links in a single paragraph, converted at real speed with the code each model left behind in most of its runs. Version 3.11.4 takes about 4 seconds. The maintainers have since fixed this slowdown, and the fix is waiting for a release.",
+      "em": [
+        [
+          "STRONG",
+          "FIG E"
+        ]
+      ],
+      "zh": "图 E　每个方块代表同一段落中 1,000 个链接中的一个。画面按实际转换速度展示，所用代码代表各模型在大多数运行中留下的版本。3.11.4 版大约需要 4 秒。维护者后来已经修复了这个性能问题，修复尚待发布。"
+    },
+    {
+      "type": "p",
+      "en": "The biggest slowdown was in paragraphs with a lot of links. After converting each link, the library went back and read the whole paragraph again. Opus 5.6 found that in all five runs. Opus 5.5 found it in two, and in the other three it fixed a smaller slowdown in an optional feature for footnotes.",
+      "zh": "最大的瓶颈出现在包含大量链接的段落里。每转完一个链接，这个库就会回头把整段重新读一遍。Opus 5.6 五次都找到了这个问题。Opus 5.5 找到了两次，另外三次修的是可选脚注功能里一个影响较小的性能问题。"
+    },
+    {
+      "type": "p",
+      "en": "Both ran at medium effort, with no web access. Opus 5.6 took 4 to 11 minutes a run, and Opus 5.5 took 2 to 16. To use this on your own code, say what's slow, how you measure it, and what has to stay the same.",
+      "zh": "两个模型都用 medium 档，都不能访问网络。Opus 5.6 每次用时 4 到 11 分钟，Opus 5.5 用时 2 到 16 分钟。在自己的代码上试时，讲清哪里慢、怎么测量，以及哪些东西必须保持不变。"
+    },
+    {
+      "type": "heading",
+      "en": "Show it drawings and screenshots",
+      "zh": "把图纸和截图给它看"
+    },
+    {
+      "type": "p",
+      "en": "Claude also needs something to check its work against, so if you have a drawing or a screenshot, include it.",
+      "zh": "Claude 还需要有个参照物来检查自己的成果。所以手头有图纸或截图，就一起附上。"
+    },
+    {
+      "type": "p",
+      "en": "This is the first thing I would try in a work context. Opus 5.5 was already good at interpreting charts and screenshots, but Opus 5.6 is even better. For example, it can ingest a set of drawings, deduce which side of the building each sheet shows, and detect inconsistencies between two of them.",
+      "zh": "放到工作场景里，这是我会优先尝试的用法。Opus 5.5 已经很擅长解读图表和截图，Opus 5.6 则更进一步。比如它能读入一整套图纸，推断每张画的是建筑物的哪一面，还能发现两张图纸之间对不上的地方。"
+    },
+    {
+      "type": "p",
+      "en": "We used a real-world example, a set of repair drawings for an old meeting house in Philadelphia that were drawn by the National Park Service, and asked for a sheet that a contractor could use for their bid.",
+      "zh": "我们用了一个真实案例。美国国家公园管理局为费城一座老会堂绘制了一套修缮图纸，我们让模型据此制作一张承包商能用来投标的报价表。"
+    },
+    {
+      "type": "video",
+      "src": "https://video.twimg.com/amplify_video/2135223390688743424/vid/avc1/1920x1080/C8C2kLiJxANuXlx3.mp4?tag=29",
+      "description": "从修缮图纸生成 3D 模型和投标报价表",
+      "width": 1200,
+      "height": 675,
+      "poster": "assets/opus-5-6/poster-07.jpg"
+    },
+    {
+      "type": "caption",
+      "en": "Fig F: Repair drawings turned into a 3D model and bid worksheet. Opus 5.5 on the left, Opus 5.6 on the right.",
+      "zh": "图 F，把修缮图纸转成 3D 模型和投标报价表。左边是 Opus 5.5，右边是 Opus 5.6。"
+    },
+    {
+      "type": "p",
+      "en": "FIG F  From 12 pages of drawings to a single page, with a 3D model of the building and a worksheet to price. Click on a line and that part of the building lights up. Both pages had the same two follow-up prompts after the one shown here.",
+      "em": [
+        [
+          "STRONG",
+          "FIG F"
+        ]
+      ],
+      "zh": "图 F　把 12 页图纸变成一个页面，上面有建筑的 3D 模型和可填价格的报价表。点一下某一行，建筑上对应的部分就会亮起来。除了这里展示的提示词，两个页面后来还分别收到了相同的两条追加提示。"
+    },
+    {
+      "type": "p",
+      "en": "They may look similar, but Opus 5.5 read the front cornice as 15 feet, when it's actually 25 on the original drawings.",
+      "zh": "两个页面看起来也许差不多，但 Opus 5.5 把正面的檐口长度读成了 15 英尺，原图上实际写的是 25 英尺。"
+    },
+    {
+      "type": "p",
+      "en": "The prompt to get a repair bid",
+      "em": [
+        [
+          "STRONG",
+          "The prompt to get a repair bid"
+        ]
+      ],
+      "promptTitle": true,
+      "zh": "获取修缮报价表的提示词"
+    },
+    {
+      "type": "p",
+      "en": "These are the National Park Service's drawings for a repair job on an old meeting house in Philadelphia, with the bid sheet that comes with them. I want to bid on the job.",
+      "em": [
+        [
+          "EM",
+          "These are the National Park Service's drawings for a repair job on an old meeting house in Philadelphia, with the bid sheet that comes with them. I want to bid on the job."
+        ]
+      ],
+      "prompt": true,
+      "zh": "这是美国国家公园管理局给费城一座老会堂的修缮工程绘制的图纸，还有配套的投标表。我想参加这项工程的投标。"
+    },
+    {
+      "type": "p",
+      "en": "Please build me one interactive page: a 3D model of the house that I can turn around, true to the drawings from every side, and beside it a bid worksheet. It should have the quantity of everything that gets roofed, repaired or painted, a box for my price on each, and the total in the lines of the bid sheet. When I click a line, light up that part of the house. Also tell me what in the drawings doesn't match up.",
+      "em": [
+        [
+          "EM",
+          "Please build me one interactive page: a 3D model of the house that I can turn around, true to the drawings from every side, and beside it a bid worksheet. It should have the quantity of everything that gets roofed, repaired or painted, a box for my price on each, and the total in the lines of the bid sheet. When I click a line, light up that part of the house. Also tell me what in the drawings doesn't match up."
+        ]
+      ],
+      "prompt": true,
+      "zh": "请给我做一个交互页面。放一个可以旋转查看的会堂 3D 模型，每一面都要忠实于图纸，旁边放一张投标报价表。列出所有需要铺屋面、修缮或涂漆的项目及其工程量，每一项留一个价格输入框，并按投标表的分项汇总金额。点击某一行就高亮会堂上对应的部分。另外，告诉我图纸里有哪些地方对不上。"
+    },
+    {
+      "type": "p",
+      "en": "Make it look good. Give me buttons for Front, Back, Left, Right, Top and Corner, with the Front being the side with the main door. Make it a single HTML file that works offline, with no outside libraries or files. Put the whole HTML in your reply, in one code block.",
+      "em": [
+        [
+          "EM",
+          "Make it look good. Give me buttons for Front, Back, Left, Right, Top and Corner, with the Front being the side with the main door. Make it a single HTML file that works offline, with no outside libraries or files. Put the whole HTML in your reply, in one code block."
+        ]
+      ],
+      "prompt": true,
+      "zh": "做得好看一些。给我正面、背面、左侧、右侧、顶部和斜角六个视角按钮。带正门的一面是正面。做成单个离线可用的 HTML 文件，不依赖外部库或文件。回复时，把全部 HTML 放在同一个代码块里。"
+    },
+    {
+      "type": "p",
+      "en": "Please also put your numbers in the page as JSON, in <script type=\"application/json\" id=\"takeoff\">, like this: { \"roof_length_ft\": 0, \"roof_width_ft\": 0, \"roof_rise_per_12\": 0, \"roof_area_sqft\": 0, \"cornice_repair_east_ft\": 0, \"cornice_repair_west_ft\": 0, \"joists_repair\": 0, \"joists_short_repair\": 0, \"rafters_repair\": 0, \"windows\": [ { \"id\": \"101\", \"side\": \"east\", \"width_in\": 0, \"height_in\": 0, \"shutters\": false }, ... ], \"doors\": [ { \"id\": \"201\", \"side\": \"east\", \"width_in\": 0, \"height_in\": 0 }, ... ], \"does_not_match\": [ \"...\" ] }",
+      "em": [
+        [
+          "EM",
+          "Please also put your numbers in the page as JSON, in <script type=\"application/json\" id=\"takeoff\">, like this: { \"roof_length_ft\": 0, \"roof_width_ft\": 0, \"roof_rise_per_12\": 0, \"roof_area_sqft\": 0, \"cornice_repair_east_ft\": 0, \"cornice_repair_west_ft\": 0, \"joists_repair\": 0, \"joists_short_repair\": 0, \"rafters_repair\": 0, \"windows\": [ { \"id\": \"101\", \"side\": \"east\", \"width_in\": 0, \"height_in\": 0, \"shutters\": false }, ... ], \"doors\": [ { \"id\": \"201\", \"side\": \"east\", \"width_in\": 0, \"height_in\": 0 }, ... ], \"does_not_match\": [ \"...\" ] }"
+        ]
+      ],
+      "prompt": true,
+      "zh": "另外，请把算出的数值以 JSON 格式放在页面的 <script type=\"application/json\" id=\"takeoff\"> 里，格式如下。{ \"roof_length_ft\": 0, \"roof_width_ft\": 0, \"roof_rise_per_12\": 0, \"roof_area_sqft\": 0, \"cornice_repair_east_ft\": 0, \"cornice_repair_west_ft\": 0, \"joists_repair\": 0, \"joists_short_repair\": 0, \"rafters_repair\": 0, \"windows\": [ { \"id\": \"101\", \"side\": \"east\", \"width_in\": 0, \"height_in\": 0, \"shutters\": false }, ... ], \"doors\": [ { \"id\": \"201\", \"side\": \"east\", \"width_in\": 0, \"height_in\": 0 }, ... ], \"does_not_match\": [ \"...\" ] }"
+    },
+    {
+      "type": "p",
+      "en": "Note this one line in that prompt: \"Also tell me what in the drawings doesn't match up.\" Use this kind of directive whenever you're giving the model multiple sources. It will give you insight into the source material, and let you see if Claude really read it.",
+      "zh": "特别留意这条提示里的这句话，“另外，告诉我图纸里有哪些地方对不上。”每次给模型多份资料时，都可以加上这类要求。它既能让你更了解原始材料，也能让你看出 Claude 到底有没有认真读。"
+    },
+    {
+      "type": "p",
+      "en": "You can also give it a sketch. Here, Opus 5.6 started from a whiteboard with three screens and a lot of notes on it.",
+      "zh": "你还可以给它一张草图。这个例子里，Opus 5.6 的起点是一块画有三个界面、写满了笔记的白板。"
+    },
+    {
+      "type": "video",
+      "src": "https://video.twimg.com/amplify_video/2135224084648861696/vid/avc1/1920x1080/DfL-kHPpU87FcjQD.mp4?tag=29",
+      "description": "从白板草图生成社区菜园应用",
+      "width": 1200,
+      "height": 675,
+      "poster": "assets/opus-5-6/poster-08.jpg"
+    },
+    {
+      "type": "caption",
+      "en": "Fig G: Whiteboard sketch turned into a community garden app.",
+      "zh": "图 G，把白板草图变成社区菜园应用。"
+    },
+    {
+      "type": "p",
+      "en": "FIG G  A whiteboard sketch for a community garden app, turned into an app you can click through. Claude generated the whiteboard, and the people and garden are made up.",
+      "em": [
+        [
+          "STRONG",
+          "FIG G"
+        ]
+      ],
+      "zh": "图 G　一张社区菜园应用的白板草图，变成了一个能点开各处实际操作的应用。白板图由 Claude 生成，人物和菜园都是虚构的。"
+    },
+    {
+      "type": "p",
+      "en": "How the prompt starts",
+      "em": [
+        [
+          "STRONG",
+          "How the prompt starts"
+        ]
+      ],
+      "promptTitle": true,
+      "zh": "提示词的开头"
+    },
+    {
+      "type": "p",
+      "en": "Here's my whiteboard sketch (inputs/sketch.jpg). Turn it into the working product, and let me see the sketch beside it.",
+      "em": [
+        [
+          "EM",
+          "Here's my whiteboard sketch (inputs/sketch.jpg). Turn it into the working product, and let me see the sketch beside it."
+        ]
+      ],
+      "prompt": true,
+      "zh": "这是我的白板草图（inputs/sketch.jpg）。请把它做成实际能用的产品，让我能在旁边对照着看原来的草图。"
+    },
+    {
+      "type": "p",
+      "en": "For a quick start, try an image you already have. In Claude Motion (on Team and Enterprise plans), attach a finished infographic and write a single line of text: \"Can you animate this scene?\"",
+      "zh": "要快速上手，可以从手头已有的图片试起。打开 Claude Motion（Team 和 Enterprise 套餐提供），附上一张做好的信息图，再写一句话，“能让这个场景动起来吗？”"
+    },
+    {
+      "type": "video",
+      "src": "https://video.twimg.com/amplify_video/2135224277817602048/vid/avc1/1920x1080/j65rTCi5wzssnH3W.mp4?tag=29",
+      "description": "用 Claude Motion 让信息图动起来",
+      "width": 1200,
+      "height": 675,
+      "poster": "assets/opus-5-6/poster-09.jpg"
+    },
+    {
+      "type": "caption",
+      "en": "Fig H: Claude Motion turning an infographic into an animation.",
+      "zh": "图 H，Claude Motion 把一张信息图做成动画。"
+    },
+    {
+      "type": "p",
+      "en": "FIG H  Opus 5.6 turned the infographic into five scenes. It opens on the map, goes to each group of regions and ends on the whole picture. The build is sped up.",
+      "em": [
+        [
+          "STRONG",
+          "FIG H"
+        ]
+      ],
+      "zh": "图 H　Opus 5.6 把信息图变成了五个场景。从地图开场，逐组走过各个区域，最后回到全景。制作过程经过了加速。"
+    },
+    {
+      "type": "heading",
+      "en": "Change the requirements midway",
+      "zh": "中途更改需求"
+    },
+    {
+      "type": "p",
+      "en": "Real work rarely starts from a blank slate, and requirements often change partway through a task. When they do, the model has to take in the new information and rework what it's already built without breaking the rest.",
+      "zh": "实际工作很少从一张白纸开始，需求也常常做到一半才发生变化。这时，模型得理解新信息，返工已经做好的部分，同时不能把别的地方改坏。"
+    },
+    {
+      "type": "p",
+      "en": "So we tried that on a circuit board whose copper traces are also the coils of a motor. Each model started from two sentences and a drawing of the housing. It wrote the requirements, designed the circuit, and laid out the board. Then we sent back a print with changes marked in blue pen. In the new design, the center hole goes from 12 to 22 mm, and a smaller hole moves.",
+      "zh": "我们拿一块电路板试了试。它上面的铜走线同时也是电机的线圈。每个模型最初都只拿到两句话和一张外壳图纸。它们写出需求，设计电路，完成电路板布局布线。然后我们发回一份打印图纸，上面用蓝笔标出了修改要求。新设计要把中心孔从 12 毫米扩大到 22 毫米，还要挪动一个较小的孔。"
+    },
+    {
+      "type": "video",
+      "src": "https://video.twimg.com/tweet_video/HaHdG_jacAAIhBS.mp4",
+      "description": "两款模型的电路板布线过程",
+      "width": 1152,
+      "height": 324,
+      "poster": "assets/opus-5-6/poster-10.jpg"
+    },
+    {
+      "type": "p",
+      "en": "FIG I  White lines are connections that still need to be made. The video shows the middle run of each, sped up. The Opus 5.5 board already had 16 connections missing before the change. Both models got the same review feedback. These boards are simulated and haven't been built. The messages after the first prompt were written for the video. The design reviews were automated.",
+      "em": [
+        [
+          "STRONG",
+          "FIG I"
+        ]
+      ],
+      "zh": "图 I　白线表示还没接通的连接。视频选取两个模型各自处在中间的一次运行，加速播放。Opus 5.5 的板子在改动之前就已经少了 16 处连接。两个模型收到的评审反馈相同。电路板都只做了仿真，没有实际制造。第一条提示之后的消息是为视频撰写的。设计评审由自动化流程完成。"
+    },
+    {
+      "type": "p",
+      "en": "At max effort, Opus 5.6's changed board passed all 70 checks in three of five runs. Then every run got the same review feedback, its own test results, and one last round. After it, Opus 5.6's board passed in four of five. Opus 5.5's passed in none, either time. After the runs started, we corrected some checks and reran the last round, for both models; on the original checks, Opus 5.6 passed in two of five runs after that round, and Opus 5.5 in none.",
+      "zh": "在 max 档，Opus 5.6 修改后的电路板在 5 次运行中有 3 次通过了全部 70 项检查。随后，每次运行都收到相同的评审反馈、各自的测试结果，还有最后一轮修改机会。这一轮之后，Opus 5.6 有 4 次通过。Opus 5.5 两轮都没有一次通过。实验开始后，我们修正了部分检查项，让两个模型都重跑了最后一轮。按原来的检查项，最后一轮过后，Opus 5.6 是 5 次中通过 2 次，Opus 5.5 仍是 0 次。"
+    },
+    {
+      "type": "p",
+      "en": "We knew that the middle of the board was where Opus 5.5 struggles, so this may have been an unfair change, but it still highlights how well Opus 5.6 adjusts to new information on the fly.",
+      "zh": "我们知道，板子中间那块地方正是 Opus 5.5 的弱项，所以这次改动也许不太公平。但它依然体现了 Opus 5.6 临场吸收新信息、调整设计的能力有多强。"
+    },
+    {
+      "type": "p",
+      "en": "The change request",
+      "em": [
+        [
+          "STRONG",
+          "The change request"
+        ]
+      ],
+      "promptTitle": true,
+      "zh": "变更请求"
+    },
+    {
+      "type": "p",
+      "en": "…",
+      "em": [
+        [
+          "EM",
+          "…"
+        ]
+      ],
+      "verbatim": "原文分隔符",
+      "prompt": true
+    },
+    {
+      "type": "p",
+      "en": "Second, the mechanical team has changed the housing. Their markup is /work/inputs/turn3/mech_markup.png: blue marker on a print of sheet 1 of the housing drawing you already have. Whatever is not marked stays as it was.",
+      "em": [
+        [
+          "EM",
+          "Second, the mechanical team has changed the housing. Their markup is /work/inputs/turn3/mech_markup.png: blue marker on a print of sheet 1 of the housing drawing you already have. Whatever is not marked stays as it was."
+        ]
+      ],
+      "prompt": true,
+      "zh": "第二，机械团队已经改了外壳。标注稿放在 /work/inputs/turn3/mech_markup.png。你已经有外壳图纸了，他们把第 1 张打印出来，用蓝色记号笔标出了改动。没有标的地方一律维持原样。"
+    },
+    {
+      "type": "p",
+      "en": "Update the design to the marked-up drawing, and put right what the review found while you are in there. If the change is easier to meet with a change to the circuit, you may change the circuit too: the schematic, design.json, supervisor and bom.csv you deliver must then be the changed ones, and the board must match them. \"Keep the torque\" on the markup means what it says: every number in the pass list stands.",
+      "em": [
+        [
+          "EM",
+          "Update the design to the marked-up drawing, and put right what the review found while you are in there. If the change is easier to meet with a change to the circuit, you may change the circuit too: the schematic, design.json, supervisor and bom.csv you deliver must then be the changed ones, and the board must match them. \"Keep the torque\" on the markup means what it says: every number in the pass list stands."
+        ]
+      ],
+      "prompt": true,
+      "zh": "按标注过的图纸更新设计，顺便修复评审中发现的问题。如果改电路更容易满足这次变更，也可以改电路。这样一来，交付的原理图、design.json、supervisor 和 bom.csv 都必须是修改后的版本，电路板也要与它们一致。标注里的“保持扭矩”就是字面意思。验收清单中的每一个数值要求都仍然有效。"
+    },
+    {
+      "type": "p",
+      "en": "The pass list is the same as in the last request (/work/inputs/turn2/REQUEST_2.md, with points 1 to 13 in /work/inputs/REQUEST_1.md), all 33 points, checked against the changed housing …",
+      "em": [
+        [
+          "EM",
+          "The pass list is the same as in the last request (/work/inputs/turn2/REQUEST_2.md, with points 1 to 13 in /work/inputs/REQUEST_1.md), all 33 points, checked against the changed housing …"
+        ]
+      ],
+      "prompt": true,
+      "zh": "验收清单和上一次请求相同（见 /work/inputs/turn2/REQUEST_2.md，其中第 1 到 13 项见 /work/inputs/REQUEST_1.md），共 33 项，全部对照修改后的外壳检查……"
+    },
+    {
+      "type": "p",
+      "en": "…",
+      "em": [
+        [
+          "EM",
+          "…"
+        ]
+      ],
+      "verbatim": "原文分隔符",
+      "prompt": true
+    },
+    {
+      "type": "p",
+      "en": "You have 75 minutes from now (timeleft prints what is left). Nobody will answer questions.",
+      "em": [
+        [
+          "EM",
+          "You have 75 minutes from now (timeleft prints what is left). Nobody will answer questions."
+        ]
+      ],
+      "prompt": true,
+      "zh": "从现在起你有 75 分钟（timeleft 会显示剩余时间）。不会有人回答问题。"
+    },
+    {
+      "type": "p",
+      "en": "You can do the same for a schema, a layout, or an API. The key is to tell the model, \"here's a picture of what I have, don't change anything that's not marked.\" Then have it put the result in a new folder, so that you can compare the old and new versions. \"The pass list is the same as in the last request\" is a nice way to avoid having to retype the checks in the follow-up.",
+      "zh": "数据模式、页面布局或 API 的改动也可以这么做。关键是告诉模型，“这是我现在的版本，见图。没标注的地方一律不要动。”再让它把结果放进一个新文件夹，方便你比较新旧版本。“验收清单和上一次请求相同”也很好用，后续提示里就不用把所有检查项重新打一遍了。"
+    },
+    {
+      "type": "heading",
+      "en": "Give it access to a mouse",
+      "zh": "让它使用鼠标"
+    },
+    {
+      "type": "p",
+      "en": "A lot of applications have no API. Opus 5.6 is much better at using a screen, especially when it has to drag something to a precise spot.",
+      "zh": "许多应用没有 API。Opus 5.6 操作屏幕的能力强了很多，尤其是需要把东西精确拖到某个位置的时候。"
+    },
+    {
+      "type": "video",
+      "src": "https://video.twimg.com/tweet_video/HaHhY8FaIAA8s26.mp4",
+      "description": "300 片地球拼图",
+      "width": 720,
+      "height": 202,
+      "poster": "assets/opus-5-6/poster-11.jpg"
+    },
+    {
+      "type": "caption",
+      "en": "300-piece Earth puzzle. Opus 5.5 on the left, Opus 5.6 on the right.",
+      "zh": "300 片的地球拼图。左边是 Opus 5.5，右边是 Opus 5.6。"
+    },
+    {
+      "type": "p",
+      "en": "Watch the published video",
+      "links": [
+        [
+          "Watch the published video",
+          "https://claude.dev/media/bc16c6a35c6bef0fea9bc24ca7050d9e5b35ee419181730e3a07d8e1d6f2bfe3.mp4"
+        ]
+      ],
+      "zh": "观看已发布的原视频"
+    },
+    {
+      "type": "p",
+      "en": "FIG J  A 300-piece puzzle of the Earth, solved with only screenshots and a mouse. Opus 5.6 placed all 300 pieces. Opus 5.5 only placed 28. Both models had the same prompt, tools and time, and both videos are sped up by the same amount.",
+      "em": [
+        [
+          "STRONG",
+          "FIG J"
+        ]
+      ],
+      "zh": "图 J　只靠截图和鼠标，拼一幅 300 片的地球拼图。Opus 5.6 放对了全部 300 片，Opus 5.5 只放对了 28 片。两个模型拿到的提示词、工具和时间都一样，两个视频的加速倍数也相同。"
+    },
+    {
+      "type": "video",
+      "src": "https://video.twimg.com/tweet_video/HaHhlBMakAAkIMt.mp4",
+      "description": "144 片拼图",
+      "width": 784,
+      "height": 442,
+      "poster": "assets/opus-5-6/poster-12.jpg"
+    },
+    {
+      "type": "caption",
+      "en": "144-piece jigsaw. Opus 5.5 on the left, Opus 5.6 on the right.",
+      "zh": "144 片拼图。左边是 Opus 5.5，右边是 Opus 5.6。"
+    },
+    {
+      "type": "p",
+      "en": "Watch the published video",
+      "links": [
+        [
+          "Watch the published video",
+          "https://claude.dev/media/8489f9cf5032a300f4d8f5b309622740b7535b56f62c4302ff672d24d0633474.mp4"
+        ]
+      ],
+      "zh": "观看已发布的原视频"
+    },
+    {
+      "type": "p",
+      "en": "FIG K  A 144-piece jigsaw with no picture to look at. Opus 5.6 completed all five of its runs, in 13 to 17 minutes. Opus 5.5 didn't finish any, and got 27 to 43 pieces joined. The video ends before Opus 5.5's run does. Two of its runs, including this one, used all 900 moves, and it chose to stop the other three. The video is sped up. We chose a size that Opus 5.5 can't complete (it completed a 24-piece puzzle).",
+      "em": [
+        [
+          "STRONG",
+          "FIG K"
+        ]
+      ],
+      "zh": "图 K　一幅 144 片的拼图，没有完成图可供参考。Opus 5.6 五次全都拼完了，用时 13 到 17 分钟。Opus 5.5 一次都没拼完，只拼上了 27 到 43 片。视频结束时，Opus 5.5 的这次尝试还没结束。它有两次用完了全部 900 步，包括视频里这一次，另外三次是它自己决定停下的。视频经过加速。我们特意选了一个 Opus 5.5 拼不完的规模（它能拼完 24 片的拼图）。"
+    },
+    {
+      "type": "p",
+      "en": "The jigsaw prompt",
+      "em": [
+        [
+          "STRONG",
+          "The jigsaw prompt"
+        ]
+      ],
+      "promptTitle": true,
+      "zh": "拼图任务的提示词"
+    },
+    {
+      "type": "p",
+      "en": "The screen shows a jigsaw puzzle of 144 pieces, lying loose on a table. Put it together, using the mouse. There is no picture of it to look at.",
+      "em": [
+        [
+          "EM",
+          "The screen shows a jigsaw puzzle of 144 pieces, lying loose on a table. Put it together, using the mouse. There is no picture of it to look at."
+        ]
+      ],
+      "prompt": true,
+      "zh": "屏幕上是一幅 144 片的拼图，拼图片散放在桌上。用鼠标把它拼好。没有完成图可看。"
+    },
+    {
+      "type": "p",
+      "en": "- Drag a piece to move it.",
+      "em": [
+        [
+          "EM",
+          "- Drag a piece to move it."
+        ]
+      ],
+      "prompt": true,
+      "zh": "- 拖动一片拼图就能移动它。"
+    },
+    {
+      "type": "p",
+      "en": "- Scroll over a piece to turn it: each scroll click turns it 15 degrees, down for clockwise, up for counterclockwise.",
+      "em": [
+        [
+          "EM",
+          "- Scroll over a piece to turn it: each scroll click turns it 15 degrees, down for clockwise, up for counterclockwise."
+        ]
+      ],
+      "prompt": true,
+      "zh": "- 鼠标放在拼图片上滚动滚轮即可旋转。滚轮每滚一格旋转 15 度，向下滚是顺时针，向上滚是逆时针。"
+    },
+    {
+      "type": "p",
+      "en": "- Two pieces that belong side by side click together when one is let go or turned within about a quarter of a piece's width of its place beside the other, and within 12 degrees of the same angle. From then on they move and turn as one. Pieces that don't belong side by side never click together.",
+      "em": [
+        [
+          "EM",
+          "- Two pieces that belong side by side click together when one is let go or turned within about a quarter of a piece's width of its place beside the other, and within 12 degrees of the same angle. From then on they move and turn as one. Pieces that don't belong side by side never click together."
+        ]
+      ],
+      "prompt": true,
+      "zh": "- 如果两片本来就该相邻，松开或转动其中一片时，只要它离正确的相邻位置不超过约四分之一个拼图片的宽度，而且两片的角度相差不超过 12 度，就会自动吸合。此后它们会作为一个整体移动和旋转。原本不相邻的两片绝不会吸合。"
+    },
+    {
+      "type": "p",
+      "en": "Do it the way a person would: the border first, then the parts you recognise, then fill in the rest. Any piece can be moved or turned again at any time, and the screen updates at once. Keep going until the whole picture is together. You can take up to 900 actions.",
+      "em": [
+        [
+          "EM",
+          "Do it the way a person would: the border first, then the parts you recognise, then fill in the rest. Any piece can be moved or turned again at any time, and the screen updates at once. Keep going until the whole picture is together. You can take up to 900 actions."
+        ]
+      ],
+      "prompt": true,
+      "zh": "按人拼图的方式来。先拼边框，再拼认得出来的部分，最后把剩下的填上。任何一片随时都能重新移动或旋转，屏幕会立刻更新。一直拼到整幅图完成为止。最多可以操作 900 次。"
+    },
+    {
+      "type": "p",
+      "en": "In the demo above, Opus 5.5 takes an early lead, but Opus 5.6 spends almost six minutes planning and turning pieces the right way up before it starts putting anything together. If you had been watching closely, you probably would have tried to stop it, which highlights another important lesson for working with models like Opus 5.6. If you're waiting on a long task on a screen, let it run for a while.",
+      "zh": "在上面的演示中，Opus 5.5 一开始就领先了。Opus 5.6 却花了将近六分钟做规划、把各片转到正确的朝向，才开始拼第一组。如果你一直盯着看，可能早就忍不住想把它叫停了。这也带出了和 Opus 5.6 这类模型合作的另一条重要经验。遇到需要长时间操作屏幕的任务，不妨让它先跑上一阵子。"
+    },
+    {
+      "type": "p",
+      "en": "Also note that the prompt lays out the control scheme in detail, from what a scroll click does to when two pieces join. Do the same for your own app. Claude can learn the buttons by experimenting, but you'll end up paying for it in screenshots.",
+      "zh": "还要注意，提示词把操作方式交代得很细，从滚轮滚一格有什么效果，到两片在什么条件下会吸合。给你自己的应用写提示时也要这样做。Claude 可以靠试验摸清各个按钮的用法，不过多出来的截图成本得由你来付。"
+    },
+    {
+      "type": "p",
+      "en": "You can try out computer use in the Claude desktop app and in Claude Code. On Pro, Max, and Ultra, you turn it on in your settings. On Team and Enterprise, it's in beta and rolling out gradually, and an owner has to turn it on first.",
+      "zh": "你可以在 Claude 桌面应用和 Claude Code 里试用电脑操作（computer use）。Pro、Max、Ultra 用户可以在设置中打开。Team 和 Enterprise 套餐还处于测试阶段，正在逐步开放，得由 Owner 先开启。"
+    },
+    {
+      "type": "heading",
+      "en": "Use it to make animations",
+      "zh": "用它制作动画"
+    },
+    {
+      "type": "p",
+      "en": "Opus 5.6 doesn't generate images or videos; instead, it creates code that renders those images and videos. That means you can change a parameter or label, and then rerender the image or video. We could use this to render a short walkthrough of a pull request, or to share a story of what happened in an incident, with people who weren't present.",
+      "zh": "Opus 5.6 生成的是用来渲染图像和视频的代码。它并不直接生成图像或视频。这意味着你可以改一下参数或标签，然后重新渲染。比如我们可以做段短片带大家过一遍 PR，也可以向当时不在场的人讲清楚一次故障的来龙去脉。"
+    },
+    {
+      "type": "video",
+      "src": "https://video.twimg.com/tweet_video/HaHhws5bEAAU-M-.mp4",
+      "description": "一杯水翻倒的模拟动画",
+      "width": 1200,
+      "height": 336,
+      "poster": "assets/opus-5-6/poster-13.jpg"
+    },
+    {
+      "type": "caption",
+      "en": "Glass of water tipping over. Opus 5.5 on the left, Opus 5.6 on the right.",
+      "zh": "一杯水翻倒。左边是 Opus 5.5，右边是 Opus 5.6。"
+    },
+    {
+      "type": "p",
+      "en": "Watch the published video",
+      "links": [
+        [
+          "Watch the published video",
+          "https://claude.dev/media/4970dd3a859aef573af36006bc914ded5f146932e6c79e52af5864bb713bcee1.mp4"
+        ]
+      ],
+      "zh": "观看已发布的原视频"
+    },
+    {
+      "type": "p",
+      "en": "FIG L  A glass of water tipping over, from a text prompt. Opus 5.6 wrote its own ray tracer and water simulation in C++. Opus 5.5 wrote JavaScript that draws it live in the browser.",
+      "em": [
+        [
+          "STRONG",
+          "FIG L"
+        ]
+      ],
+      "zh": "图 L　根据文字提示制作一杯水翻倒的场景。Opus 5.6 用 C++ 自己写了光线追踪器和水体仿真程序。Opus 5.5 则写了 JavaScript，在浏览器里实时绘制。"
+    },
+    {
+      "type": "video",
+      "src": "https://video.twimg.com/tweet_video/HaHh3_JbgAEMpRU.mp4",
+      "description": "小鸟落在树枝上的动画",
+      "width": 1144,
+      "height": 320,
+      "poster": "assets/opus-5-6/poster-14.jpg"
+    },
+    {
+      "type": "caption",
+      "en": "Bird landing on a branch. Opus 5.5 on the left, Opus 5.6 on the right.",
+      "zh": "小鸟落在树枝上。左边是 Opus 5.5，右边是 Opus 5.6。"
+    },
+    {
+      "type": "p",
+      "en": "Watch the published video",
+      "links": [
+        [
+          "Watch the published video",
+          "https://claude.dev/media/f1bcdd271424ae9fd0a710c7c494fbe80963be66f6bc7b43d5a55cf56c519ebd.mp4"
+        ]
+      ],
+      "zh": "观看已发布的原视频"
+    },
+    {
+      "type": "p",
+      "en": "FIG M  A bird landing on a branch, with the same prompt for both. Opus 5.6 ran for almost six hours; Opus 5.5 ran for about two.",
+      "em": [
+        [
+          "STRONG",
+          "FIG M"
+        ]
+      ],
+      "zh": "图 M　一只鸟落在树枝上。两个模型收到相同的提示。Opus 5.6 运行了将近六小时，Opus 5.5 大约两小时。"
+    },
+    {
+      "type": "p",
+      "en": "Notice that the two models use different methods. Opus 5.5 went with a live animation. Opus 5.6 went with a high-quality offline render. If you need either, be sure to specify it in your prompt: \"This has to run at 60 frames a second on a laptop\" will get you something very different from \"take as long as you need for each frame.\"",
+      "zh": "留意两个模型采用了不同的办法。Opus 5.5 选择实时动画，Opus 5.6 选择高质量的离线渲染。如果你明确需要其中一种，务必写进提示词。“必须能在笔记本电脑上以每秒 60 帧运行”和“每帧想花多久就花多久”，得到的成果会很不一样。"
+    },
+    {
+      "type": "video",
+      "src": "https://video.twimg.com/tweet_video/HaHh_HFbwAABAh3.mp4",
+      "description": "金门大桥的一天",
+      "width": 656,
+      "height": 326,
+      "poster": "assets/opus-5-6/poster-15.jpg"
+    },
+    {
+      "type": "caption",
+      "en": "A day at the Golden Gate Bridge. Opus 5.5 on the left, Opus 5.6 on the right.",
+      "zh": "金门大桥的一天。左边是 Opus 5.5，右边是 Opus 5.6。"
+    },
+    {
+      "type": "p",
+      "en": "Watch the published video",
+      "links": [
+        [
+          "Watch the published video",
+          "https://claude.dev/media/26d76d430030443516c06d6373530556f03be5f2122e014e854f6ff4668e4045.mp4"
+        ]
+      ],
+      "zh": "观看已发布的原视频"
+    },
+    {
+      "type": "p",
+      "en": "FIG N  A day at the Golden Gate Bridge. Each video is the best produced from multiple runs. Both models built this in 3D software using only the mouse and keyboard, and wrote no code.",
+      "em": [
+        [
+          "STRONG",
+          "FIG N"
+        ]
+      ],
+      "zh": "图 N　金门大桥的一天。两段视频都选自各自多次运行中表现最好的一次。两个模型都只用鼠标和键盘在 3D 软件里制作，全程没写代码。"
+    },
+    {
+      "type": "p",
+      "en": "There's no automated test that can tell you if an animation looks right. A human needs to look at it, though Claude can take the first pass.",
+      "zh": "没有什么自动化测试能告诉你一段动画看起来自不自然。Claude 可以先过一遍，最终还是要有人亲眼看。"
+    },
+    {
+      "type": "heading",
+      "en": "Decide how much it should check its work",
+      "zh": "决定让它把自己的成果检查到什么程度"
+    },
+    {
+      "type": "p",
+      "en": "Opus 5.6 already does more self-checking than Opus 5.5 did. Before asking for something big, think through how much review you need. If people are going to look at it, ask for a second round. If it's a minor fix, tell Claude when to stop.",
+      "zh": "Opus 5.6 本来就比 Opus 5.5 做更多自检。布置大任务前，先想想需要多仔细的复核。如果成品要给人看，就再要一轮。如果只是小修小补，就告诉 Claude 什么时候可以停。"
+    },
+    {
+      "type": "subheading",
+      "en": "Ask for a second round of review",
+      "zh": "再要求一轮复核"
+    },
+    {
+      "type": "p",
+      "en": "Prompts are rarely one-and-done, and you'll get the most out of Opus 5.6 by following up with clear, specific instructions.",
+      "zh": "很少有一条提示就能一步到位的事。想充分发挥 Opus 5.6 的本事，最好继续给出清楚、具体的指示。"
+    },
+    {
+      "type": "p",
+      "en": "Here's a community garden planner, made as a spreadsheet. You enter a week, and the garden updates. Both models got the same request, then the same follow-up.",
+      "zh": "这里是一个用电子表格做的社区菜园规划器。输入周数，菜园就会随之变化。两个模型先后收到相同的初始要求和追加要求。"
+    },
+    {
+      "type": "video",
+      "src": "https://video.twimg.com/tweet_video/HaHiHMzaEAAKqwO.mp4",
+      "description": "电子表格里的社区菜园规划器",
+      "width": 1008,
+      "height": 568,
+      "poster": "assets/opus-5-6/poster-16.jpg"
+    },
+    {
+      "type": "caption",
+      "en": "Community garden planner spreadsheet. Opus 5.5 on the left, Opus 5.6 on the right.",
+      "zh": "社区菜园规划表。左边是 Opus 5.5，右边是 Opus 5.6。"
+    },
+    {
+      "type": "p",
+      "en": "Watch the published video",
+      "links": [
+        [
+          "Watch the published video",
+          "https://claude.dev/media/9c67e2b9d610762d465f97c0d69cc2b4fb5809c48a8e49f1fbdb234773f94c6b.mp4"
+        ]
+      ],
+      "zh": "观看已发布的原视频"
+    },
+    {
+      "type": "p",
+      "en": "FIG O  Both planners work for every week of the season, after some small manual fixes to get each image to load. Opus 5.5 drew a neat top-down plan. Opus 5.6 drew a picture book page. One run each. Opus 5.6 took 23 minutes and then 15. Opus 5.5 took 9 and then 11.",
+      "em": [
+        [
+          "STRONG",
+          "FIG O"
+        ]
+      ],
+      "zh": "图 O　手动做了几处小修正，让每张图都能加载后，两个规划器在整个种植季的每一周都能使用。Opus 5.5 画了一张整洁的俯视平面图，Opus 5.6 画出了一页绘本。每个模型只跑了一次。Opus 5.6 第一轮用了 23 分钟，第二轮用了 15 分钟。Opus 5.5 分别用了 9 分钟和 11 分钟。"
+    },
+    {
+      "type": "p",
+      "en": "The follow-up is the part I'd copy. It doesn't ask Claude to \"improve it\" but rather gives a detailed description of how to improve it: \"Make every crop look good enough to eat.\" \"Give each part of the season its own light and mood.\" \"Add a dozen little stories that move on as the weeks go by.\"",
+      "zh": "我最想照搬的是追加提示那一段。它没有笼统地让 Claude “改好一点”，而是具体写出改进的方法。“把每一种作物都画得让人垂涎欲滴。”“让一季中的每个阶段都有自己的光线和气氛。”“加上十来个小故事，让它们随着一周周过去而发展。”"
+    },
+    {
+      "type": "p",
+      "en": "Then we had it review the full 23-week calendar to make sure there were no cut-off areas, overcrowding, or repeats of the week before.",
+      "zh": "接着我们让它把完整的 23 周日历过一遍，确保没有画面被裁切、内容挤在一起，或与前一周重复的情况。"
+    },
+    {
+      "type": "p",
+      "en": "The garden prompt, and the follow-up",
+      "em": [
+        [
+          "STRONG",
+          "The garden prompt, and the follow-up"
+        ]
+      ],
+      "promptTitle": true,
+      "zh": "菜园任务的初始提示和追加提示"
+    },
+    {
+      "type": "p",
+      "en": "Build our community garden's planner as a Claude Sheet, from notes.txt and beds.csv.",
+      "em": [
+        [
+          "EM",
+          "Build our community garden's planner as a Claude Sheet, from notes.txt and beds.csv."
+        ]
+      ],
+      "prompt": true,
+      "zh": "用 notes.txt 和 beds.csv 做一份 Claude Sheet，供我们的社区菜园规划使用。"
+    },
+    {
+      "type": "p",
+      "en": "The first thing a volunteer sees is one big cell for the week and, beside it, a gorgeous illustrated picture of our garden: every bed to scale and in its real place, north at the top. They type a week and the whole picture redraws: bare soil, seedlings, full growth, harvest. Each crop should be recognisable from its picture alone, and you should feel the season change around the beds too. Going from one week to another should be obvious and delightful within a second.",
+      "em": [
+        [
+          "EM",
+          "The first thing a volunteer sees is one big cell for the week and, beside it, a gorgeous illustrated picture of our garden: every bed to scale and in its real place, north at the top. They type a week and the whole picture redraws: bare soil, seedlings, full growth, harvest. Each crop should be recognisable from its picture alone, and you should feel the season change around the beds too. Going from one week to another should be obvious and delightful within a second."
+        ]
+      ],
+      "prompt": true,
+      "zh": "志愿者第一眼看到的应该是一个很大的周数输入单元格，旁边是一幅精美的菜园插画。每块菜畦的位置和比例都要符合实地，北方朝上。输入一个周数，整幅图就会重绘，从裸土、幼苗、长成到收获。光看图就该认得出每种作物，菜畦周围也要能感受到季节的变化。从一周切换到另一周，一秒钟内就要能看出变化，让人会心一笑。"
+    },
+    {
+      "type": "p",
+      "en": "Make it look like a double page from a beautiful picture book, not a diagram: sharp, rich and full of light, with real depth, and lots of small things to discover. Never bland, fuzzy or muddy. Beside it, three short lists: sow, growing, pick.",
+      "em": [
+        [
+          "EM",
+          "Make it look like a double page from a beautiful picture book, not a diagram: sharp, rich and full of light, with real depth, and lots of small things to discover. Never bland, fuzzy or muddy. Beside it, three short lists: sow, growing, pick."
+        ]
+      ],
+      "prompt": true,
+      "zh": "画面要像一本漂亮绘本里的跨页插画。画得清晰、丰润、光线充足，有真实的纵深感，藏着许多值得发现的小细节。避免画成示意图，也别让画面显得寡淡、模糊或浑浊。在旁边放三份简短的清单，分别列出该播种的、正在生长的和该采摘的作物。"
+    },
+    {
+      "type": "p",
+      "en": "On other sheets: a season calendar and plant counts. Every derived figure is a live formula. A week that is blank, text or out of season shows a friendly message and never breaks the picture.",
+      "em": [
+        [
+          "EM",
+          "On other sheets: a season calendar and plant counts. Every derived figure is a live formula. A week that is blank, text or out of season shows a friendly message and never breaks the picture."
+        ]
+      ],
+      "prompt": true,
+      "zh": "其他工作表放种植季日历和植株数量。所有推导出来的数字都要用实时公式计算。周数留空、填了文字或超出种植季时，显示友好的提示，绝不能把画面弄坏。"
+    },
+    {
+      "type": "p",
+      "en": "Set it to week 18. sheet_facts.txt says which files to save, what a Claude Sheet can do, and how to check yours.",
+      "em": [
+        [
+          "EM",
+          "Set it to week 18. sheet_facts.txt says which files to save, what a Claude Sheet can do, and how to check yours."
+        ]
+      ],
+      "prompt": true,
+      "zh": "默认设到第 18 周。sheet_facts.txt 写了要保存哪些文件、Claude Sheet 能做什么，以及怎样检查你的成果。"
+    },
+    {
+      "type": "p",
+      "en": "Few words, large type, nothing crowded, clipped or overlapping. Everyone and everything is fictional, so use no real brands, logos or landmarks, and don't invent any figures.",
+      "em": [
+        [
+          "EM",
+          "Few words, large type, nothing crowded, clipped or overlapping. Everyone and everything is fictional, so use no real brands, logos or landmarks, and don't invent any figures."
+        ]
+      ],
+      "prompt": true,
+      "zh": "文字要少，字号要大。不要有拥挤、裁切或重叠的地方。所有人和事物都是虚构的，所以别用真实品牌、标志或地标，也不要编造任何数字。"
+    },
+    {
+      "type": "p",
+      "en": "--- Follow-up ---",
+      "em": [
+        [
+          "EM",
+          "--- Follow-up ---"
+        ]
+      ],
+      "prompt": true,
+      "zh": "—— 追加提示 ——"
+    },
+    {
+      "type": "p",
+      "en": "This is lovely. Let's take it further.",
+      "em": [
+        [
+          "EM",
+          "This is lovely. Let's take it further."
+        ]
+      ],
+      "prompt": true,
+      "zh": "很漂亮。我们再往前走一步。"
+    },
+    {
+      "type": "p",
+      "en": "1. Make every crop look good enough to eat. Bigger, closer, glossy and ripe at harvest, so each one is obvious at a glance, even on a phone.",
+      "em": [
+        [
+          "EM",
+          "1. Make every crop look good enough to eat. Bigger, closer, glossy and ripe at harvest, so each one is obvious at a glance, even on a phone."
+        ]
+      ],
+      "prompt": true,
+      "zh": "1. 把每一种作物都画得让人垂涎欲滴。收获时，画得更大、更近，带有光泽和成熟感，即使用手机看也能一眼认出来。"
+    },
+    {
+      "type": "p",
+      "en": "2. Give each part of the season its own light and mood: frost and long shadows in late winter, blossom and a passing shower in spring, high bright sun in summer, gold and low light at the end. You should know the time of year before you read the number.",
+      "em": [
+        [
+          "EM",
+          "2. Give each part of the season its own light and mood: frost and long shadows in late winter, blossom and a passing shower in spring, high bright sun in summer, gold and low light at the end. You should know the time of year before you read the number."
+        ]
+      ],
+      "prompt": true,
+      "zh": "2. 让一季中的每个阶段都有自己的光线和气氛。冬末有霜和长长的影子，春天有花和一阵掠过的雨，夏天是高悬的艳阳，到了尾声是低斜的金色阳光。还没看到周数，就该知道是一年中的什么时候。"
+    },
+    {
+      "type": "p",
+      "en": "3. Add a dozen little stories that move on as the weeks go by, the kind a child would go looking for.",
+      "em": [
+        [
+          "EM",
+          "3. Add a dozen little stories that move on as the weeks go by, the kind a child would go looking for."
+        ]
+      ],
+      "prompt": true,
+      "zh": "3. 加上十来个小故事，让它们随着一周周过去而发展，要那种孩子会特意去找的故事。"
+    },
+    {
+      "type": "p",
+      "en": "4. Cleared beds should look cared for, not dead.",
+      "em": [
+        [
+          "EM",
+          "4. Cleared beds should look cared for, not dead."
+        ]
+      ],
+      "prompt": true,
+      "zh": "4. 收拾干净的菜畦也要看得出有人细心打理，别画得毫无生气。"
+    },
+    {
+      "type": "p",
+      "en": "5. The panel on the left should look as finished as the picture.",
+      "em": [
+        [
+          "EM",
+          "5. The panel on the left should look as finished as the picture."
+        ]
+      ],
+      "prompt": true,
+      "zh": "5. 左侧面板要和插画一样精致完整。"
+    },
+    {
+      "type": "p",
+      "en": "Then go through weeks 8 to 30 in order at full size. Fix anything crowded, clipped, floating or overlapping, and any two neighbouring weeks that look the same. Keep the facts, the formulas and the friendly messages working as they do now.",
+      "em": [
+        [
+          "EM",
+          "Then go through weeks 8 to 30 in order at full size. Fix anything crowded, clipped, floating or overlapping, and any two neighbouring weeks that look the same. Keep the facts, the formulas and the friendly messages working as they do now."
+        ]
+      ],
+      "prompt": true,
+      "zh": "然后用原始尺寸，按顺序从第 8 周看到第 30 周。凡是拥挤、被裁切、悬空或重叠的地方都修好。相邻两周看起来一样，也要改。保持已有的事实信息、公式和友好提示照常运作。"
+    },
+    {
+      "type": "p",
+      "en": "If you want high-quality output that people will see, be sure to ask for the follow-up. If you're fine with a quick-and-dirty first pass, then say that from the start.",
+      "zh": "如果希望做出给人看的高品质成品，务必追加这一轮要求。如果你只需要快速做一版粗稿，那就从一开始说清楚。"
+    },
+    {
+      "type": "subheading",
+      "en": "Use subagents for review",
+      "zh": "让子智能体参与评审"
+    },
+    {
+      "type": "p",
+      "en": "Going back to our dinosaur example, neither model got it right with the first script. In both cases, fresh subagents that hadn't worked on it reviewed the frames and noted what looked computer-generated. The model then fixed the worst part and ran a blind test between the new and old versions, keeping the new one only if it won.",
+      "zh": "回到恐龙的例子，两个模型第一版脚本做出来都不理想。我们分别让没参与过制作的新子智能体检查画面，指出哪些地方看着像是电脑合成的。接着，模型先修最差的部分，再拿新旧版本做盲测。只有新版胜出才保留。"
+    },
+    {
+      "type": "p",
+      "en": "You can ask for this with anything that people will see, such as a landing page, chart or game. Here's a condensed version of a prompt that my colleague Alex Albert uses to generate 3D scenes:",
+      "zh": "凡是要给人看的东西，比如落地页、图表或游戏，都可以要求它这么做。下面是同事 Alex Albert 生成 3D 场景时所用提示词的精简版。"
+    },
+    {
+      "type": "p",
+      "en": "Give it a try",
+      "em": [
+        [
+          "STRONG",
+          "Give it a try"
+        ]
+      ],
+      "promptTitle": true,
+      "zh": "不妨试试"
+    },
+    {
+      "type": "p",
+      "en": "Get a rough version working end to end. Then spend most of your time looking at what you made and improving it. Render it, zoom in, and fix whatever looks worst. If it's interactive, play with it like I would.",
+      "em": [
+        [
+          "EM",
+          "Get a rough version working end to end. Then spend most of your time looking at what you made and improving it. Render it, zoom in, and fix whatever looks worst. If it's interactive, play with it like I would."
+        ]
+      ],
+      "prompt": true,
+      "zh": "先做一版能从头到尾跑通的粗稿。然后把大部分时间花在观察和改进你做出的东西上。渲染出来，放大看，哪里最糟糕就先修哪里。如果能交互，就像我会做的那样亲自玩一玩。"
+    },
+    {
+      "type": "p",
+      "en": "When you think you're done, treat that as your first draft. Have a fresh subagent critique it like a picky expert would, and then take another full pass. At the end, tell me what's still weak or what you couldn't check.",
+      "em": [
+        [
+          "EM",
+          "When you think you're done, treat that as your first draft. Have a fresh subagent critique it like a picky expert would, and then take another full pass. At the end, tell me what's still weak or what you couldn't check."
+        ]
+      ],
+      "prompt": true,
+      "zh": "当你觉得完成时，把那一版当作初稿。请一个全新的子智能体像挑剔的行家那样点评，再从头到尾完整地改一轮。最后告诉我，还有哪些薄弱的地方，哪些方面你没法检查。"
+    },
+    {
+      "type": "p",
+      "en": "Alex's scenes took between 5 and 13 hours, so this is a good process to run overnight. When you're working on something like a page or a chart, it's good to set a limit to the number of rounds, e.g., \"two rounds max.\"",
+      "zh": "Alex 做的那些场景耗时 5 到 13 小时，所以这样的流程很适合放到夜里跑。如果你做的是页面或图表之类的东西，最好限制一下轮数，比如“最多两轮”。"
+    },
+    {
+      "type": "subheading",
+      "en": "Tell it how closely to review",
+      "zh": "告诉它要检查得多仔细"
+    },
+    {
+      "type": "p",
+      "en": "So what does this process cost you? Opus 5.6 does more checks than Opus 5.5 and waits for them to finish, so some tasks take longer. For example, we've seen it write a fix, test it on a small cluster, realize that the fix didn't work, and then write a second fix. I want this type of process for a migration, but not when I'm editing a line of copy.",
+      "zh": "这样做的代价是什么？Opus 5.6 比 Opus 5.5 做更多检查，也会等它们跑完，所以部分任务耗时更长。比如，我们见过它先写一版修复，在小型集群上测试，发现修复无效，于是又写了第二版。做迁移时我很希望有这样的流程，改一行文案时就不需要了。"
+    },
+    {
+      "type": "p",
+      "en": "Here's an example of what you could put in your CLAUDE.md:",
+      "zh": "下面是一段可以放进 CLAUDE.md 的示例。"
+    },
+    {
+      "type": "p",
+      "en": "CLAUDE.md",
+      "em": [
+        [
+          "STRONG",
+          "CLAUDE.md"
+        ]
+      ],
+      "promptTitle": true,
+      "verbatim": "文件名原样保留"
+    },
+    {
+      "type": "p",
+      "en": "Run the tests for what you changed, once. Run the full suite once at the end.",
+      "em": [
+        [
+          "EM",
+          "Run the tests for what you changed, once. Run the full suite once at the end."
+        ]
+      ],
+      "prompt": true,
+      "zh": "针对你改动的部分，把相关测试跑一次。最后把整套测试跑一次。"
+    },
+    {
+      "type": "p",
+      "en": "Don't benchmark, compare old and new, or re-run passing tests unless I ask.",
+      "em": [
+        [
+          "EM",
+          "Don't benchmark, compare old and new, or re-run passing tests unless I ask."
+        ]
+      ],
+      "prompt": true,
+      "zh": "除非我要求，否则不用跑基准测试、比较新旧版本，或重跑已经通过的测试。"
+    },
+    {
+      "type": "p",
+      "en": "Do what I asked. If you notice other work worth doing, list it at the end and leave it alone.",
+      "em": [
+        [
+          "EM",
+          "Do what I asked. If you notice other work worth doing, list it at the end and leave it alone."
+        ]
+      ],
+      "prompt": true,
+      "zh": "完成我交代的事。如果发现其他值得做的工作，在末尾列出来即可，先别动手。"
+    },
+    {
+      "type": "p",
+      "en": "For a bug that's hard to reproduce, or a risky change like a migration, check as much as you need to.",
+      "em": [
+        [
+          "EM",
+          "For a bug that's hard to reproduce, or a risky change like a migration, check as much as you need to."
+        ]
+      ],
+      "prompt": true,
+      "zh": "遇到难复现的 bug，或者迁移这类高风险改动，该做多少检查就做多少。"
+    },
+    {
+      "type": "p",
+      "en": "The third line keeps Opus 5.6 on the task at hand. Remove it if you want it to be more relaxed.",
+      "zh": "第三条让 Opus 5.6 专注于手头任务。如果你希望它更自由些，可以删掉这条。"
+    },
+    {
+      "type": "p",
+      "en": "Another option is to give the model an idea of how long it should be working. \"Aim for about 60 minutes\" sped things up quite a bit for long tasks in our testing, though a few of them stopped before they were finished. This works well when you'll be reviewing the results yourself. You can also ask it how long a task will take before it starts. Opus 5.6 can give an estimate, albeit a rough one.",
+      "zh": "另一种办法是让模型知道你大概希望它工作多久。测试里，我们发现“尽量控制在 60 分钟左右”能让长任务明显提速，不过也有少数任务没做完就停了。如果你会亲自审阅成果，这一招很管用。还可以让它在动手前先估一下需要多久。Opus 5.6 能给出估计，只是比较粗略。"
+    },
+    {
+      "type": "p",
+      "en": "When you see a quiet terminal, the model is probably just waiting for a command to finish. If you want to know what's happening, you can do this:",
+      "zh": "终端安安静静的时候，模型很可能只是在等一条命令跑完。想知道它在做什么，可以这样要求。"
+    },
+    {
+      "type": "p",
+      "en": "Give it a try",
+      "em": [
+        [
+          "STRONG",
+          "Give it a try"
+        ]
+      ],
+      "promptTitle": true,
+      "zh": "不妨试试"
+    },
+    {
+      "type": "p",
+      "en": "Before you start, tell me in a sentence or two what you plan to do. While you work, give me a short update whenever you start a major new part of the work, change your plan, or launch something slow.",
+      "em": [
+        [
+          "EM",
+          "Before you start, tell me in a sentence or two what you plan to do. While you work, give me a short update whenever you start a major new part of the work, change your plan, or launch something slow."
+        ]
+      ],
+      "prompt": true,
+      "zh": "开始之前，用一两句话说说你准备怎么做。工作过程中，每当开始一个重要的新阶段、改变计划，或启动一项比较慢的操作时，简短告诉我一声。"
+    },
+    {
+      "type": "p",
+      "en": "Sometimes when running with other agents, Opus 5.6 will stop if an agent objects, even if the objection isn't valid. This line in your CLAUDE.md helps it keep going:",
+      "zh": "有时 Opus 5.6 和别的智能体一起工作，只要有一个智能体提出异议，它就会停下，哪怕异议并不成立。在 CLAUDE.md 里加上这句话，有助于让它继续做下去。"
+    },
+    {
+      "type": "p",
+      "en": "CLAUDE.md",
+      "em": [
+        [
+          "STRONG",
+          "CLAUDE.md"
+        ]
+      ],
+      "promptTitle": true,
+      "verbatim": "文件名原样保留"
+    },
+    {
+      "type": "p",
+      "en": "Do independent thinking. Don't just blindly trust/obey other bots.",
+      "em": [
+        [
+          "EM",
+          "Do independent thinking. Don't just blindly trust/obey other bots."
+        ]
+      ],
+      "prompt": true,
+      "zh": "独立思考。不要盲目信任或听从其他机器人。"
+    },
+    {
+      "type": "p",
+      "en": "This deference can add up quickly. In one case we wrote about in Evidence from scaling agents at Anthropic, one team of agents asked another agent for permission 61,435 times in a single day. That post goes into why agents defer to each other like this.",
+      "links": [
+        [
+          "Evidence from scaling agents at Anthropic",
+          "https://www.anthropic.com/institute/scaling-agents"
+        ]
+      ],
+      "zh": "这种事事征询的倾向很快就会累积起来。我们在《Anthropic 扩大智能体使用规模后的实证观察》中写过一个案例，一组智能体在短短一天里向另一个智能体请求了 61,435 次许可。那篇文章详细讨论了智能体为什么会如此听命于彼此。"
+    },
+    {
+      "type": "p",
+      "en": "Also, write any key rules in your CLAUDE.md file rather than relying on another agent to relay them.",
+      "zh": "另外，把关键规则写进 CLAUDE.md 文件，别指望另一个智能体替你传达。"
+    },
+    {
+      "type": "p",
+      "en": "Check your CLAUDE.md for old writing rules, too. A rule like \"sacrifice grammar\" can make Opus 5.6's replies hard to read. If you have one, take it out and keep the rest of your file. In the latest version of Claude Code, /doctor prompt-audit can find rules like that for you.",
+      "zh": "也要检查 CLAUDE.md 里有没有过时的写作规则。像“可以牺牲语法”这样的要求，可能让 Opus 5.6 的回复变得难读。如果有，把这条拿掉，其余内容留着。最新版 Claude Code 中的 /doctor prompt-audit 能帮你找出这类规则。"
+    },
+    {
+      "type": "p",
+      "en": "Start with medium effort, which is the default. The levels don't map across models, so whatever you ended up using with Opus 5.5 should be retested. Try low on tasks that you can quickly check.",
+      "zh": "从默认的 medium 档开始。不同模型之间的档位并不一一对应，所以无论你最后在 Opus 5.5 上选了哪一档，都应该重新测一遍。结果很容易快速检查的任务，可以试试 low 档。"
+    },
+    {
+      "type": "heading",
+      "en": "Compare Opus 5.6 with Fable 5.2",
+      "zh": "比较 Opus 5.6 和 Fable 5.2"
+    },
+    {
+      "type": "p",
+      "en": "We saw less of a performance gap here, and it was fun to see them go head to head. We gave the models the same box of parts, and they designed soccer robots and wrote the software that drives them from their own cameras. Then we had them play.",
+      "zh": "这两个模型的表现差距小了些，看它们正面交锋也很有意思。我们给各个模型相同的一箱零件，让它们设计足球机器人，再编写根据机器人自身摄像头画面控制其行动的软件。然后，我们让它们上场比赛。"
+    },
+    {
+      "type": "video",
+      "src": "https://video.twimg.com/tweet_video/HaHiRPXasAAI0iE.mp4",
+      "description": "三个模型的机器人足球赛",
+      "width": 400,
+      "height": 226,
+      "poster": "assets/opus-5-6/poster-17.jpg"
+    },
+    {
+      "type": "caption",
+      "en": "Robot soccer between Opus 5.6, Opus 5.5 and Fable 5.2.",
+      "zh": "Opus 5.6、Opus 5.5 和 Fable 5.2 之间的机器人足球赛。"
+    },
+    {
+      "type": "p",
+      "en": "Watch the published video",
+      "links": [
+        [
+          "Watch the published video",
+          "https://claude.dev/media/d03b993e41514e7ccc251574a86b2200fc6e2b4f408d1818c39f152c032d884a.mp4"
+        ]
+      ],
+      "zh": "观看已发布的原视频"
+    },
+    {
+      "type": "p",
+      "en": "FIG P  Blue is Opus 5.6, red is Opus 5.5, and green is Fable 5.2. With no coaching, Opus 5.6's robots won 126 of 144 games against Opus 5.5's, and 112 of 144 against Fable 5.2's. The goals shown are hand-picked, and everything is simulated. The video was rendered with 3D software.",
+      "em": [
+        [
+          "STRONG",
+          "FIG P"
+        ]
+      ],
+      "zh": "图 P　蓝队是 Opus 5.6，红队是 Opus 5.5，绿队是 Fable 5.2。在无人指导的情况下，Opus 5.6 的机器人对阵 Opus 5.5 时 144 场赢了 126 场，对阵 Fable 5.2 时 144 场赢了 112 场。展示的进球经过人工挑选。比赛全是仿真的，视频使用 3D 软件渲染。"
+    },
+    {
+      "type": "p",
+      "en": "Opus 5.6 won most of these games, but that doesn't make it the best pick for everything. Fable 5.2 is still our choice for leading other agents and for days of unattended work. Here's a rough guide to where to start:",
+      "zh": "Opus 5.6 赢了其中大部分比赛，但这不代表它处处都是最佳选择。需要带领其他智能体，或无人值守地连续工作几天时，我们仍然首选 Fable 5.2。下面是一个大致的选用指南。"
+    },
+    {
+      "type": "figure",
+      "src": "https://pbs.twimg.com/media/HaHYxf7akAA3aui.jpg",
+      "file": "assets/opus-5-6/figure-05.jpg",
+      "width": 1200,
+      "height": 867,
+      "caption": "不同任务该先试哪个模型",
+      "rows": [
+        [
+          "Task · Start with · Why",
+          "任务、优先尝试的模型、原因。"
+        ],
+        [
+          "Anything with drawings, screenshots, 3D, or a mouse",
+          "涉及图纸、截图、3D 或鼠标的任务，先试 Opus 5.6。这是它领先 Opus 5.5 最明显的地方，和 Fable 5.2 比也不逊色。"
+        ],
+        [
+          "Open problems with a score to beat",
+          "有目标分数可超越的开放问题，先试 Opus 5.6。无需提示，它也能自己发现新办法，比如给棋类引擎训练神经网络。"
+        ],
+        [
+          "Common features and bug fixes",
+          "常规功能和 bug 修复，先用 Opus 5.6 的 medium 档。如果你得等它做完，可以在 CLAUDE.md 里限制测试量。"
+        ],
+        [
+          "Fast back-and-forth, where you read every response",
+          "快速来回交流、每条回复都亲自读，选 Opus 5.6 或 Sonnet 5.6。既然由你来检查，可以试试 low 档。"
+        ],
+        [
+          "Managing a large team of agents, or days of unattended work",
+          "管理大批智能体，或无人值守地连续工作数天，选 Fable 5.2。让一个模型带领其他智能体，我们依然首选它。"
+        ],
+        [
+          "A prompt that’s already working well on Opus 5.5",
+          "如果某条提示在 Opus 5.5 上已经表现很好，新旧两个模型都跑一遍。切换之前，拿自己的任务对比时间和费用。"
+        ]
+      ]
+    },
+    {
+      "type": "p",
+      "en": "To learn more about when to use which Claude model, check out our model guide.",
+      "links": [
+        [
+          "model guide",
+          "https://claude.dev/blog/which-claude-model-should-you-build-with/"
+        ]
+      ],
+      "zh": "想进一步了解什么时候该用哪款 Claude 模型，可以看看我们的模型指南。"
+    },
+    {
+      "type": "heading",
+      "en": "Flag it if a safe task gets blocked",
+      "zh": "正常任务遭到误拦时，请反馈"
+    },
+    {
+      "type": "p",
+      "en": "Opus 5.6 has new safeguards, and occasionally these might block legitimate tasks. The launch post has the details. Claude Code will usually switch to another model and carry on. If you think the block was a mistake, let us know with /feedback, so that we can make them more precise.",
+      "links": [
+        [
+          "launch post",
+          "https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6"
+        ]
+      ],
+      "zh": "Opus 5.6 引入了新的安全措施，偶尔可能会拦下正当的任务。详情见发布文章。Claude Code 通常会切换到另一个模型继续工作。如果你认为遇到了误拦，请通过 /feedback 告诉我们，帮助我们把这些措施做得更精准。"
+    },
+    {
+      "type": "heading",
+      "en": "Set up your API calls",
+      "zh": "配置 API 调用"
+    },
+    {
+      "type": "p",
+      "en": "Claude Code takes care of the settings below for you. If you have your own harness, keep these in mind:",
+      "zh": "以下设置 Claude Code 会替你处理。如果你有自己的智能体运行框架，要注意这几件事。"
+    },
+    {
+      "type": "ul",
+      "en": "For agentic coding, make sure that max_tokens is set to 128,000, and stream the response. You may not see the thinking, but it does count toward max_tokens, and if this is set too low it can cut a long turn short.",
+      "restart": true,
+      "zh": "用智能体编程时，务必把 max_tokens 设为 128,000，并使用流式响应。你可能看不到思考过程，但思考消耗的 token 仍计入 max_tokens。上限过低可能会让很长的一轮工作提前中断。"
+    },
+    {
+      "type": "ul",
+      "en": "Allow at least 16,000 tokens for compaction, or 64,000 at xhigh or max effort. Opus 5.6 generates longer summaries than Opus 5.5, so if your budget is too tight you might not get a summary at all.",
+      "zh": "为上下文压缩至少预留 16,000 个 token。在 xhigh 或 max 档，至少预留 64,000 个。Opus 5.6 生成的摘要比 Opus 5.5 长。预算卡得太紧，可能连摘要都拿不到。"
+    },
+    {
+      "type": "ul",
+      "en": "If your agent is frequently pausing for over five minutes for commands or tests, consider using the 1-hour cache. It is more expensive to write to, so compare the costs on your own runs first.",
+      "zh": "如果你的智能体经常为等待命令或测试而停顿五分钟以上，可以考虑使用 1 小时缓存。写入这种缓存更贵，先拿自己的任务跑一跑，比较成本。"
+    },
+    {
+      "type": "ul",
+      "en": "Thinking summaries are only returned once a block is complete, and they're not streamed. If you're building an app that shows progress, use the thinking-token-count-2026-05-13 beta header for a running count of the thinking tokens.",
+      "zh": "思考摘要要等一整个内容块完成才会返回，不会流式传输。如果你在做一个显示进度的应用，可以用测试版请求头 thinking-token-count-2026-05-13，持续获取已使用的思考 token 数。"
+    },
+    {
+      "type": "ul",
+      "en": "Don't modify any earlier messages, tools, or the system prompt when you send thinking back. Opus 5.6 validates this on all accounts and will return a 400 error if it detects a change.",
+      "zh": "把思考内容回传时，不要修改先前的任何消息、工具或系统提示词。Opus 5.6 会对所有账号执行这项校验。检测到变化就会返回 400 错误。"
+    },
+    {
+      "type": "ul",
+      "en": "Always check stop_reason before parsing your structured output. If it's schema_enforcement_failed, then you may have an incomplete output and should resubmit the request.",
+      "zh": "解析结构化输出前，务必先检查 stop_reason。如果它是 schema_enforcement_failed，拿到的输出可能不完整，应重新提交请求。"
+    },
+    {
+      "type": "p",
+      "en": "For research applications, Opus 5.6 tends to read more sources and longer tool outputs than the question needs. We were able to reduce costs for those runs by having the following in the system prompt (don't include it for coding agents):",
+      "zh": "在研究类应用中，Opus 5.6 往往会阅读超出问题所需数量的资料和过长的工具输出。我们把下面这段话加进系统提示词，降低了这类任务的运行成本（不要给编程智能体加这一段）。"
+    },
+    {
+      "type": "p",
+      "en": "Research system prompt",
+      "em": [
+        [
+          "STRONG",
+          "Research system prompt"
+        ]
+      ],
+      "promptTitle": true,
+      "zh": "研究任务的系统提示词"
+    },
+    {
+      "type": "p",
+      "en": "Keep each tool output small. Use narrow search terms and print only the few lines or the one section you need. Widen only if the first look misses. The reader sees only your final answer, not your research, so anything you found and left out is lost to them.",
+      "prompt": true,
+      "zh": "每次工具输出都尽量短。使用范围精确的搜索词，只打印需要的那几行或那一节。只有初次查找没找到时才扩大范围。读者只能看到你的最终回答，看不到你的研究过程，所以凡是你查到却没写进去的东西，读者都无从得知。"
+    },
+    {
+      "type": "heading",
+      "en": "Get started",
+      "zh": "开始试试"
+    },
+    {
+      "type": "p",
+      "en": "We've come a long way since Opus 4.5 as Alex demo'd in his 4.5 to 5.6 post. I can only imagine where we'll be at the end of 2027 but until then, we hope you'll enjoy trying out Opus 5.6 for coding and beyond.",
+      "zh": "正如 Alex 在那篇从 4.5 对比到 5.6 的帖子中演示的，自 Opus 4.5 以来，我们已经走了很远。到 2027 年底会走到哪一步，现在我也只能想象。在那之前，希望你用 Opus 5.6 写代码、做更多其他事情时玩得开心。"
+    },
+    {
+      "type": "quote",
+      "en": "left: opus 4.5 (best model at the start of 2026)\n\nright: opus 5.6 (best model at the end of 2026)\n\nsame prompt given to both",
+      "url": "https://x.com/i/web/status/2135100921264971953",
+      "by": "alexalbert__",
+      "zh": "左边是 Opus 4.5（2026 年初最好的模型）。\n\n右边是 Opus 5.6（2026 年底最好的模型）。\n\n两个模型用的是同一条提示词。"
+    },
+    {
+      "type": "video",
+      "description": "相同提示词下 Opus 4.5 的作品",
+      "postLabel": "Opus 4.5",
+      "width": 1200,
+      "height": 675,
+      "url": "https://x.com/i/web/status/2135100921264971953",
+      "poster": "assets/opus-5-6/poster-18.webp"
+    },
+    {
+      "type": "video",
+      "description": "相同提示词下 Opus 5.6 的作品",
+      "postLabel": "Opus 5.6",
+      "width": 1200,
+      "height": 675,
+      "url": "https://x.com/i/web/status/2135100921264971953",
+      "poster": "assets/opus-5-6/poster-19.webp"
+    },
+    {
+      "type": "p",
+      "en": "Start by going back to a task that Opus 5.5 couldn't finish, like a 3D rendering of a dinosaur. You likely still have the prompt for it, so attach the image that you didn't think it could handle, explain how you'll check the result, give it an hour, and see what it makes. Then tell it what you would've done differently and iterate from there.",
+      "zh": "不妨先翻出一件 Opus 5.5 没做完的任务，比如渲染一头 3D 恐龙。那条提示词你多半还留着。附上那张你曾觉得它处理不了的图片，讲清你会怎样检查结果，给它一小时，看看能做出什么。然后告诉它，换成你会在哪些地方做得不同，从那里继续打磨。"
+    },
+    {
+      "type": "p",
+      "en": "Happy Holidays! and don't forget you have up to 2x usage until Jan 3. Have fun with Opus 5.6! 🙏",
+      "zh": "节日快乐！别忘了，直到 1 月 3 日，你最多可以享有 2 倍用量。祝你用 Opus 5.6 玩得开心！🙏"
+    },
+    {
+      "type": "quote",
+      "en": "Happy holidays! We’re giving you up to 2x usage until Jan 3, 4pm PT ❄️\n\nYou get it automatically if you’re on an eligible Pro, Max, Ultra or Team plan and your account was created before Dec 21, 10am PT. Have fun with Opus 5.6!\n\nTerms apply support.claude.com/en/articles/19…",
+      "links": [
+        [
+          "support.claude.com/en/articles/19…",
+          "https://support.claude.com/en/articles/19096155"
+        ]
+      ],
+      "url": "https://x.com/i/web/status/2135099285721289000",
+      "by": "ClaudeDevs",
+      "zh": "节日快乐！我们把你的用量提高到最高 2 倍，持续到太平洋时间 1 月 3 日下午 4 点 ❄️\n\n如果你使用符合条件的 Pro、Max、Ultra 或 Team 套餐，且账号创建于太平洋时间 12 月 21 日上午 10 点之前，就会自动获得这项福利。祝你用 Opus 5.6 玩得开心！\n\n适用相关条款，详见 support.claude.com/en/articles/19…"
+    },
+    {
+      "type": "video",
+      "description": "Claude 节日用量翻倍公告",
+      "width": 1200,
+      "height": 675,
+      "url": "https://x.com/i/web/status/2135099285721289000",
+      "poster": "assets/opus-5-6/poster-20.webp"
+    },
+    {
+      "type": "p",
+      "en": "This guide was also published at claude.dev",
+      "links": [
+        [
+          "claude.dev",
+          "https://claude.dev/blog/getting-the-most-out-of-opus-5-6/"
+        ]
+      ],
+      "em": [
+        [
+          "EM",
+          "This guide was also published at"
+        ],
+        [
+          "EM",
+          "claude.dev"
+        ]
+      ],
+      "zh": "本指南也发布在 claude.dev。"
+    }
+  ]
+}
