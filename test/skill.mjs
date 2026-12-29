@@ -5,6 +5,7 @@ import { join } from 'node:path';
 import { test } from 'node:test';
 import { JSDOM } from 'jsdom';
 import { loadCollection, root } from '../site/collection.mjs';
+import { blockAnchors } from '../site/anchors.mjs';
 
 const cli = join(root, '.agents/skills/claudedev-cn/scripts/reader.mjs');
 const run = (cwd, ...args) => spawnSync(process.execPath, args, {cwd, encoding: 'utf8'});
@@ -76,6 +77,25 @@ test('来源缺篇和跨篇别名冲突时停止分配编号', t => {
   reject(run(dir, cli, 'plan'), /来源别名冲突/);
 });
 
+test('章节自动命名处理编号、技术名词和重名，保留指定短名及章节内位置', () => {
+  const links = (...blocks) => blockAnchors({slug:'example-5-6', blocks});
+  const heading = {type:'heading',en:'1. TLA+ specs'};
+  const paragraph = {type:'p',en:'One'};
+  const pinned = {type:'subheading',anchor:'tla-plus-specs',en:'New title'};
+  assert.deepEqual(links(heading, paragraph, {...heading,en:'2/ TLA+ specs!'}, pinned,
+    {type:'rule'}, paragraph, {type:'figure'}, paragraph, {type:'heading',en:'Opus 5.6 & Café’s API'}), [
+    'example-5-6/tla-plus-specs-2', 'example-5-6/tla-plus-specs-2/p-1',
+    'example-5-6/tla-plus-specs-3', 'example-5-6/tla-plus-specs', null,
+    'example-5-6/tla-plus-specs/p-1', 'example-5-6/tla-plus-specs/figure-1',
+    'example-5-6/tla-plus-specs/p-2', 'example-5-6/opus-5-6-and-cafes-api'
+  ]);
+  assert.deepEqual(links(pinned,paragraph),links(paragraph,heading,paragraph,pinned,paragraph).slice(-2));
+  assert.throws(()=>links(pinned,{type:'figure',anchor:pinned.anchor}),/重复锚点/);
+  for (const anchor of ['','not/a-slug','#abc','x--y','X',42]) {
+    assert.throws(()=>links({...heading,anchor}),/无效锚点/);
+  }
+});
+
 test('独立文库从空目录构建到离线图文，拒绝覆盖和混入旧内容', t => {
   const dir = workspace(t);
   const source = join(dir, 'template');
@@ -141,6 +161,8 @@ test('独立文库从空目录构建到离线图文，拒绝覆盖和混入旧�
   const html = dom.window.document;
   assert.equal(html.querySelectorAll('article.story').length, 1);
   assert.equal(html.querySelectorAll('#notes-toc nav a').length, 2);
+  assert.deepEqual([...html.querySelectorAll('#notes-toc nav a')].map(a=>a.hash),['#notes/plan','#notes/result']);
+  assert.equal(html.getElementById('notes-2').parentElement,html.getElementById('notes/plan/figure-1'));
   assert.equal(html.querySelector('[data-original]').dataset.original, 'data:image/gif;base64,' + pixel);
   assert.deepEqual([...html.querySelectorAll('.illustration [lang]')].map(el => el.textContent),
     ['A & B', '甲和乙', 'Next', '下一步']);

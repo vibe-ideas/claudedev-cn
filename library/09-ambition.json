@@ -13,6 +13,7 @@
   "blocks": [
     {
       "type": "figure",
+      "anchor": "cover",
       "src": "https://pbs.twimg.com/media/HYghARTagAAW8ET?format=jpg&name=medium",
       "file": "assets/ambition/figure-01.jpg",
       "width": 1200,
@@ -42,6 +43,7 @@
     },
     {
       "type": "heading",
+      "anchor": "engine-and-motor",
       "en": "The engine and the motor",
       "zh": "蒸汽机与电动机"
     },
@@ -57,6 +59,7 @@
     },
     {
       "type": "figure",
+      "anchor": "factory-floor",
       "src": "https://pbs.twimg.com/media/HYgcqgoaQAA0CLq.jpg",
       "file": "assets/ambition/figure-02.jpg",
       "width": 1200,
@@ -105,6 +108,7 @@
     },
     {
       "type": "heading",
+      "anchor": "limiting-factor",
       "en": "You're usually the limiting factor",
       "zh": "限制往往出在你自己身上"
     },
@@ -132,6 +136,7 @@
     },
     {
       "type": "figure",
+      "anchor": "task-size",
       "src": "https://pbs.twimg.com/media/HYgdotjaQAEechp.png",
       "file": "assets/ambition/figure-03.png",
       "width": 1200,
@@ -168,6 +173,7 @@
     },
     {
       "type": "heading",
+      "anchor": "scaling-slop",
       "en": "Slop also scales",
       "zh": "粗制滥造也能成倍放大"
     },
@@ -188,6 +194,7 @@
     },
     {
       "type": "figure",
+      "anchor": "verification-history",
       "src": "https://pbs.twimg.com/media/HYgdzgya8AAhK0Q.jpg",
       "file": "assets/ambition/figure-04.jpg",
       "width": 1200,
@@ -211,6 +218,7 @@
     },
     {
       "type": "figure",
+      "anchor": "verification-layers",
       "src": "https://pbs.twimg.com/media/HYgUsgEaQAAgtL7.png",
       "file": "assets/ambition/figure-05.png",
       "width": 1199,
@@ -251,6 +259,7 @@
     },
     {
       "type": "heading",
+      "anchor": "ambition-ladder",
       "en": "The ladder: 2x, 5x, 10x, 100x",
       "zh": "从 2 倍、5 倍，到 10 倍、100 倍"
     },
@@ -261,6 +270,7 @@
     },
     {
       "type": "figure",
+      "anchor": "bottleneck-chart",
       "src": "https://pbs.twimg.com/media/HYgd-VRaEAAQml3.jpg",
       "file": "assets/ambition/figure-06.jpg",
       "width": 1200,
@@ -296,6 +306,7 @@
     },
     {
       "type": "figure",
+      "anchor": "scaling-chart",
       "src": "https://pbs.twimg.com/media/HYgU7EvaIAAYfgh.png",
       "file": "assets/ambition/figure-07.png",
       "width": 1186,
@@ -363,6 +374,7 @@
     },
     {
       "type": "heading",
+      "anchor": "why-not-tomorrow",
       "en": "Why not tomorrow?",
       "zh": "为什么不能明天就做完？"
     },
@@ -383,6 +395,7 @@
     },
     {
       "type": "figure",
+      "anchor": "constraints-chart",
       "src": "https://pbs.twimg.com/media/HYgVFTkbcAAIiaT.png",
       "file": "assets/ambition/figure-08.png",
       "width": 1200,
@@ -425,6 +438,7 @@
     },
     {
       "type": "figure",
+      "anchor": "empire-state-building",
       "src": "https://pbs.twimg.com/media/HYgeGXTbwAAgG4O.png",
       "file": "assets/ambition/figure-09.png",
       "width": 1200,
@@ -453,6 +467,7 @@
     },
     {
       "type": "heading",
+      "anchor": "clear-the-backlog",
       "en": "Product ambition 1: Clear out your agreed-upon backlog",
       "zh": "产品上的抱负之一，把已经达成共识的待办清掉"
     },
@@ -468,6 +483,7 @@
     },
     {
       "type": "figure",
+      "anchor": "backlog-triage",
       "src": "https://pbs.twimg.com/media/HYgeNnnaoAAOJR4.png",
       "file": "assets/ambition/figure-10.png",
       "width": 1200,
@@ -495,6 +511,7 @@
     },
     {
       "type": "figure",
+      "anchor": "risk-matrix",
       "src": "https://pbs.twimg.com/media/HYgVLenaUAATz-A.png",
       "file": "assets/ambition/figure-11.png",
       "width": 1200,
@@ -526,6 +543,7 @@
     },
     {
       "type": "heading",
+      "anchor": "run-experiments",
       "en": "Product ambition 2: Experiment 20 times, don't argue once",
       "zh": "产品上的抱负之二，做二十次实验，省下一场争论"
     },
@@ -589,6 +607,7 @@
     },
     {
       "type": "figure",
+      "anchor": "experiment-funnel",
       "src": "https://pbs.twimg.com/media/HYgeaPLbMAATQGc.png",
       "file": "assets/ambition/figure-12.png",
       "width": 1200,
@@ -616,6 +635,7 @@
     },
     {
       "type": "heading",
+      "anchor": "learn-by-building",
       "en": "Product ambition 3: Build what you don't know",
       "zh": "产品上的抱负之三，把拿不准的东西做出来"
     },
@@ -667,6 +687,7 @@
     },
     {
       "type": "heading",
+      "anchor": "next-business",
       "en": "Product ambition 4: The next product, the next business",
       "zh": "产品上的抱负之四，下一个产品，下一门生意"
     },
@@ -682,6 +703,7 @@
     },
     {
       "type": "figure",
+      "anchor": "fresh-team",
       "src": "https://pbs.twimg.com/media/HYgekgkbEAASg2b.png",
       "file": "assets/ambition/figure-13.png",
       "width": 1199,
@@ -715,6 +737,7 @@
     },
     {
       "type": "heading",
+      "anchor": "growth-limits",
       "en": "What actually stops you at 10x and 100x",
       "zh": "到了 10 倍和 100 倍，真正拦住你的是什么"
     },
@@ -725,6 +748,7 @@
     },
     {
       "type": "figure",
+      "anchor": "five-constraints",
       "src": "https://pbs.twimg.com/media/HYgVTVxa8AAW9nq.png",
       "file": "assets/ambition/figure-14.png",
       "width": 1200,
@@ -764,6 +788,7 @@
     },
     {
       "type": "figure",
+      "anchor": "inventory",
       "src": "https://pbs.twimg.com/media/HYgez_Vb0AA1EQu.png",
       "file": "assets/ambition/figure-15.png",
       "width": 1200,
@@ -792,11 +817,13 @@
     },
     {
       "type": "heading",
+      "anchor": "earning-each-zero",
       "en": "Earning each zero",
       "zh": "每多一个零，都得靠自己挣来"
     },
     {
       "type": "figure",
+      "anchor": "scaling-requirements",
       "src": "https://pbs.twimg.com/media/HYgVZINagAAUlFb.png",
       "file": "assets/ambition/figure-16.png",
       "width": 1200,
@@ -853,6 +880,7 @@
     },
     {
       "type": "figure",
+      "anchor": "rollback-rate",
       "src": "https://pbs.twimg.com/media/HYgfJm-awAAWY1W.jpg",
       "file": "assets/ambition/figure-17.jpg",
       "width": 1199,
@@ -890,6 +918,7 @@
     },
     {
       "type": "heading",
+      "anchor": "impossible-list",
       "en": "Keep an impossible list",
       "zh": "留一份“不可能清单”"
     },
@@ -910,6 +939,7 @@
     },
     {
       "type": "figure",
+      "anchor": "planning-prompt",
       "src": "https://pbs.twimg.com/media/HYgbRZJbcAA0XrI.png",
       "file": "assets/ambition/figure-18.png",
       "width": 1199,
@@ -948,6 +978,7 @@
     },
     {
       "type": "heading",
+      "anchor": "move-the-machines",
       "en": "Move the machines",
       "zh": "挪动机器"
     },
@@ -1012,6 +1043,7 @@
     },
     {
       "type": "figure",
+      "anchor": "pangram-report",
       "src": "https://pbs.twimg.com/media/HYg8-c4bcAAYTQJ.png",
       "file": "assets/ambition/figure-19.png",
       "width": 850,

@@ -13,6 +13,7 @@
   "blocks": [
     {
       "type": "figure",
+      "anchor": "cover",
       "src": "https://pbs.twimg.com/media/HaH_WRBbIAAqgv8?format=jpg&name=medium",
       "file": "assets/opus-5-6/figure-01.jpg",
       "width": 1200,
@@ -51,6 +52,7 @@
     },
     {
       "type": "video",
+      "anchor": "triceratops-comparison",
       "src": "https://video.twimg.com/amplify_video/2135222101099585536/vid/avc1/1920x1080/kgfDksdmLdPBXiBU.mp4?tag=29",
       "description": "Opus 5.5 与 5.6 制作的三角龙短片",
       "width": 1200,
@@ -93,6 +95,7 @@
     },
     {
       "type": "video",
+      "anchor": "manhattan-bike-ride",
       "description": "骑自行车探索用代码重建的曼哈顿",
       "width": 1200,
       "height": 675,
@@ -119,6 +122,7 @@
     },
     {
       "type": "video",
+      "anchor": "skateboarding-game",
       "description": "用 Claude 编写的 3D 滑板游戏",
       "width": 1200,
       "height": 657,
@@ -145,6 +149,7 @@
     },
     {
       "type": "video",
+      "anchor": "snowboarding-game",
       "description": "用身体控制单板滑雪游戏",
       "width": 720,
       "height": 720,
@@ -218,6 +223,7 @@
     },
     {
       "type": "heading",
+      "anchor": "quick-tips",
       "en": "Quick tips",
       "zh": "几条上手建议"
     },
@@ -262,6 +268,7 @@
     },
     {
       "type": "video",
+      "anchor": "city-snow-globe",
       "description": "由 500 座城市组成的微缩雪景球",
       "width": 1200,
       "height": 960,
@@ -270,6 +277,7 @@
     },
     {
       "type": "heading",
+      "anchor": "full-problem",
       "en": "Give it the full problem",
       "zh": "把完整的问题交给它"
     },
@@ -314,6 +322,7 @@
     },
     {
       "type": "figure",
+      "anchor": "chess-results",
       "src": "https://pbs.twimg.com/media/HaHVkuma4AE_NGx.jpg",
       "file": "assets/opus-5-6/figure-02.jpg",
       "width": 1200,
@@ -448,6 +457,7 @@
     },
     {
       "type": "video",
+      "anchor": "container-port",
       "src": "https://video.twimg.com/amplify_video/2135222725300097024/vid/avc1/1440x810/3InT9BwZtBDe2d_b.mp4?tag=29",
       "description": "两款模型模拟集装箱港口卸船",
       "width": 1200,
@@ -487,6 +497,7 @@
     },
     {
       "type": "figure",
+      "anchor": "photo-recognition",
       "src": "https://pbs.twimg.com/media/HaHV-Kna0AAHhLO.jpg",
       "file": "assets/opus-5-6/figure-03.jpg",
       "width": 1200,
@@ -558,6 +569,7 @@
     },
     {
       "type": "subheading",
+      "anchor": "everyday-tasks",
       "en": "Try it on everyday software work",
       "zh": "在日常软件开发中试一试"
     },
@@ -597,6 +609,7 @@
     },
     {
       "type": "figure",
+      "anchor": "link-conversion-speed",
       "src": "https://pbs.twimg.com/media/HaHWL8za0AE7Dg5.jpg",
       "file": "assets/opus-5-6/figure-04.jpg",
       "width": 1200,
@@ -645,6 +658,7 @@
     },
     {
       "type": "heading",
+      "anchor": "drawings-and-screenshots",
       "en": "Show it drawings and screenshots",
       "zh": "把图纸和截图给它看"
     },
@@ -665,6 +679,7 @@
     },
     {
       "type": "video",
+      "anchor": "construction-estimate",
       "src": "https://video.twimg.com/amplify_video/2135223390688743424/vid/avc1/1920x1080/C8C2kLiJxANuXlx3.mp4?tag=29",
       "description": "从修缮图纸生成 3D 模型和投标报价表",
       "width": 1200,
@@ -764,6 +779,7 @@
     },
     {
       "type": "video",
+      "anchor": "garden-app",
       "src": "https://video.twimg.com/amplify_video/2135224084648861696/vid/avc1/1920x1080/DfL-kHPpU87FcjQD.mp4?tag=29",
       "description": "从白板草图生成社区菜园应用",
       "width": 1200,
@@ -817,6 +833,7 @@
     },
     {
       "type": "video",
+      "anchor": "motion-graphics",
       "src": "https://video.twimg.com/amplify_video/2135224277817602048/vid/avc1/1920x1080/j65rTCi5wzssnH3W.mp4?tag=29",
       "description": "用 Claude Motion 让信息图动起来",
       "width": 1200,
@@ -841,6 +858,7 @@
     },
     {
       "type": "heading",
+      "anchor": "changing-requirements",
       "en": "Change the requirements midway",
       "zh": "中途更改需求"
     },
@@ -856,6 +874,7 @@
     },
     {
       "type": "video",
+      "anchor": "circuit-board-routing",
       "src": "https://video.twimg.com/tweet_video/HaHdG_jacAAIhBS.mp4",
       "description": "两款模型的电路板布线过程",
       "width": 1152,
@@ -974,6 +993,7 @@
     },
     {
       "type": "heading",
+      "anchor": "mouse-control",
       "en": "Give it access to a mouse",
       "zh": "让它使用鼠标"
     },
@@ -984,6 +1004,7 @@
     },
     {
       "type": "video",
+      "anchor": "globe-puzzle",
       "src": "https://video.twimg.com/tweet_video/HaHhY8FaIAA8s26.mp4",
       "description": "300 片地球拼图",
       "width": 720,
@@ -1019,6 +1040,7 @@
     },
     {
       "type": "video",
+      "anchor": "jigsaw-puzzle",
       "src": "https://video.twimg.com/tweet_video/HaHhlBMakAAkIMt.mp4",
       "description": "144 片拼图",
       "width": 784,
@@ -1141,6 +1163,7 @@
     },
     {
       "type": "heading",
+      "anchor": "animations",
       "en": "Use it to make animations",
       "zh": "用它制作动画"
     },
@@ -1151,6 +1174,7 @@
     },
     {
       "type": "video",
+      "anchor": "spilled-water",
       "src": "https://video.twimg.com/tweet_video/HaHhws5bEAAU-M-.mp4",
       "description": "一杯水翻倒的模拟动画",
       "width": 1200,
@@ -1186,6 +1210,7 @@
     },
     {
       "type": "video",
+      "anchor": "bird-animation",
       "src": "https://video.twimg.com/tweet_video/HaHh3_JbgAEMpRU.mp4",
       "description": "小鸟落在树枝上的动画",
       "width": 1144,
@@ -1226,6 +1251,7 @@
     },
     {
       "type": "video",
+      "anchor": "golden-gate-bridge",
       "src": "https://video.twimg.com/tweet_video/HaHh_HFbwAABAh3.mp4",
       "description": "金门大桥的一天",
       "width": 656,
@@ -1266,6 +1292,7 @@
     },
     {
       "type": "heading",
+      "anchor": "verification",
       "en": "Decide how much it should check its work",
       "zh": "决定让它把自己的成果检查到什么程度"
     },
@@ -1276,6 +1303,7 @@
     },
     {
       "type": "subheading",
+      "anchor": "second-review",
       "en": "Ask for a second round of review",
       "zh": "再要求一轮复核"
     },
@@ -1291,6 +1319,7 @@
     },
     {
       "type": "video",
+      "anchor": "garden-planner",
       "src": "https://video.twimg.com/tweet_video/HaHiHMzaEAAKqwO.mp4",
       "description": "电子表格里的社区菜园规划器",
       "width": 1008,
@@ -1521,6 +1550,7 @@
     },
     {
       "type": "subheading",
+      "anchor": "review-subagents",
       "en": "Use subagents for review",
       "zh": "让子智能体参与评审"
     },
@@ -1577,6 +1607,7 @@
     },
     {
       "type": "subheading",
+      "anchor": "review-depth",
       "en": "Tell it how closely to review",
       "zh": "告诉它要检查得多仔细"
     },
@@ -1746,6 +1777,7 @@
     },
     {
       "type": "heading",
+      "anchor": "opus-vs-fable",
       "en": "Compare Opus 5.6 with Fable 5.2",
       "zh": "比较 Opus 5.6 和 Fable 5.2"
     },
@@ -1756,6 +1788,7 @@
     },
     {
       "type": "video",
+      "anchor": "robot-soccer",
       "src": "https://video.twimg.com/tweet_video/HaHiRPXasAAI0iE.mp4",
       "description": "三个模型的机器人足球赛",
       "width": 400,
@@ -1796,6 +1829,7 @@
     },
     {
       "type": "figure",
+      "anchor": "model-selection",
       "src": "https://pbs.twimg.com/media/HaHYxf7akAA3aui.jpg",
       "file": "assets/opus-5-6/figure-05.jpg",
       "width": 1200,
@@ -1845,6 +1879,7 @@
     },
     {
       "type": "heading",
+      "anchor": "blocked-tasks",
       "en": "Flag it if a safe task gets blocked",
       "zh": "正常任务遭到误拦时，请反馈"
     },
@@ -1861,6 +1896,7 @@
     },
     {
       "type": "heading",
+      "anchor": "api-setup",
       "en": "Set up your API calls",
       "zh": "配置 API 调用"
     },
@@ -1925,6 +1961,7 @@
     },
     {
       "type": "heading",
+      "anchor": "getting-started",
       "en": "Get started",
       "zh": "开始试试"
     },
@@ -1942,6 +1979,7 @@
     },
     {
       "type": "video",
+      "anchor": "opus-4-5-demo",
       "description": "相同提示词下 Opus 4.5 的作品",
       "postLabel": "Opus 4.5",
       "width": 1200,
@@ -1951,6 +1989,7 @@
     },
     {
       "type": "video",
+      "anchor": "opus-5-6-demo",
       "description": "相同提示词下 Opus 5.6 的作品",
       "postLabel": "Opus 5.6",
       "width": 1200,
@@ -1983,6 +2022,7 @@
     },
     {
       "type": "video",
+      "anchor": "holiday-limits",
       "description": "Claude 节日用量翻倍公告",
       "width": 1200,
       "height": 675,

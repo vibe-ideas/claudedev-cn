@@ -14,6 +14,7 @@
   "blocks": [
     {
       "type": "figure",
+      "anchor": "cover",
       "src": "https://pbs.twimg.com/media/HX8pAXbbwAAulr7?format=jpg&name=medium",
       "file": "assets/shipping/figure-01.jpg",
       "width": 1200,
@@ -91,6 +92,7 @@
     },
     {
       "type": "figure",
+      "anchor": "claude-ship",
       "src": "https://pbs.twimg.com/media/HX8mVp7akAEu8Xq.png",
       "file": "assets/shipping/figure-02.png",
       "width": 1200,
@@ -127,6 +129,7 @@
     },
     {
       "type": "figure",
+      "anchor": "post-pr-diagram",
       "src": "https://pbs.twimg.com/media/HX8kvmhasAAJQk6.jpg",
       "file": "assets/shipping/figure-03.jpg",
       "width": 1200,
@@ -157,6 +160,7 @@
     },
     {
       "type": "heading",
+      "anchor": "post-pr-workflow",
       "en": "The post-PR process",
       "zh": "提交 PR 之后的流程"
     },
@@ -183,6 +187,7 @@
     },
     {
       "type": "figure",
+      "anchor": "retry-review",
       "src": "https://pbs.twimg.com/media/HX8nGvVawAAkzwg.png",
       "file": "assets/shipping/figure-04.png",
       "width": 1200,
@@ -222,6 +227,7 @@
     },
     {
       "type": "figure",
+      "anchor": "retry-pull-request",
       "src": "https://pbs.twimg.com/media/HX8nOrmaEAAKERL.jpg",
       "file": "assets/shipping/figure-05.jpg",
       "width": 1200,
@@ -267,6 +273,7 @@
     },
     {
       "type": "figure",
+      "anchor": "approval-example",
       "src": "https://pbs.twimg.com/media/HX8nx_wa0AAHx1G.jpg",
       "file": "assets/shipping/figure-06.jpg",
       "width": 1200,
@@ -303,6 +310,7 @@
     },
     {
       "type": "figure",
+      "anchor": "command-selection",
       "src": "https://pbs.twimg.com/media/HX8k0e8bcAAgzk4.jpg",
       "file": "assets/shipping/figure-07.jpg",
       "width": 1200,
@@ -333,6 +341,7 @@
     },
     {
       "type": "figure",
+      "anchor": "command-reference",
       "src": "https://pbs.twimg.com/media/HX8k4GqbEAAlt3F.jpg",
       "file": "assets/shipping/figure-08.jpg",
       "width": 1200,
@@ -363,11 +372,13 @@
     },
     {
       "type": "heading",
+      "anchor": "your-pull-requests",
       "en": "On your own PRs",
       "zh": "先从自己的 PR 开始"
     },
     {
       "type": "subheading",
+      "anchor": "code-review",
       "en": "Getting started today with /code-review",
       "zh": "今天就用 /code-review 上手"
     },
@@ -430,6 +441,7 @@
     },
     {
       "type": "subheading",
+      "anchor": "ship-command",
       "en": "Run /ship for your next PR",
       "zh": "下一个 PR 试试 /ship"
     },
@@ -487,6 +499,7 @@
     },
     {
       "type": "subheading",
+      "anchor": "review-options",
       "en": "Optional: specifying effort level, PR, or bot",
       "zh": "可选参数包括投入程度、PR 编号和机器人"
     },
@@ -502,6 +515,7 @@
     },
     {
       "type": "figure",
+      "anchor": "ship-walkthrough",
       "src": "https://pbs.twimg.com/media/HX8lD9GboAAhcdF.jpg",
       "file": "assets/shipping/figure-09.jpg",
       "width": 540,
@@ -544,6 +558,7 @@
     },
     {
       "type": "subheading",
+      "anchor": "watching-prs",
       "en": "Letting Claude watch the PR",
       "zh": "让 Claude 持续跟进 PR"
     },
@@ -584,6 +599,7 @@
     },
     {
       "type": "subheading",
+      "anchor": "trusted-repositories",
       "en": "Only run the watch on repos you trust",
       "zh": "只在可信任的仓库里启动跟进"
     },
@@ -620,6 +636,7 @@
     },
     {
       "type": "subheading",
+      "anchor": "steward-command",
       "en": "/steward for existing PRs",
       "zh": "已有 PR 可以用 /steward"
     },
@@ -665,6 +682,7 @@
     },
     {
       "type": "subheading",
+      "anchor": "escalation",
       "en": "Claude escalates bigger calls to you",
       "zh": "碰到重大决定，Claude 会交还给你"
     },
@@ -707,6 +725,7 @@
     },
     {
       "type": "figure",
+      "anchor": "command-coverage",
       "src": "https://pbs.twimg.com/media/HX8lMk4a8AA8XbR.jpg",
       "file": "assets/shipping/figure-10.jpg",
       "width": 1200,
@@ -737,6 +756,7 @@
     },
     {
       "type": "heading",
+      "anchor": "repository-setup",
       "en": "In your repo",
       "zh": "把经验写进仓库"
     },
@@ -768,6 +788,7 @@
     },
     {
       "type": "figure",
+      "anchor": "where-to-save-rules",
       "src": "https://pbs.twimg.com/media/HX8lWHea0AAeyiE.jpg",
       "file": "assets/shipping/figure-11.jpg",
       "width": 1200,
@@ -798,6 +819,7 @@
     },
     {
       "type": "figure",
+      "anchor": "rules-reference",
       "src": "https://pbs.twimg.com/media/HX8laXIa0AA-q5I.jpg",
       "file": "assets/shipping/figure-12.jpg",
       "width": 1200,
@@ -828,6 +850,7 @@
     },
     {
       "type": "subheading",
+      "anchor": "review-rules",
       "en": "Repeat comments become review rules",
       "zh": "反复出现的意见，写成评审规则"
     },
@@ -853,6 +876,7 @@
     },
     {
       "type": "subheading",
+      "anchor": "verify-skills",
       "en": "Repeat setup becomes verify skills",
       "zh": "反复要做的环境准备，写成验证技能"
     },
@@ -903,6 +927,7 @@
     },
     {
       "type": "subheading",
+      "anchor": "steward-rules",
       "en": "Repeat PR maintenance becomes steward rules",
       "zh": "反复要做的 PR 维护，写成 steward 规则"
     },
@@ -953,11 +978,13 @@
     },
     {
       "type": "heading",
+      "anchor": "team-pull-requests",
       "en": "Across your team's PRs",
       "zh": "扩展到整个团队的 PR"
     },
     {
       "type": "subheading",
+      "anchor": "shared-workflow",
       "en": "Standardizing the post-PR process",
       "zh": "把提交 PR 之后的流程统一起来"
     },
@@ -1056,6 +1083,7 @@
     },
     {
       "type": "subheading",
+      "anchor": "approval-policy",
       "en": "Configure your first approval policy",
       "zh": "配置第一份审批策略"
     },
@@ -1134,6 +1162,7 @@
     },
     {
       "type": "subheading",
+      "anchor": "enforcement",
       "en": "Monitoring and transitioning to enforcement",
       "zh": "监控效果，再切到强制执行"
     },
@@ -1154,6 +1183,7 @@
     },
     {
       "type": "figure",
+      "anchor": "observe-decisions",
       "src": "https://pbs.twimg.com/media/HX8l5xYbsAAkNej.jpg",
       "file": "assets/shipping/figure-13.jpg",
       "width": 1200,
@@ -1184,6 +1214,7 @@
     },
     {
       "type": "figure",
+      "anchor": "observe-verdicts",
       "src": "https://pbs.twimg.com/media/HX8mBBna8AAXacN.jpg",
       "file": "assets/shipping/figure-14.jpg",
       "width": 828,
@@ -1290,6 +1321,7 @@
     },
     {
       "type": "heading",
+      "anchor": "next-steps",
       "en": "Things to try this week",
       "zh": "这周可以试试的事"
     },
@@ -1345,6 +1377,7 @@
     },
     {
       "type": "figure",
+      "anchor": "pangram-report",
       "src": "https://pbs.twimg.com/media/HX8u0iLaAAAT0-F.png",
       "file": "assets/shipping/figure-15.png",
       "width": 858,

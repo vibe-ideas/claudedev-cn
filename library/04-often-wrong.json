@@ -12,66 +12,79 @@
   "blocks": [
     {
       "type": "p",
+      "anchor": "team-note",
       "en": "[I shared this note with my team earlier this week, and am posting it here as well. I hope it is interesting or helpful for others working on building product in the age of AI.]",
       "zh": "［这周早些时候，我把这篇短文发给了团队，现在也贴在这里。希望其他在 AI 时代做产品的人读了，会觉得有趣，或是有所收获。］"
     },
     {
       "type": "p",
+      "anchor": "problem-solving",
       "en": "Something that people learn quickly when they work with me is that my approach to pretty much every problem is:",
       "zh": "跟我共事的人很快就会发现，几乎碰到什么问题，我都是这么处理的。"
     },
     {
       "type": "ol",
+      "anchor": "known-facts",
       "en": "Understand the available information",
       "zh": "弄清楚手头已有的信息。"
     },
     {
       "type": "ol",
+      "anchor": "missing-information",
       "en": "Gather missing information",
       "zh": "补齐缺少的信息。"
     },
     {
       "type": "ol",
+      "anchor": "define-the-problem",
       "en": "Define the problem",
       "zh": "把问题定义清楚。"
     },
     {
       "type": "ol",
+      "anchor": "simple-solution",
       "en": "Define a clear and simple approach to solve the problem",
       "zh": "想出一个清晰、简单的解决办法。"
     },
     {
       "type": "ol",
+      "anchor": "set-a-goal",
       "en": "Define a goal",
       "zh": "定下目标。"
     },
     {
       "type": "ol",
+      "anchor": "take-action",
       "en": "Act with urgency to achieve the goal",
       "zh": "抓紧行动，达成目标。"
     },
     {
       "type": "p",
+      "anchor": "iteration",
       "en": "Along the way, I will often learn new information. That means going back and redefining #3-5, and repeating. This process is iterative and for complicated problems, it can take many tries to get right. This can feel thrashy, but if you are aware that it’s all part of the process, and that the only way to really solve a problem is to adjust when there is new data, then the churn is healthy. When there’s new data, you have to update your priors.",
       "zh": "在这个过程中，我常常会了解到新情况。那就得回头重做第 3 至第 5 步，再来一轮。这是个反复迭代的过程，碰上复杂的问题，可能要试很多次才能做对。这样改来改去，难免让人觉得折腾。可一旦你明白这本来就是过程的一部分，也明白有了新数据就得跟着调整，问题才真能解决，你就会发现，这些反复是件好事。有了新数据，就得更新自己原先的判断。"
     },
     {
       "type": "p",
+      "anchor": "six-steps",
       "en": "I apply something like these six steps for pretty much every problem, and pretty much every product (a product solves a problem for users). I apply this rough framework many times on most days.",
       "zh": "几乎所有问题、所有产品，我都会用一套大致类似的六个步骤来处理（产品就是用来帮用户解决问题的）。大多数日子里，这个粗略的框架我一天要用上好几回。"
     },
     {
       "type": "p",
+      "anchor": "feedback",
       "en": "Sometimes I will give feedback to people when they are missing steps in the framework, or are poorly executing some of the steps. I expect the same feedback in return. I try hard to give the feedback in real time, so the person/team can learn more quickly. Most often, the failure mode I see is (3) failure to clearly define the problem, and (4) failure to define an approach that is clear and simple. When one of these is missing, it leads to complex plans and unclear success criteria. For complicated problems, lack of clarity can be hard to spot if you’re the one making the plan, making it even more important to get feedback from people.",
       "zh": "有时，我看到别人漏掉了某几步，或是哪一步做得不够好，就会给他们反馈。我也希望别人能这样提醒我。我尽量当场就说，好让对方或整个团队学得更快。我最常看到大家在两步上栽跟头。一是第 3 步，没把问题说清楚。二是第 4 步，没想出一个清晰、简单的办法。少了其中任何一项，计划就会变得复杂，连怎样才算成功也说不清。问题越复杂，亲手制订计划的人就越难察觉自己哪里还没想清楚。这时候，听听别人的反馈就更重要了。"
     },
     {
       "type": "p",
+      "anchor": "improving-the-process",
       "en": "If part of this meta-process is meta-wrong, I am open to changing it.",
       "zh": "要是这套用来指导我们做事的方法本身也有哪里不对，我也愿意改。"
     },
     {
       "type": "p",
+      "anchor": "learning-from-mistakes",
       "en": "All this to say, I love being wrong. It is my favorite, because it helps me more clearly define the problem, find the right solution, learn more quickly, and solve the problem.",
       "zh": "说了这么多，其实我想说，我很喜欢发现自己错了。这是我最喜欢的事，因为它能帮我把问题说得更清楚，找到对的办法，学得更快，最终把问题解决掉。"
     }

@@ -1,4 +1,5 @@
 import { downloadName, hasText } from './figures.mjs';
+import { blockAnchors } from './anchors.mjs';
 import { escape as esc } from './illustrations/html.mjs';
 import { illustration } from './illustrations/index.mjs';
 export { esc };
@@ -53,7 +54,8 @@ function textPair(b) {
   ).join(' ');
   const original = b.type === 'code' ? `<code>${rich({...b, em:b.em?.filter(([tag]) => tag !== 'CODE')})}</code>` : rich(b);
   const cnLinks = notes ? `<span class="linknotes"> ${notes}</span>` : '';
-  return `<span lang="en" class="${b.verbatim ? 'literal' : 'en'}">${original}</span>` +
+  // Keep source line endings intact without writing trailing spaces in generated HTML.
+  return `<span lang="en" class="${b.verbatim ? 'literal' : 'en'}">${original.replace(/ (?=\n)/g,'&#32;')}</span>` +
     (b.zh ? `<span lang="zh-CN" class="zh">${esc(b.zh)}${cnLinks}</span>` : '');
 }
 
@@ -103,8 +105,9 @@ function renderBlocks(d, bySlug) {
   let list = '', visualCount = 0;
   const out = [];
   const chapters = [];
+  const anchors = blockAnchors(d);
   for (const [i,b] of d.blocks.entries()) {
-    const id = d.slug + '-' + (i + 1);
+    const id = anchors[i];
     const type = b.type;
     const requested = ['ol','ul'].includes(type) ? type : '';
     if (requested !== list || b.restart) {
@@ -121,7 +124,8 @@ function renderBlocks(d, bySlug) {
       const controls = literal
         ? '<button data-copy="literal">复制原文</button>'
         : '<button data-copy="en">复制英文</button><button data-copy="zh">复制中文</button>';
-      out.push(`<section class="prompt-set"><div class="copy-tools"><span>${b.language ? '原帖标注 · ' + esc(b.language) : 'PROMPT'}</span>
+      const label = b.language ? '原帖标注 · ' + esc(b.language) : esc(b.copyLabel || 'PROMPT');
+      out.push(`<section class="prompt-set"><div class="copy-tools"><span>${label}</span>
         ${controls}</div>`);
     }
     const tag = ({ heading: 'h2', subheading: 'h3', ol: 'li', ul: 'li', quote: 'blockquote', figure: 'figure', video: 'figure', code: 'pre', card: 'div' })[type] || 'p';
@@ -136,7 +140,9 @@ function renderBlocks(d, bySlug) {
       if (!other) throw new Error(id + ' 缺少关联文章 ' + ref);
       content += `<a class="local-version" href="#${other.slug}">站内相关 · ${esc(other.title.zh)} ${icon('arrow')}</a>`;
     }
-    out.push(`<${tag} class="unit ${type}${b.promptTitle ? ' prompt-title' : ''}" id="${id}">${content}</${tag}>`);
+    // Native fragment targets keep old bookmarks working even without JavaScript.
+    const legacy = `<span class="legacy-anchor" id="${d.slug}-${i+1}" aria-hidden="true"></span>`;
+    out.push(`<${tag} class="unit ${type}${b.promptTitle ? ' prompt-title' : ''}" id="${id}">${legacy}${content}</${tag}>`);
     if (b.prompt && !d.blocks[i+1]?.prompt) out.push('</section>');
     if (type === 'heading' || type === 'subheading') {
       chapters.push(`<a href="#${id}" class="${type}">${textPair({en:b.en,zh:b.zh,verbatim:b.verbatim})}</a>`);

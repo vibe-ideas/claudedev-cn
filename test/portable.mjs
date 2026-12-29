@@ -33,9 +33,9 @@ test('单文件版内嵌全部原图、封面和 HTML 图文，按原文顺序�
     seen.add(path);
   }
   assert.equal(index,expected.length);
-  assert.equal(seen.size,157);
-  assert.equal((page.match(/class="illustration" data-layout=/g)||[]).length,123);
-  assert.equal((page.match(/class="save-image" data-filename=/g)||[]).length,123);
+  assert.equal(seen.size,179);
+  assert.equal((page.match(/class="illustration" data-layout=/g)||[]).length,131);
+  assert.equal((page.match(/class="save-image" data-filename=/g)||[]).length,131);
   assert(!page.includes('assets/bilingual/'));
 });
 
@@ -43,7 +43,9 @@ test('图文版的散点、插画和游戏场景使用本地内嵌的底图，�
   const html=read('index.html');
   const bg=[
     ...['dots','planets','leverage'].map(name=>previewPath('assets/software-singularity/'+name+'.png')),
-    ...['02','04','07','11'].map(n=>'assets/building-apps/figure-'+n+'.jpg')
+    ...['02','04','07','11'].map(n=>'assets/building-apps/figure-'+n+'.jpg'),
+    previewPath('assets/claude-blender/figure-01.jpg'),
+    ...['02','03','05','06','07','14'].map(n=>'assets/claude-blender/figure-'+n+'.jpg')
   ];
   const matches=[...html.matchAll(/ style="--art:url\(data:image\/(\w+);base64,([A-Za-z0-9+/=]+)\)"/g)];
   assert.equal(matches.length,bg.length);

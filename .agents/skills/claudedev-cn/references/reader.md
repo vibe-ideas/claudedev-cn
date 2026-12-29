@@ -24,17 +24,23 @@ node "$SKILL_DIR/scripts/reader.mjs" plan --root "$READER" 'https://example.org/
   "date": "2026-01-01", "kind": "博客", "url": "https://example.org/notes",
   "title": {"en": "Reading notes", "zh": "读书笔记"},
   "blocks": [
-    {"type": "heading", "en": "First draft", "zh": "初稿"},
+    {"type": "heading", "anchor": "first-draft", "en": "First draft", "zh": "初稿"},
     {"type": "p", "en": "Read the guide.", "zh": "请阅读指南。", "links": [["guide", "https://example.org/guide"]]},
     {"type": "code", "en": "npm test", "prompt": true, "verbatim": "命令保留原样"}
   ]
 }
 ```
 
-1. 按接受的输入顺序追加来源，`library/NN-slug.json` 的 `index` 从 1 起，`url` 严格等于 `sources[index-1]`。`slug` 只用小写字母、数字和分隔短横线。可另记已确认的 `canonical`。不要按日期重排。`#slug` 标识文章，`#slug-N` 按全部块从 1 编号，调整旧块前核查已有深链。
+1. 按接受的输入顺序追加来源，`library/NN-slug.json` 的 `index` 从 1 起，`url` 严格等于 `sources[index-1]`。`slug` 只用小写字母、数字和分隔短横线。可另记已确认的 `canonical`。不要按日期重排。`#slug` 标识文章。
 2. 逐块录入 `p / heading / subheading / ol / ul / quote / caption / byline / card / code / rule`。文本有 `en` 和 `zh`，纯字面量才可用 `verbatim` 说明原样保留的原因并省略译文。`prompt: true` 分组提供复制。原文 `links` 和 `em` 使用按出现顺序能匹配的精确子串。关联站内文章用已存在的 `related` 或卡片 `local`，同时保留原始外链。真实表格保留表头、行列和单位，必要时增加语义化表格渲染与测试。
 3. 媒体按原位置入稿。原图和封面保存到 `assets/<slug>/`，核实文件格式、真实尺寸和分辨率，排除错误页、缩略图误用和敏感 URL。视频用 `{type:"video", poster, description, url, width, height}`，不含 `file`。已核实的字幕可用 `rows: [["00:00 · English", "中文"]]`，注明自动字幕与原文差异。当前文库视频地址只支持 HTTPS 的 X 或 video.twimg.com，其他来源用带出处的外链卡片，别为此放开校验或引入播放服务。
 4. 更新项目已有的 `CONTENT.md`、`README.md` 中索引、署名、数量、限制与素材使用说明。区别软件许可和文章、图片、翻译的使用范围。临时提取、登录资料、个人偏好、部署配置与缓存留在交付物之外。
+
+## 章节与深链接
+
+- 给每个 `heading`、`subheading`、`figure`、`video` 写简短、同篇唯一的英文 `anchor`，字符规则同 `slug`。提取主题关键词，去掉章节序号。例如 `TLA+ specs` 对应 `tla-plus-specs`，章节链接为 `#agent-testing/tla-plus-specs`。无分节短文的段落也可单独命名。
+- 独立模板允许从原文标题自动生成名称，重名时追加序号。未命名的正文按章节和类型计数，例如 `#agent-testing/tla-plus-specs/p-1`。保留已发布的 `anchor`。旧链接 `#slug-N` 按全部块从 1 编号，插入、删除或重排旧块会影响已有链接和进度，改动前核查映射。
+- 新旧地址都应落在同一个正文块。用旧格式进度验证「继续阅读」还原段内位置，检查目录点击、搜索、前进和后退。发布不同篇数的版本时，对照共有文章的锚点，按各站获准的清单分别构建。
 
 ## 图文布局
 

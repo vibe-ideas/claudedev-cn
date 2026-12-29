@@ -30,6 +30,16 @@
   if (!root.dataset.theme) root.dataset.theme = matchMedia('(prefers-color-scheme:dark)').matches ? 'dark' : 'light';
   const saved = new Set(store.get('saved', []));
   const positions = store.get('positions', {});
+  function resolveTarget(id) {
+    const el = document.getElementById(id);
+    return el?.classList.contains('legacy-anchor') ? el.parentElement : el;
+  }
+  // Normalize old positions in memory without losing the within-block offset,
+  // progress, or expanded transcript state. Save only on the next normal read.
+  for (const [slug, pos] of Object.entries(positions)) {
+    const unit = pos?.id && resolveTarget(pos.id);
+    if (unit && stories.get(slug)?.contains(unit)) pos.id = unit.id;
+  }
   let last = store.get('last','');
   let size = store.get('size', 19);
   let mode = store.get('mode', 'both');
@@ -238,7 +248,8 @@
   }
   function route({resume=false} = {}) {
     const key = location.hash.slice(1);
-    const target = document.getElementById(key);
+    const target = resolveTarget(key);
+    if (target && target.id !== key) changeHash('#' + target.id,true);
     const next = target?.closest('.story') || null;
     const previous = current;
     panel(false);
@@ -271,7 +282,7 @@
       if (target !== next) {
         // A chapter link and "continue reading" can share a hash. Only the
         // latter should restore a fractional offset inside the heading.
-        const savedPosition = resume && positions[next.id]?.id === key ? positions[next.id] : null;
+        const savedPosition = resume && positions[next.id]?.id === target.id ? positions[next.id] : null;
         const match = savedPosition ? null : matchesById.get(target.id);
         const details = match?.closest('.translation');
         if (details) details.open = true;

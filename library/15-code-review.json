@@ -13,6 +13,7 @@
   "blocks": [
     {
       "type": "figure",
+      "anchor": "cover",
       "src": "https://pbs.twimg.com/media/HVgF5M4bIAAvLxh?format=jpg&name=medium",
       "file": "assets/code-review/figure-01.jpg",
       "width": 1200,
@@ -42,6 +43,7 @@
     },
     {
       "type": "heading",
+      "anchor": "review-goals",
       "en": "Rethinking the goal of code review",
       "zh": "重新思考代码评审的目的"
     },
@@ -106,6 +108,7 @@
     },
     {
       "type": "heading",
+      "anchor": "human-attention",
       "en": "Human time and attention",
       "zh": "人的时间和注意力"
     },
@@ -131,6 +134,7 @@
     },
     {
       "type": "heading",
+      "anchor": "change-lifecycle",
       "en": "What's the journey of a change?",
       "zh": "一项改动要经过哪些环节？"
     },
@@ -141,6 +145,7 @@
     },
     {
       "type": "figure",
+      "anchor": "change-lifecycle-diagram",
       "src": "https://pbs.twimg.com/media/HVf9yKZbwAAQXG9.jpg",
       "file": "assets/code-review/figure-02.jpg",
       "width": 1200,
@@ -210,6 +215,7 @@
     },
     {
       "type": "figure",
+      "anchor": "review-layers",
       "src": "https://pbs.twimg.com/media/HVf-M9yawAAIxYF.jpg",
       "file": "assets/code-review/figure-03.jpg",
       "width": 1200,
@@ -246,6 +252,7 @@
     },
     {
       "type": "subheading",
+      "anchor": "pre-pr-verification",
       "en": "1.Pre-PR verification:",
       "zh": "1. 提 PR 前先验证"
     },
@@ -334,6 +341,7 @@
     },
     {
       "type": "subheading",
+      "anchor": "ai-review",
       "en": "2. AI review on every pull request",
       "zh": "2. 每个拉取请求都要经过 AI 评审"
     },
@@ -405,6 +413,7 @@
     },
     {
       "type": "subheading",
+      "anchor": "security-review",
       "en": "3. Security review that can block",
       "zh": "3. 能够阻止合并的安全评审"
     },
@@ -420,6 +429,7 @@
     },
     {
       "type": "subheading",
+      "anchor": "blocking-checks",
       "en": "4. Automated checks that block",
       "zh": "4. 必须通过的自动检查"
     },
@@ -430,6 +440,7 @@
     },
     {
       "type": "subheading",
+      "anchor": "risk-based-approval",
       "en": "5. Human approval, scaled by risk",
       "zh": "5. 根据风险调整人工审批要求"
     },
@@ -440,6 +451,7 @@
     },
     {
       "type": "figure",
+      "anchor": "approval-matrix",
       "src": "https://pbs.twimg.com/media/HVf_D--bcAAPXY-.jpg",
       "file": "assets/code-review/figure-04.jpg",
       "width": 1199,
@@ -486,6 +498,7 @@
     },
     {
       "type": "subheading",
+      "anchor": "merge-queue-and-rollouts",
       "en": "6. Merge queue, feature flags and staged rollouts",
       "zh": "6. 合并队列、功能开关和分阶段发布"
     },
@@ -501,6 +514,7 @@
     },
     {
       "type": "subheading",
+      "anchor": "feedback-and-rollback",
       "en": "7. Fast feedback and rollback",
       "zh": "7. 快速反馈与回滚"
     },
@@ -521,6 +535,7 @@
     },
     {
       "type": "heading",
+      "anchor": "improving-the-reviewer",
       "en": "How we make the reviewer better",
       "zh": "我们如何改进评审者"
     },
@@ -536,6 +551,7 @@
     },
     {
       "type": "figure",
+      "anchor": "incident-evaluations",
       "src": "https://pbs.twimg.com/media/HVf_nM4aIAAKyCq.jpg",
       "file": "assets/code-review/figure-05.jpg",
       "width": 1200,
@@ -607,6 +623,7 @@
     },
     {
       "type": "figure",
+      "anchor": "review-convergence",
       "src": "https://pbs.twimg.com/media/HVgAB3aaYAApPEZ.jpg",
       "file": "assets/code-review/figure-06.jpg",
       "width": 1199,
@@ -643,6 +660,7 @@
     },
     {
       "type": "heading",
+      "anchor": "human-review",
       "en": "Humans in the loop",
       "zh": "人在哪些环节参与"
     },
@@ -685,6 +703,7 @@
     },
     {
       "type": "heading",
+      "anchor": "team-context",
       "en": "Team context",
       "zh": "团队怎样了解代码库"
     },
@@ -700,6 +719,7 @@
     },
     {
       "type": "figure",
+      "anchor": "shared-context",
       "src": "https://pbs.twimg.com/media/HVgAZymawAAx2IG.jpg",
       "file": "assets/code-review/figure-07.jpg",
       "width": 1200,
@@ -758,6 +778,7 @@
     },
     {
       "type": "heading",
+      "anchor": "ownership",
       "en": "\"You land it, you own it\"",
       "zh": "“谁合入，谁负责”"
     },
@@ -799,6 +820,7 @@
     },
     {
       "type": "heading",
+      "anchor": "changing-course",
       "en": "Changing course",
       "zh": "改变方向"
     },
@@ -814,6 +836,7 @@
     },
     {
       "type": "heading",
+      "anchor": "implementation",
       "en": "How to implement",
       "zh": "你可以怎样做"
     },
@@ -824,6 +847,7 @@
     },
     {
       "type": "subheading",
+      "anchor": "before-the-pr",
       "en": "Before the pull request",
       "zh": "提交拉取请求前"
     },
@@ -850,6 +874,7 @@
     },
     {
       "type": "subheading",
+      "anchor": "every-pull-request",
       "en": "On every pull request",
       "zh": "每个拉取请求都要做的事"
     },
@@ -891,6 +916,7 @@
     },
     {
       "type": "subheading",
+      "anchor": "approval",
       "en": "Approval",
       "zh": "审批"
     },
@@ -917,6 +943,7 @@
     },
     {
       "type": "subheading",
+      "anchor": "merging-and-post-merge",
       "en": "Merging and post-merge",
       "zh": "合并与合并后"
     },
@@ -963,6 +990,7 @@
     },
     {
       "type": "heading",
+      "anchor": "future-of-review",
       "en": "Where this is headed",
       "zh": "接下来往哪儿走"
     },

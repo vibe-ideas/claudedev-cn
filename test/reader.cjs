@@ -36,6 +36,9 @@ function reader(t, fragment = '', {storage, local = false, width = 800} = {}) {
   const $ = sel => doc.querySelector(sel);
   const all = sel => [...doc.querySelectorAll(sel)];
   t.after(() => {
+    // Drop the large inline artwork after assertions. jsdom can retain closed
+    // documents across tests, including the parsed strings for each data URL.
+    for (const art of all('.illustration[style]')) art.removeAttribute('style');
     w.close();
     if (errors.length) throw new AggregateError(errors,errors.map(e=>e.stack || e).join('\n'));
   });
@@ -73,9 +76,16 @@ test('目录中每个入口均能进入对应文章，正文顺序、链接和�
     assert.equal(story.querySelector('h1 [lang=en]').textContent,d.title.en);
     const units = [...story.querySelectorAll('.unit')];
     const blocks = d.blocks.filter(b=>b.type!=='rule');
+    const legacyIds = d.blocks.map((b,i)=>b.type==='rule' ? null : d.slug+'-'+(i+1)).filter(Boolean);
+    assert.deepEqual([...story.querySelectorAll('.legacy-anchor')].map(a=>a.id),legacyIds);
     assert.equal(units.length,blocks.length);
     for (const [i,b] of blocks.entries()) {
       const el = units[i];
+      assert.equal(doc.getElementById(legacyIds[i]).parentElement,el);
+      assert(el.id.startsWith(d.slug+'/'),el.id);
+      assert.match(el.id,/^[a-z0-9]+(?:-[a-z0-9]+)*(?:\/[a-z0-9]+(?:-[a-z0-9]+)*){1,2}$/);
+      if (['heading','subheading','figure','video'].includes(b.type)) assert(b.anchor,el.id);
+      if (b.anchor) assert.equal(el.id,d.slug+'/'+b.anchor);
       if (b.en) assert.equal(el.querySelector('[lang=en]').textContent,b.en);
       if (b.zh) assert.equal(el.querySelector('.zh').firstChild.nodeValue,b.zh);
       if (b.links) {
@@ -117,7 +127,7 @@ test('目录中每个入口均能进入对应文章，正文顺序、链接和�
   }
 });
 
-test('123 张图都有可选中的 HTML 正文、独立原图开关与唯一导出名，723 组图译逐条保留',async t=>{
+test('131 张图都有可选中的 HTML 正文、独立原图开关与唯一导出名，807 组图译逐条保留',async t=>{
   const { $, all } = reader(t);
   const { loadCollection }=await import('../site/collection.mjs');
   const names=new Set(),layouts=new Set();
@@ -126,7 +136,8 @@ test('123 张图都有可选中的 HTML 正文、独立原图开关与唯一导�
     for (const [i,b] of d.blocks.entries()) {
       if (b.type!=='figure' || !b.rows?.length) continue;
       const id=d.slug+'-'+(i+1);
-      const fig=$('#'+id);
+      const fig=$('#'+id).closest('figure');
+      assert.equal(fig.id,d.slug+'/'+b.anchor,id);
       const layout=fig.querySelector('.illustration');
       assert(layout && !layout.hidden,id);
       assert.equal(layout.getAttribute('aria-label'),b.caption,id);
@@ -168,17 +179,17 @@ test('123 张图都有可选中的 HTML 正文、独立原图开关与唯一导�
     }
     $('.reading-tools .back').click();
   }
-  assert.equal(names.size,123);
-  assert.equal(all('figure .save-image').length,123);
-  assert.equal(all('figure .copy-figure').length,123);
-  assert.equal(all('figure.figure .translation dd').length,723);
+  assert.equal(names.size,131);
+  assert.equal(all('figure .save-image').length,131);
+  assert.equal(all('figure .copy-figure').length,131);
+  assert.equal(all('figure.figure .translation dd').length,807);
   assert.equal(all('figure.video .figure-tools').length,0);
   assert(!html.includes('assets/bilingual/'));
 });
 
 test('切换阅读语言仍然是文字版，手动对照和放大仅影响当前插图',t=>{
   const { $, all }=reader(t,'#agent-testing-3',{storage:{'yidu:mode':'"en"'}});
-  const fig=$('#agent-testing-3');
+  const fig=$('[id="agent-testing/testing-pyramid"]');
   const layout=fig.querySelector('.illustration');
   const original='assets/agent-testing/figure-02.jpg';
   const selected=()=>all('.active .figure [data-image=text][aria-pressed=true]').length;
@@ -220,7 +231,7 @@ test('切换阅读语言仍然是文字版，手动对照和放大仅影响当�
 
 test('整图复制遵循语言和列顺序，放大后即使对照原图也能复制，剪贴板拒绝时可手动复制',async t=>{
   const { $, w }=reader(t,'#opus-5-6-39',{local:true});
-  const fig=$('#opus-5-6-39');
+  const fig=$('[id="opus-5-6/chess-results"]');
   const values=[];
   const flush=()=>new Promise(resolve=>setImmediate(resolve));
   Object.defineProperty(w.navigator,'clipboard',{value:{writeText:async text=>values.push(text)}});
@@ -257,7 +268,7 @@ test('整图复制遵循语言和列顺序，放大后即使对照原图也能�
   assert.equal(field.selectionEnd,field.value.length);
   $('#manual-copy [data-action=dismiss]').click();
   $('#viewer [data-action=close]').click();
-  assert.equal(w.location.hash,'#opus-5-6-39');
+  assert.equal(w.location.hash,'#opus-5-6/chess-results');
   assert.equal(fig.innerHTML,before);
 });
 
@@ -267,7 +278,7 @@ test('双栏时间线按步骤交替复制终端与 PR，单语模式保留命�
   Object.defineProperty(w.navigator,'clipboard',{value:{writeText:async text=>writes.push(text)}});
   for(const mode of ['zh','en']){
     $('.modes [data-mode='+mode+']').click();
-    $('#shipping-54 .copy-figure').click();
+    $('[id="shipping/ship-walkthrough"] .copy-figure').click();
   }
   assert.equal(writes.length,2);
   for(const text of writes){
@@ -285,7 +296,7 @@ test('在插图中复制完整代码，保留 JSON 和 SKILL.md 的语法、缩�
   const writes=[];
   Object.defineProperty(w.navigator,'clipboard',{value:{writeText:async text=>writes.push(text)}});
   $('.modes [data-mode=zh]').click();
-  const snippet=$('#bigger-work-57 .ink-snippet');
+  const snippet=$('[id="bigger-work/stop-hook-config"] .ink-snippet');
   snippet.querySelector('.copy-code').click();
   const data=JSON.parse(writes[0]);
   assert.equal(data.hooks.Stop[0].hooks[0].command,"npm test >&2 || { echo 'Tests failed'; exit 2; }");
@@ -294,7 +305,7 @@ test('在插图中复制完整代码，保留 JSON 和 SKILL.md 的语法、缩�
   assert(!$('#viewer').open);
   $('.reading-tools .back').click();
   $('a.entry-main[href="#claude-code-today"]').click();
-  $('#claude-code-today-25 .open-image').click();
+  $('[id="claude-code-today/verify-skill"] .open-image').click();
   $('#viewer .copy-code').click();
   await new Promise(resolve=>setImmediate(resolve));
   assert.equal($('#viewer .viewer-status').textContent,'已复制代码');
@@ -317,19 +328,20 @@ test('在插图中复制完整代码，保留 JSON 和 SKILL.md 的语法、缩�
     assert.equal(writes.at(-1),b.closest('.ink-snippet').querySelector('code').textContent);
     count++;
   }
-  assert.equal(count,15);
+  assert.equal(count,16);
 });
 
 test('搜索只出现在 HTML 图文中的命令时切回图文版并定位到命中行',t=>{
   const { $, search }=reader(t,'#building-apps-69');
-  $('#building-apps-69 [data-image=original]').click();
-  assert($('#building-apps-69 .illustration').hidden);
+  $('[id="building-apps/tla-plus-reproduction"] [data-image=original]').click();
+  assert($('[id="building-apps/tla-plus-reproduction"] .illustration').hidden);
   $('.reading-tools .back').click();
   const hit=search('tlc2.TLC -config Fixed.cfg').find(el=>el.dataset.entry==='building-apps');
   assert(hit);
+  assert.equal(hit.querySelector('.entry-main').hash,'#building-apps/tla-plus-reproduction');
   hit.querySelector('.entry-main').click();
   assert.equal($('.story.active').id,'building-apps');
-  assert.equal($('.story.active .spotlight').id,'building-apps-69');
+  assert.equal($('.story.active .spotlight').id,'building-apps/tla-plus-reproduction');
   assert(!$('.spotlight .illustration').hidden);
   assert.match($('.spotlight .illustration .hit-line').textContent,/tlc2\.TLC -config Fixed\.cfg/);
   $('.reading-tools .back').click();
@@ -337,7 +349,7 @@ test('搜索只出现在 HTML 图文中的命令时切回图文版并定位到�
   const [result]=search('Continue in cloud in the session’s ··· menu');
   result.querySelector('.entry-main').click();
   assert.equal($('html').dataset.mode,'both');
-  assert.match($('#building-apps-82 td:last-child .ink.hit-line [lang=en]').textContent,/Continue in cloud/);
+  assert.match($('[id="building-apps/session-switching"] td:last-child .ink.hit-line [lang=en]').textContent,/Continue in cloud/);
 });
 
 test('排版直接使用最新图译，缺少布局或有未使用的图译时构建报错',async()=>{
@@ -354,12 +366,12 @@ test('排版直接使用最新图译，缺少布局或有未使用的图译时�
   assert.throws(()=>illustration(fig),/未编排的图译序号|插图缺少原文/);
 });
 
-test('32 张封面只在点击后打开外站，阅读页不带播放器或视频预加载',t=>{
+test('40 张封面只在点击后打开外站，阅读页不带播放器或视频预加载',t=>{
   const { $, all } = reader(t,'#claude-code-today',{local:true});
   assert.equal(all('video,audio,source,track,iframe,embed,object,[data-seek],link[rel=preload],link[rel=prefetch]').length,0);
   assert($('meta[http-equiv="Content-Security-Policy"]').content.includes("media-src 'none'"));
-  assert.equal(all('.unit.video a.online-video').length,32);
-  assert.equal(all('.unit.video a.online-video[href^="https://x.com/"]').length,12);
+  assert.equal(all('.unit.video a.online-video').length,40);
+  assert.equal(all('.unit.video a.online-video[href^="https://x.com/"]').length,20);
   assert.equal(all('.unit.video a.online-video[href^="https://video.twimg.com/"]').length,20);
   assert.equal(all('.story').slice(0,15).reduce((n,story)=>n+story.querySelectorAll('.unit.figure img').length,0),98);
   assert.equal(all('#bigger-work .unit.figure img').length,27);
@@ -473,7 +485,7 @@ test('切换排序保留筛选、搜索命中和收藏，回车打开当前结�
   assert.deepEqual(visible(),['bigger-work','software-singularity','often-wrong']);
   const result = search('虚拟的指令').find(el=>el.dataset.entry==='software-singularity');
   const target = result.querySelector('a').hash;
-  assert.match(target,/^#software-singularity-\d+$/);
+  assert.equal(target,'#software-singularity/software-era');
   sortBy('oldest');
   result.querySelector('a').click();
   assert.equal('#'+$('.spotlight').id,target);
@@ -530,7 +542,7 @@ test('直接以 file URL 打开，禁用存储时仍能排序、导航、查找�
   assert($('.spotlight .zh').textContent.includes('虚拟的指令'));
 });
 
-test('新文的章节、原文和图译可定位，旧文章收藏仍有效', t=>{
+test('大任务指南的章节、原文和图译可定位，旧文章收藏仍有效', t=>{
   const { $, all, search }=reader(t,'#bigger-work',{storage:{'yidu:saved':'["opus-5-6"]'}});
   assert.equal($('.active .source').href,'https://x.com/addyosmani/article/2136723307953262903');
   assert.equal($('.active h1 .zh').textContent,'如何把更大的任务交给 Claude Code');
@@ -542,7 +554,7 @@ test('新文的章节、原文和图译可定位，旧文章收藏仍有效', t=
   assert.equal($('.active .body .unit:last-child .illustration').dataset.layout,'bigger-work/27');
   assert(!$('.active .body .unit:last-child img').hasAttribute('src'));
   assert.equal($('.active .body .unit:last-child [data-image=original]').dataset.original,'assets/bigger-work/figure-27.png');
-  const goal = $('#bigger-work-31 .en a');
+  const goal = $('[id="bigger-work/define-the-outcome/p-4"] .en a');
   assert.equal(goal.textContent,'/goal,');
   assert.equal(goal.querySelector('strong').textContent,'/goal');
   assert.equal(goal.href,'https://code.claude.com/docs/en/goal');
@@ -552,7 +564,7 @@ test('新文的章节、原文和图译可定位，旧文章收藏仍有效', t=
   $('.reading-tools .back').click();
   const hit=search('最小失败用例').find(r=>r.dataset.entry==='bigger-work');
   hit.querySelector('.entry-main').click();
-  assert.equal($('.active .spotlight').id,'bigger-work-8');
+  assert.equal($('.active .spotlight').id,'bigger-work/app-verification');
   assert($('.active .spotlight .translation').open);
   assert.match($('.active .hit-line dd').textContent,/最小失败用例/);
 });
@@ -569,7 +581,7 @@ test('任务提示词能按语言复制，命令与 JSON 只有原文入口，�
   Object.defineProperty(w.navigator,'clipboard',{value:{writeText:async text=>writes.push(text)}});
   $('.modes [data-mode=zh]').click();
   for (const group of groups) {
-    const id=group.querySelector('.unit').id;
+    const id=group.querySelector('.unit > .legacy-anchor').id;
     const b=article.blocks[Number(id.split('-').at(-1))-1];
     const buttons=[...group.querySelectorAll('button[data-copy]')];
     assert.deepEqual(buttons.map(el=>el.dataset.copy),b.verbatim?['literal']:['en','zh']);
@@ -585,6 +597,49 @@ test('任务提示词能按语言复制，命令与 JSON 只有原文入口，�
   }
   assert(writes.includes('git status\n/ship'));
   assert(writes.includes('/run-skill-generator'));
+});
+
+test('Blender 指南区分八条提示词与六个示例，零件坐标、命令和 Python 缩进可原样复制', async t=>{
+  const { $, all, w }=reader(t,'#claude-blender',{local:true});
+  const { loadCollection }=await import('../site/collection.mjs');
+  const doc=loadCollection().find(d=>d.slug==='claude-blender');
+  assert.equal($('.active .source').href,'https://x.com/ditherxyz/status/2135843391292510690');
+  assert.equal($('.active time').dateTime,'2026-12-23');
+  assert.equal(all('.active .toc nav a').length,16);
+  assert.equal(all('.active .body .unit').length,148);
+  assert.equal(all('.active .unit.figure').length,14);
+  assert.equal(all('.active .unit.video a[href^="https://x.com/"]').length,8);
+  assert.match($('[id="claude-blender/limitations/p-2"] .zh').textContent,/36 秒/);
+  const groups=all('.active .prompt-set');
+  assert.deepEqual(groups.map(g=>g.querySelector('.copy-tools span').textContent),
+    ['PROMPT','Shell','Shell','/model','PROMPT','CLAUDE.md','PROMPT','parts.json',
+      'PROMPT','PROMPT','PROMPT','PROMPT','Python','PROMPT']);
+  const copied=new Map();
+  const writes=[];
+  Object.defineProperty(w.navigator,'clipboard',{value:{writeText:async text=>writes.push(text)}});
+  $('.modes [data-mode=zh]').click();
+  for(const g of groups) {
+    const n=Number(g.querySelector('pre > .legacy-anchor').id.split('-').at(-1));
+    const b=doc.blocks[n-1];
+    const buttons=[...g.querySelectorAll('[data-copy]')];
+    assert.deepEqual(buttons.map(el=>el.dataset.copy),[39,43,81,99].includes(n)?['literal']:['en','zh']);
+    for(const button of buttons) {
+      const lang=button.dataset.copy;
+      button.click();
+      assert.equal(writes.length,1);
+      const text=writes.pop();
+      assert.equal(text,lang==='zh'?b.zh:b.en);
+      copied.set(n+'-'+lang,text);
+    }
+  }
+  const parts=JSON.parse(copied.get('81-literal'));
+  assert.deepEqual(parts.handle.at,[0,1,34.2]);
+  assert.equal(parts.handle.on,'post_l');
+  assert.equal(parts.post_l.at[2]+parts.post_l.size[2]/2,parts.handle.at[2]-parts.handle.size[2]/2);
+  assert.match(copied.get('99-literal'),/\n    if gap > 0\.01:\n        bad \+= 1/);
+  assert.match(copied.get('54-zh'),/^\/model opusplan   /m);
+  assert.match(copied.get('66-zh'),/\.venv\/bin\/python/);
+  assert.match(copied.get('114-zh'),/五个带时间标记的点/);
 });
 
 test('从图片预览可以返回，正文与图译不被改写',t=>{
@@ -603,6 +658,46 @@ test('从图片预览可以返回，正文与图译不被改写',t=>{
   assert.equal(fig.innerHTML,before);
 });
 
+test('旧编号就地换成章节名，后退、前进和搜索仍定位到同一标题、段落或图片', async t => {
+  const { $, w, doc, search } = reader(t,'#agent-testing-46',{width:1280});
+  const heading = 'agent-testing/tla-plus-specs';
+  const check = (id, old) => {
+    assert.equal(w.location.hash,'#'+id);
+    assert.equal($('.active .spotlight'),doc.getElementById(id));
+    assert.equal($('.active .spotlight'),doc.getElementById('agent-testing-'+old).parentElement);
+  };
+  check(heading,46);
+  assert.equal($('.spotlight .en').textContent,'TLA+ specs');
+  assert.equal(w.history.length,1);
+  $('.modes [data-mode=zh]').click();
+  $('.active .toc a[href="#agent-testing/property-based-tests"]').click();
+  check('agent-testing/property-based-tests',36);
+  assert.equal(w.history.length,2);
+  function travel(method) {
+    return new Promise(resolve => {
+      w.addEventListener('popstate',resolve,{once:true});
+      w.history[method]();
+    });
+  }
+  await travel('back');
+  check(heading,46);
+  await travel('forward');
+  check('agent-testing/property-based-tests',36);
+  $('.active .toc a[href="#agent-testing/tla-plus-specs"]').click();
+  check(heading,46);
+  for (const [query, id, number] of [
+    ['TLA+ 规格说明',heading,46],
+    ['queueing, and distributed protocols',heading+'/p-1',47],
+    ['TLA+ 模型检验','agent-testing/tla-plus-model-checking',48],
+  ]) {
+    $('.reading-tools .back').click();
+    const link = search(query).find(el=>el.dataset.entry==='agent-testing').querySelector('.entry-main');
+    assert.equal(link.hash,'#'+id);
+    link.click();
+    check(id,number);
+  }
+});
+
 test('宽屏固定目录随文章更新，切换小节不收起，没有分章的文章不占位', t => {
   const { $, all, w } = reader(t,'#code-review-62',{width:1280});
   const button=$('.masthead [data-action=chapters]');
@@ -612,10 +707,10 @@ test('宽屏固定目录随文章更新，切换小节不收起，没有分章�
   assert.equal(button.getAttribute('aria-controls'),toc.id);
   assert.equal(button.getAttribute('aria-expanded'),'true');
   assert.deepEqual(all('.active .toc nav a').map(a=>a.hash),all('.active .body :is(h2,h3)').map(h=>'#'+h.id));
-  const sub=$('.active .toc a.subheading[href="#code-review-69"]');
+  const sub=$('.active .toc a.subheading[href="#code-review/merge-queue-and-rollouts"]');
   sub.click();
   assert.equal(w.location.hash,sub.hash);
-  assert.equal($('.spotlight').id,'code-review-69');
+  assert.equal($('.spotlight').id,'code-review/merge-queue-and-rollouts');
   assert(toc.open && !$('#outline').open);
   $('.active .toc [data-action=beginning]').click();
   assert.equal(w.location.hash,'#code-review');
@@ -660,22 +755,23 @@ test('同一标题区分继续阅读和目录跳转，滚动后跨宽度重新�
     };
   });
   const current=()=>$('.active .toc [aria-current="location"]').hash;
-  const target=$('#code-review-62');
+  const target=$('[id="code-review/risk-based-approval"]');
+  assert.equal($('#code-review-62').parentElement,target);
   const edge=64+22;
-  assert.equal($('.resume a').hash,'#code-review-62');
+  assert.equal($('.resume a').hash,'#code-review/risk-based-approval');
   $('.resume a').click();
   await frame();
   assert.equal(target.getBoundingClientRect().top,edge-50);
-  assert.equal(current(),'#code-review-62');
-  $('.active .toc a[href="#code-review-62"]').click();
+  assert.equal(current(),'#code-review/risk-based-approval');
+  $('.active .toc a[href="#code-review/risk-based-approval"]').click();
   await frame();
   assert.equal(target.getBoundingClientRect().top,edge);
-  const paragraph=$('#code-review-70');
+  const paragraph=$('[id="code-review/merge-queue-and-rollouts/p-1"]');
   w.scrollBy(0,paragraph.getBoundingClientRect().top-edge+25);
   w.dispatchEvent(new w.Event('scroll'));
   await frame();
-  assert.equal(current(),'#code-review-69');
-  assert.equal(w.location.hash,'#code-review-62');
+  assert.equal(current(),'#code-review/merge-queue-and-rollouts');
+  assert.equal(w.location.hash,'#code-review/risk-based-approval');
   w.innerWidth=390;
   w.dispatchEvent(new w.Event('resize'));
   await frame();
@@ -683,13 +779,13 @@ test('同一标题区分继续阅读和目录跳转，滚动后跨宽度重新�
   assert(!$('html').classList.contains('has-rail'));
   $('[data-action=chapters]').click();
   assert($('#outline').open);
-  assert.equal($('#outline [aria-current]').hash,'#code-review-69');
+  assert.equal($('#outline [aria-current]').hash,'#code-review/merge-queue-and-rollouts');
   w.innerWidth=1280;
   w.dispatchEvent(new w.Event('resize'));
   await frame();
   assert(!$('#outline').open && $('.active .toc').open);
   assert.equal(paragraph.getBoundingClientRect().top,edge-25);
-  assert.equal(current(),'#code-review-69');
+  assert.equal(current(),'#code-review/merge-queue-and-rollouts');
 });
 
 test('窄屏顶部目录不受桌面收起偏好影响，只展示当前文章，点击章节后关闭并定位到对应标题', t => {
@@ -717,7 +813,7 @@ test('窄屏顶部目录不受桌面收起偏好影响，只展示当前文章�
 
 test('完整复制多段提示，保留省略号与换行，剪贴板不可用时选中译文供手动复制',async t=>{
   const { $, w } = reader(t,'#opus-5-6');
-  const group = $('#opus-5-6-45').closest('.prompt-set');
+  const group = $('[id="opus-5-6/full-problem/p-11"]').closest('.prompt-set');
   const { loadCollection } = await import('../site/collection.mjs');
   const blocks = loadCollection().find(d=>d.slug==='opus-5-6').blocks.slice(44,49);
   assert.equal(group.querySelectorAll('.unit').length,5);

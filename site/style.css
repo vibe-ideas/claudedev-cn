@@ -177,6 +177,7 @@ mark { color: var(--accent); background: var(--wash) }
 [data-mode=en] .toc .en { display: block }
 .body { font-size: var(--size) }
 .unit { position: relative; margin: 0 0 1.8em }
+.legacy-anchor { position: absolute; top: 0; left: 0; pointer-events: none }
 .en,.zh,.literal { display: block; white-space: pre-wrap }
 .unit .en,.unit .literal { font: 1.06em/1.62 var(--serif); color: var(--soft) }
 .unit .zh { font: .98em/1.92 var(--sans); letter-spacing: .012em; margin-top: .55em; line-break: strict }

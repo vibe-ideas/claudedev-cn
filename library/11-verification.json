@@ -13,6 +13,7 @@
   "blocks": [
     {
       "type": "figure",
+      "anchor": "test-types",
       "src": "https://pbs.twimg.com/media/HXS3lWqbkAAWZHW?format=jpg&name=medium",
       "file": "assets/verification/figure-01.jpg",
       "width": 1200,
@@ -78,6 +79,7 @@
     },
     {
       "type": "heading",
+      "anchor": "three-kinds-of-tests",
       "en": "Not all tests are created equal: 3 tests worth investing in",
       "zh": "测试各有所长，哪三类最值得投入？"
     },
@@ -98,6 +100,7 @@
     },
     {
       "type": "subheading",
+      "anchor": "end-to-end-tests",
       "en": "E2E tests",
       "zh": "端到端测试（E2E）"
     },
@@ -113,6 +116,7 @@
     },
     {
       "type": "figure",
+      "anchor": "checkout-failure",
       "src": "https://pbs.twimg.com/media/HXT0UI1aEAABki1.jpg",
       "file": "assets/verification/figure-02.jpg",
       "width": 1200,
@@ -177,6 +181,7 @@
     },
     {
       "type": "subheading",
+      "anchor": "property-tests",
       "en": "Property tests: constraints that can’t break",
       "zh": "属性测试要守住那些不能被打破的约束"
     },
@@ -237,6 +242,7 @@
     },
     {
       "type": "subheading",
+      "anchor": "differential-tests",
       "en": "Differential tests: the old system is the oracle",
       "zh": "差分测试用旧系统来判定对错"
     },
@@ -258,6 +264,7 @@
     },
     {
       "type": "heading",
+      "anchor": "team-practices",
       "en": "How the Claude Code team thinks about verification",
       "zh": "Claude Code 团队如何看待验证"
     },
@@ -274,6 +281,7 @@
     },
     {
       "type": "subheading",
+      "anchor": "run-the-change",
       "en": "Verification means running the change",
       "zh": "验证意味着把改动真正跑起来"
     },
@@ -304,6 +312,7 @@
     },
     {
       "type": "subheading",
+      "anchor": "failing-tests",
       "en": "Failing tests require human attention",
       "zh": "测试失败时，需要人来关注"
     },
@@ -314,6 +323,7 @@
     },
     {
       "type": "subheading",
+      "anchor": "code-owners",
       "en": "Code owners write their own checks",
       "zh": "代码负责人自己写检查"
     },
@@ -324,6 +334,7 @@
     },
     {
       "type": "subheading",
+      "anchor": "diff-based-checks",
       "en": "Reliability checks trigger on the diff",
       "zh": "根据代码差异触发可靠性检查"
     },
@@ -339,6 +350,7 @@
     },
     {
       "type": "subheading",
+      "anchor": "review-rounds",
       "en": "One reviewer, multiple rounds",
       "zh": "一个评审者，多轮评审"
     },
@@ -360,6 +372,7 @@
     },
     {
       "type": "subheading",
+      "anchor": "independent-checks",
       "en": "Changes can't modify their own checks",
       "zh": "改动不能修改用来评判它自己的检查"
     },
@@ -396,6 +409,7 @@
     },
     {
       "type": "subheading",
+      "anchor": "observe-mode",
       "en": "Start a new gate in observe mode",
       "zh": "新的提交门禁先用观察模式"
     },
@@ -421,6 +435,7 @@
     },
     {
       "type": "subheading",
+      "anchor": "testing-your-checks",
       "en": "Test your checks on what actually matters",
       "zh": "用真正重要的问题检验你的检查"
     },
@@ -468,6 +483,7 @@
     },
     {
       "type": "subheading",
+      "anchor": "missed-bugs",
       "en": "Turn misses into rules",
       "zh": "把漏掉的问题变成规则"
     },
@@ -493,6 +509,7 @@
     },
     {
       "type": "heading",
+      "anchor": "good-tests",
       "en": "Good tests, good results.",
       "zh": "好测试带来好结果"
     },
@@ -508,6 +525,7 @@
     },
     {
       "type": "figure",
+      "anchor": "pangram-report",
       "src": "https://pbs.twimg.com/media/HXS_404aQAAle_6.png",
       "file": "assets/verification/figure-03.png",
       "width": 864,

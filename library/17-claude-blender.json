@@ -1,0 +1,1315 @@
+{
+  "index": 17,
+  "slug": "claude-blender",
+  "author": "Dither",
+  "date": "2026-12-23",
+  "kind": "X 长文",
+  "url": "https://x.com/ditherxyz/status/2135843391292510690",
+  "canonical": "https://x.com/ditherxyz/article/2135843391292510690",
+  "title": {
+    "en": "Claude + Blender: The Full 3D Guide for Opus 5.6 and Sonnet 5.6",
+    "zh": "Claude + Blender：Opus 5.6 与 Sonnet 5.6 的 3D 创作完整指南"
+  },
+  "note": "译注　版本、价格和测试结果沿用作者 2026 年 12 月 23 日的记录。作者用 Opus 5.6 实测了无界面流程，文末说明了实时连接步骤、模型分工和提示词的来历。",
+  "blocks": [
+    {
+      "type": "p",
+      "en": "opus 5.6 can build a whole fncking city and you're wasting it on a donut like a dumbass\n\nfull claude + blender guide, setup and 8 prompts ↓",
+      "zh": "Opus 5.6 他妈的都能建一整座城了，你倒好，跟个傻子似的拿它做甜甜圈。\n\nClaude + Blender 完整指南，附配置步骤和 8 条提示词 ↓"
+    },
+    {
+      "type": "figure",
+      "anchor": "boombox-wireframe",
+      "src": "https://pbs.twimg.com/media/HaQEq06WIAA-Fwi?format=jpg&name=orig",
+      "original": "https://x.com/ditherxyz/article/2135843391292510690/media/2135837257084837888",
+      "file": "assets/claude-blender/figure-01.jpg",
+      "width": 2500,
+      "height": 1000,
+      "caption": "封面 · 从手提收录机的渲染图到线框模型",
+      "rows": [
+        [
+          "OPUS + SONNET 5.6",
+          "Opus 与 Sonnet 5.6"
+        ],
+        [
+          "full 3D guide",
+          "3D 创作完整指南"
+        ],
+        [
+          "Objects 24",
+          "物体 24 个"
+        ],
+        [
+          "Triangles 26,184",
+          "三角面 26,184 个"
+        ],
+        [
+          "Gaps 0",
+          "间隙 0 处"
+        ],
+        [
+          "CLAUDE + BLENDER",
+          "用 Claude 操作 Blender"
+        ],
+        [
+          "handle 40 × 3 × 2.4",
+          "提手 40 × 3 × 2.4"
+        ],
+        [
+          "post_r 2 × 3 × 7",
+          "右支柱 2 × 3 × 7"
+        ]
+      ]
+    },
+    {
+      "type": "p",
+      "en": "Claude built me a rainy Tokyo street out of Python files. 1.3 million polygons, 2,379 separate water droplets on one can, zero graphics cards. I never opened Blender.",
+      "zh": "Claude 用几份 Python 文件，给我搭出了一条雨中的东京街道。130 万个多边形，光一个易拉罐上就有 2,379 颗独立的水珠，一块显卡都没用上。我连 Blender 都没打开过。"
+    },
+    {
+      "type": "p",
+      "en": "Most people type “make a cool 3D scene”, get a pile of grey boxes and blame the model. The model is rarely the problem. It got no sizes, no reference and no way to check its own work.",
+      "zh": "大多数人敲一句「做个很酷的 3D 场景」，拿到一堆灰盒子，转头就怪模型。问题很少出在模型身上。你没给它尺寸，没给它参考图，也没给它办法检查自己做得对不对。"
+    },
+    {
+      "type": "p",
+      "en": "This guide fixes those three things.",
+      "zh": "这篇指南就来解决这三个问题。"
+    },
+    {
+      "type": "p",
+      "en": "The timing is good too. Opus 5.6 and Sonnet 5.6 came out together on December 21, 2026. The same evening Claude’s account posted Opus building the Golden Gate Bridge in 3D software, dawn to night, with only a mouse and a keyboard.",
+      "zh": "时机也正好。Opus 5.6 和 Sonnet 5.6 在 2026 年 12 月 21 日一同发布。当晚，Claude 官方账号就发了一段视频，展示 Opus 如何只用鼠标和键盘，在 3D 软件里搭出金门大桥从黎明到夜晚的景象。"
+    },
+    {
+      "type": "quote",
+      "en": "Opus 5.6 and Opus 5.5 each build the Golden Gate Bridge from dawn to night in 3D software with computer use, working only with a mouse and keyboard.",
+      "by": "claudeai",
+      "url": "https://x.com/claudeai/status/2135145201278599414",
+      "zh": "Opus 5.6 和 Opus 5.5 分别通过「电脑操作」（computer use）功能，仅用鼠标和键盘，在 3D 软件中搭建了从黎明到夜晚的金门大桥。"
+    },
+    {
+      "type": "video",
+      "anchor": "opus-comparison",
+      "poster": "assets/claude-blender/poster-01.webp",
+      "description": "Claude 对比演示 · Opus 5.5 和 5.6 通过鼠标和键盘搭建金门大桥",
+      "url": "https://x.com/claudeai/status/2135145201278599414",
+      "original": "https://pbs.twimg.com/amplify_video_thumb/2135139179268812800/img/24bH1TfnP1sJvNCF?format=webp&name=medium",
+      "width": 1200,
+      "height": 675
+    },
+    {
+      "type": "p",
+      "en": "You can point either model at Blender on your own machine today, and Blender is free. Below: both ways to connect them, how to split the work between Opus and Sonnet, the project rules I use, the prompts, and a 20-line script that catches parts floating in the air.",
+      "zh": "现在就能让这两个模型中的任意一个操作你电脑上的 Blender，而且 Blender 是免费的。下面我会讲两种连接方法、Opus 和 Sonnet 怎么分工，再给出我用的项目规则、提示词，以及一段能找出悬空零件的 20 行脚本。"
+    },
+    {
+      "type": "p",
+      "en": "Every picture of the boombox below comes from one small project: 24 parts, three Python and JSON files, rendered on 4 CPU cores with no graphics card.",
+      "zh": "下面所有手提收录机的图片都出自同一个小项目。整台机器有 24 个零件，Python 和 JSON 文件加起来只有 3 个，渲染只用了 4 个 CPU 核心，没用显卡。"
+    },
+    {
+      "type": "heading",
+      "anchor": "quick-start",
+      "en": "The short version",
+      "zh": "先说要点"
+    },
+    {
+      "type": "ul",
+      "en": "Want to watch it build? Use the official Blender connector in Claude Desktop.",
+      "zh": "想看着它一步步搭模型？用 Claude Desktop 里的 Blender 官方连接器。"
+    },
+    {
+      "type": "ul",
+      "en": "Want long builds, many versions or renders overnight? Use Claude Code with Blender’s Python package. The app never opens.",
+      "zh": "建模耗时长、要做很多版本，或是想让它渲染一整夜？用 Claude Code 配合 Blender 的 Python 包。全程不用打开 Blender 应用。"
+    },
+    {
+      "type": "ul",
+      "en": "Opus 5.6 plans and builds the hard parts. Sonnet 5.6 runs the approved plan at half the token price.",
+      "zh": "让 Opus 5.6 做规划、搭建难做的部分。方案定下来后交给 Sonnet 5.6 执行，每个 token 的价格只要一半。"
+    },
+    {
+      "type": "ul",
+      "en": "Write sizes in a file before any geometry exists.",
+      "zh": "在创建任何几何体之前，先把尺寸写进文件。"
+    },
+    {
+      "type": "ul",
+      "en": "One stage per prompt: blockout, bevels, materials, light.",
+      "zh": "每条提示词只做一个阶段，依次是搭大形、做倒角、上材质、打光。"
+    },
+    {
+      "type": "ul",
+      "en": "Make Claude render and open the picture after every stage.",
+      "zh": "每个阶段结束后，都让 Claude 渲染一张图，自己打开看。"
+    },
+    {
+      "type": "ul",
+      "en": "Check contact between parts with code. A render can hide a gap.",
+      "zh": "用代码检查零件之间是否贴合。光看渲染图，可能看不出有缝。"
+    },
+    {
+      "type": "heading",
+      "anchor": "connection-options",
+      "en": "1. Two ways to connect Claude to Blender",
+      "zh": "1. 把 Claude 接到 Blender 的两种方法"
+    },
+    {
+      "type": "figure",
+      "anchor": "connection-diagram",
+      "src": "https://pbs.twimg.com/media/HaQE5POXAAA0x_g?format=jpg&name=orig",
+      "original": "https://x.com/ditherxyz/article/2135843391292510690/media/2135837504666271744",
+      "file": "assets/claude-blender/figure-02.jpg",
+      "width": 2400,
+      "height": 1350,
+      "caption": "两种接入方式 · 实时操作和无界面渲染",
+      "rows": [
+        [
+          "TWO WAYS IN",
+          "两种接入方式"
+        ],
+        [
+          "live or headless",
+          "实时操作或无界面运行"
+        ],
+        [
+          "Live",
+          "实时操作"
+        ],
+        [
+          "Blender is open, you watch it build",
+          "开着 Blender，看它一步步建模"
+        ],
+        [
+          "File   Edit   Render   Window   Help",
+          "文件   编辑   渲染   窗口   帮助"
+        ],
+        [
+          "body",
+          "机身"
+        ],
+        [
+          "handle",
+          "提手"
+        ],
+        [
+          "post_l",
+          "左支柱"
+        ],
+        [
+          "post_r",
+          "右支柱"
+        ],
+        [
+          "ring_l",
+          "左喇叭外圈"
+        ],
+        [
+          "ring_r",
+          "右喇叭外圈"
+        ],
+        [
+          "deck",
+          "磁带仓"
+        ],
+        [
+          "dial",
+          "调谐刻度盘"
+        ],
+        [
+          "Claude Desktop\nor Claude Code",
+          "Claude Desktop\n或 Claude Code"
+        ],
+        [
+          "MCP server\nlocalhost:9876",
+          "MCP 服务器\nlocalhost:9876"
+        ],
+        [
+          "Headless",
+          "无界面运行"
+        ],
+        [
+          "scripts and long renders, no window",
+          "用脚本跑长时间渲染，不开窗口"
+        ],
+        [
+          "$ python studio.py final out.png",
+          "运行命令 python studio.py final out.png"
+        ],
+        [
+          "PARTS 24 GAPS 0 TRIS 26184",
+          "零件 24 个，间隙 0 处，三角面 26184 个"
+        ],
+        [
+          "fix, render again",
+          "修正后重新渲染"
+        ],
+        [
+          "Script\nPython file",
+          "脚本\nPython 文件"
+        ],
+        [
+          "bpy\npip package",
+          "bpy\npip 包"
+        ],
+        [
+          "PNG\nClaude looks",
+          "PNG\nClaude 看图"
+        ]
+      ]
+    },
+    {
+      "type": "p",
+      "en": "The live way uses MCP, a standard that lets Claude call tools in other programs. Blender stays open, Claude sends it Python, and you see objects appear. It is good for learning, for fixing a scene you already have, and for small models.",
+      "zh": "实时操作用的是 MCP。这套标准让 Claude 能调用其他程序里的工具。Blender 一直开着，Claude 向它发送 Python 代码，你能看见物体一个个出现在场景里。这种方式适合学习、修改已有场景，也适合做小模型。"
+    },
+    {
+      "type": "p",
+      "en": "The headless way skips the window. Claude Code writes Python files, runs them, gets a PNG and looks at it. The model lives in text files, so you can rebuild it from zero, change one number, or go back to yesterday’s version.",
+      "zh": "无界面模式省去了窗口。Claude Code 编写并运行 Python 文件，得到一张 PNG，再打开看。模型保存在文本文件里，所以你可以从零重建、只改一个数字，或者退回昨天的版本。"
+    },
+    {
+      "type": "p",
+      "en": "I built everything in this guide the headless way. The live setup below follows the published install steps, and I have not run that connector myself.",
+      "zh": "这篇指南里的东西全是我用无界面模式做的。下面的实时连接步骤照着公开的安装说明写成，那个连接器我自己没跑过。"
+    },
+    {
+      "type": "heading",
+      "anchor": "claude-desktop",
+      "en": "2. Live setup with Claude Desktop",
+      "zh": "2. 用 Claude Desktop 实时连接"
+    },
+    {
+      "type": "p",
+      "en": "The official connector was announced on April 28.",
+      "zh": "官方在 4 月 28 日公布了这款连接器。"
+    },
+    {
+      "type": "quote",
+      "en": "Claude now connects to the tools creative professionals already use.\n\nWith the new Blender connector, you can debug a scene, build new tools, or batch-apply changes across every object, directly from Claude.",
+      "by": "claudeai",
+      "url": "https://x.com/claudeai/status/2049143438281445811",
+      "zh": "现在，Claude 可以连接创意工作者日常使用的工具了。\n\n有了新的 Blender 连接器，你可以直接在 Claude 里调试场景、开发新工具，或者批量修改场景中的所有物体。"
+    },
+    {
+      "type": "video",
+      "anchor": "connector-demo",
+      "poster": "assets/claude-blender/poster-02.jpg",
+      "description": "Claude 官方演示 · 在 Blender 中借助连接器批量修改物体",
+      "url": "https://x.com/claudeai/status/2049143438281445811",
+      "original": "https://pbs.twimg.com/media/HHAFgitW8AA3O9K?format=jpg&name=medium",
+      "width": 1200,
+      "height": 675
+    },
+    {
+      "type": "ol",
+      "en": "Install the current Blender. The add-on version I checked asks for Blender 5.1 or newer, and 5.3.1 is out with 67 fixes.",
+      "zh": "安装最新版 Blender。我查看的插件版本要求 Blender 5.1 或更高版本。5.3.1 也已经发布，包含 67 项修复。"
+    },
+    {
+      "type": "ol",
+      "en": "In Claude Desktop open Connectors, search for Blender, click Add. It works on every plan, including Free.",
+      "zh": "在 Claude Desktop 里打开 Connectors（连接器），搜索 Blender，点击 Add（添加）。所有套餐都能用，包括免费版。"
+    },
+    {
+      "type": "ol",
+      "en": "In Blender open Preferences > System and turn on Allow Online Access.",
+      "zh": "在 Blender 中打开 Preferences（偏好设置）> System（系统），启用 Allow Online Access（允许在线访问）。"
+    },
+    {
+      "type": "ol",
+      "en": "Open blender.org/lab/mcp-server and drag the install link into the Blender window. The first drag adds the Blender Lab repository. Drag it again to install the add-on.",
+      "zh": "打开 blender.org/lab/mcp-server，把安装链接拖进 Blender 窗口。第一次拖入会添加 Blender Lab 仓库。再拖一次就会安装插件。",
+      "links": [
+        [
+          "blender.org/lab/mcp-server",
+          "https://blender.org/lab/mcp-server"
+        ]
+      ]
+    },
+    {
+      "type": "ol",
+      "en": "Open the add-on’s settings and check that it says the server is running. If your version shows a switch for code execution, it has to be on for Claude to build anything.",
+      "zh": "打开插件设置，确认上面显示服务器正在运行。如果你的版本有允许执行代码的开关，得先打开它，Claude 才能动手建模。"
+    },
+    {
+      "type": "ol",
+      "en": "Save an empty file, then send the first prompt below.",
+      "zh": "保存一个空文件，然后发送下面这条提示词。"
+    },
+    {
+      "type": "code",
+      "en": "Look at the open Blender scene and list every object with its size in centimeters.\nThen add a cube 10 cm wide, sitting on the ground, and tell me the height of its lowest point.\nDo not change anything else.",
+      "zh": "查看当前打开的 Blender 场景，列出所有物体，逐一标出尺寸，单位为厘米。\n然后添加一个宽 10 厘米、底面落在地面上的立方体，告诉我它最低点的高度。\n除此之外什么都不要改。",
+      "prompt": true
+    },
+    {
+      "type": "p",
+      "en": "If the lowest point comes back as 0, the connection works and Claude understands your units.",
+      "zh": "如果返回的最低点高度是 0，说明连接正常，Claude 也理解了你用的单位。"
+    },
+    {
+      "type": "p",
+      "en": "This runs in the desktop app. The claude.ai website in a browser cannot reach Blender on your computer.",
+      "zh": "这套操作要在桌面应用里做。浏览器里的 claude.ai 网站连不上你电脑上的 Blender。"
+    },
+    {
+      "type": "heading",
+      "anchor": "claude-code",
+      "en": "3. Live setup with Claude Code",
+      "zh": "3. 用 Claude Code 实时连接"
+    },
+    {
+      "type": "p",
+      "en": "You need git and uv installed, plus the same add-on running in Blender.",
+      "zh": "你需要装好 git 和 uv，并让前面那个插件在 Blender 里运行。"
+    },
+    {
+      "type": "code",
+      "en": "git clone https://projects.blender.org/lab/blender_mcp.git ~/src/blender_mcp\nclaude mcp add --scope project --transport stdio blender -- uv run --directory ~/src/blender_mcp/mcp blender-mcp\nclaude mcp list",
+      "verbatim": "安装和检查 MCP 连接的命令，按原文保留路径与参数。",
+      "prompt": true,
+      "copyLabel": "Shell"
+    },
+    {
+      "type": "p",
+      "en": "The last command should show blender as connected. There is also a popular community add-on for the same job. Both use port 9876, so run one of them, never two.",
+      "zh": "最后一条命令应该会显示 blender 已连接。社区也有一款很受欢迎的插件能做同样的事。两者都用 9876 端口，只能选一个运行，千万别同时开。"
+    },
+    {
+      "type": "heading",
+      "anchor": "headless-setup",
+      "en": "4. Headless setup, no Blender window",
+      "zh": "4. 配置无界面模式，全程不打开 Blender 窗口"
+    },
+    {
+      "type": "p",
+      "en": "Blender is also a Python package. On my machine it needed Python 3.13:",
+      "zh": "Blender 也可以当作 Python 包来用。在我的机器上，它需要 Python 3.13。"
+    },
+    {
+      "type": "code",
+      "en": "uv venv --python 3.13\nuv pip install bpy==5.3.1\n.venv/bin/python -c \"import bpy; print(bpy.app.version_string)\"",
+      "verbatim": "创建虚拟环境、安装 bpy 及打印版本号的命令，按原文保留。",
+      "prompt": true,
+      "copyLabel": "Shell"
+    },
+    {
+      "type": "p",
+      "en": "If it prints 5.3.1, open Claude Code in that folder. That is the whole install.",
+      "zh": "如果输出是 5.3.1，就在这个文件夹里打开 Claude Code。安装到这里就完成了。"
+    },
+    {
+      "type": "heading",
+      "anchor": "opus-vs-sonnet",
+      "en": "5. Opus or Sonnet: how to split the work",
+      "zh": "5. Opus 和 Sonnet 怎么分工"
+    },
+    {
+      "type": "figure",
+      "anchor": "model-comparison",
+      "src": "https://pbs.twimg.com/media/HaQFXXWWMAA2d8I?format=jpg&name=orig",
+      "original": "https://x.com/ditherxyz/article/2135843391292510690/media/2135838022243332096",
+      "file": "assets/claude-blender/figure-03.jpg",
+      "width": 2400,
+      "height": 1350,
+      "caption": "Opus 和 Sonnet 的分工、价格与 BenchCAD 得分",
+      "rows": [
+        [
+          "OPUS BUILDS, SONNET RUNS",
+          "Opus 建模，Sonnet 执行"
+        ],
+        [
+          "Opus 5.6",
+          "Opus 5.6 模型"
+        ],
+        [
+          "$4 in / $20 out per million tokens",
+          "每百万 token 输入 4 美元，输出 20 美元"
+        ],
+        [
+          "BenchCAD with tools: 91.4%",
+          "BenchCAD（使用工具）得分 91.4%"
+        ],
+        [
+          "reads the reference",
+          "解读参考图"
+        ],
+        [
+          "writes parts.json",
+          "编写 parts.json"
+        ],
+        [
+          "builds the geometry",
+          "搭建几何体"
+        ],
+        [
+          "finds the worst problem",
+          "找出最严重的问题"
+        ],
+        [
+          "Sonnet 5.6",
+          "Sonnet 5.6 模型"
+        ],
+        [
+          "$2 in / $10 out per million tokens",
+          "每百万 token 输入 2 美元，输出 10 美元"
+        ],
+        [
+          "BenchCAD with tools: 82.0%",
+          "BenchCAD（使用工具）得分 82.0%"
+        ],
+        [
+          "runs an approved plan",
+          "执行已批准的方案"
+        ],
+        [
+          "color and size variants",
+          "制作不同配色和尺寸的版本"
+        ],
+        [
+          "renames, exports, batches",
+          "重命名、导出、批量处理"
+        ],
+        [
+          "default on the free plan",
+          "免费版默认使用"
+        ],
+        [
+          "In Claude Code, /model opusplan uses Opus for the plan and Sonnet for the work",
+          "在 Claude Code 中，/model opusplan 让 Opus 做规划，Sonnet 来执行"
+        ]
+      ]
+    },
+    {
+      "type": "p",
+      "en": "Opus 5.6 scores 91.4% on BenchCAD with tools, a test of rebuilding 3D parts as code. Sonnet 5.6 scores 82.0%. Opus costs $4 in and $20 out per million tokens, Sonnet costs $2 and $10.",
+      "zh": "BenchCAD 考的是用代码重建 3D 零件的能力。在允许使用工具的情况下，Opus 5.6 得分为 91.4%，Sonnet 5.6 为 82.0%。按每百万 token 计，Opus 的输入价是 4 美元，输出价是 20 美元。Sonnet 分别是 2 美元和 10 美元。"
+    },
+    {
+      "type": "p",
+      "en": "Give Opus 5.6 the work where a mistake spreads: reading the reference, writing parts.json, building the geometry, judging the render.",
+      "em": [
+        [
+          "B",
+          "Give Opus 5.6"
+        ]
+      ],
+      "zh": "一处出错就会牵连后续的工作，交给 Opus 5.6。比如看懂参考图、写 parts.json、搭建几何体、评判渲染效果。"
+    },
+    {
+      "type": "p",
+      "en": "Give Sonnet 5.6 the work where the answer is already decided: running an approved plan, color and size variants, renames, exports, batch renders. Anthropic calls it more dependable for high-volume work than Sonnet 5.5.",
+      "em": [
+        [
+          "B",
+          "Give Sonnet 5.6"
+        ]
+      ],
+      "zh": "已经拿定主意的活，交给 Sonnet 5.6。比如执行已批准的方案、做不同配色和尺寸的版本、重命名、导出、批量渲染。Anthropic 称，在处理大批量任务时，它比 Sonnet 5.5 更可靠。"
+    },
+    {
+      "type": "p",
+      "en": "Sonnet can also catch small visual errors. In Claude’s own demo of design bugs it fixed 10 of 11 mismatches, some as small as two pixels.",
+      "zh": "Sonnet 也能发现细微的视觉偏差。Claude 官方演示排查设计问题时，11 处不一致里它修好了 10 处，有的只差两个像素。"
+    },
+    {
+      "type": "quote",
+      "en": "Early testers have found Sonnet 5.6’s responses clearer and easier to read than those of Sonnet 5.5.\n\nIt also spots design bugs and corrects the underlying code. Of the subsample of mismatches in this video, it fixed 10 of 11, some as small as two pixels.",
+      "by": "claudeai",
+      "url": "https://x.com/claudeai/status/2135097197054034363",
+      "zh": "早期测试者发现，Sonnet 5.6 的回答比 Sonnet 5.5 更清楚，也更好读。\n\n它还能发现设计上的问题，修正背后的代码。视频抽取了 11 处与设计不符的地方，它修好了其中 10 处，有的偏差小到只有两个像素。"
+    },
+    {
+      "type": "video",
+      "anchor": "sonnet-demo",
+      "poster": "assets/claude-blender/poster-03.webp",
+      "description": "Claude 官方演示 · Sonnet 5.6 比对设计稿与应用界面，修正偏差",
+      "url": "https://x.com/claudeai/status/2135097197054034363",
+      "original": "https://pbs.twimg.com/amplify_video_thumb/2135086530406367232/img/oOwiMn1XaSfIV7ix?format=webp&name=medium",
+      "width": 1200,
+      "height": 675
+    },
+    {
+      "type": "p",
+      "en": "In Claude Code you can switch by hand, or let it switch for you:",
+      "zh": "在 Claude Code 里，你可以手动切换模型，也可以让它自动切换。"
+    },
+    {
+      "type": "code",
+      "en": "/model opus       Opus 5.6 for everything\n/model sonnet     Sonnet 5.6 for everything\n/model opusplan   Opus in plan mode, Sonnet when the work starts",
+      "zh": "/model opus       全程使用 Opus 5.6\n/model sonnet     全程使用 Sonnet 5.6\n/model opusplan   规划模式用 Opus，动手执行时用 Sonnet",
+      "prompt": true,
+      "copyLabel": "/model"
+    },
+    {
+      "type": "p",
+      "en": "Both 5.6 models need Claude Code 2.1.354 or newer.",
+      "zh": "两款 5.6 模型都要求 Claude Code 2.1.354 或更高版本。"
+    },
+    {
+      "type": "p",
+      "en": "I would start with opusplan. Opus thinks about sizes and order, you approve the plan, Sonnet writes the files. If the same part comes back wrong twice, switch to Opus for that part.",
+      "zh": "我会先用 opusplan。Opus 考虑尺寸和先后顺序，你批准方案，再由 Sonnet 写文件。要是同一个零件连做两次都不对，就把这个零件交给 Opus。"
+    },
+    {
+      "type": "p",
+      "en": "The handoff works better when Sonnet gets limits:",
+      "zh": "交接时，把能动和不能动的地方告诉 Sonnet，效果会更好。"
+    },
+    {
+      "type": "code",
+      "en": "parts.json is approved. Make three variants of this model:\n1. The same shape, body color cream.\n2. Body 20% wider. Move the feet, posts and handle so nothing floats.\n3. No handle and no posts.\nSave each one as its own parts file. Do not touch build.py.\nRun the gap check on all three and show me the output. If a gap is not zero, fix that variant only.",
+      "zh": "parts.json 已经通过审核。请基于这个模型做三个版本，分别按以下要求修改。\n1. 形状不变，机身改成奶油色。\n2. 机身加宽 20%。移动底脚、支柱和提手，确保没有零件悬空。\n3. 去掉提手和支柱。\n每个版本单独保存一份零件文件。不要改动 build.py。\n三个版本都跑一遍间隙检查，把输出给我看。哪个版本的间隙不为零，就只修那个版本。",
+      "prompt": true
+    },
+    {
+      "type": "p",
+      "en": "No paid plan? Sonnet 5.6 is the default model for Free users, and the Blender connector works on Free. That makes the live setup from section 2 a zero-dollar way to try this.",
+      "zh": "没订付费套餐？免费用户的默认模型就是 Sonnet 5.6，免费版也能用 Blender 连接器。按第 2 节的方法实时连接，一分钱都不用花就能试。"
+    },
+    {
+      "type": "p",
+      "en": "There is also Fable 5.2 at $8 and $40. I would only call it for a part that Opus got wrong two times in a row.",
+      "zh": "另外还有 Fable 5.2，每百万 token 输入 8 美元，输出 40 美元。只有 Opus 连着两次做错同一个零件，我才会请它出手。"
+    },
+    {
+      "type": "p",
+      "en": "Anthropic posted Opus 5.5 and 5.6 on the same dinosaur prompt. Compare the two before you decide an old model is good enough.",
+      "zh": "Anthropic 发过一段对比视频，给 Opus 5.5 和 5.6 的是同一条恐龙提示词。先看看两边的结果，再决定老模型够不够用。"
+    },
+    {
+      "type": "quote",
+      "en": "Claude Opus 5.5 and Claude Opus 5.6 got the same prompt for a dinosaur in a forest, made in 3D software.",
+      "by": "claudeai",
+      "url": "https://x.com/claudeai/status/2135145199773073510",
+      "zh": "我们给 Claude Opus 5.5 和 Claude Opus 5.6 同一条提示词，让它们用 3D 软件制作森林中的一只恐龙。"
+    },
+    {
+      "type": "video",
+      "anchor": "dinosaur-animation",
+      "poster": "assets/claude-blender/poster-04.webp",
+      "description": "Claude 对比演示 · 两代 Opus 用同一条提示词制作森林里的恐龙",
+      "url": "https://x.com/claudeai/status/2135145199773073510",
+      "original": "https://pbs.twimg.com/amplify_video_thumb/2135140741865197568/img/kAT3gHDk1O70CRMB?format=webp&name=medium",
+      "width": 1200,
+      "height": 675
+    },
+    {
+      "type": "heading",
+      "anchor": "claude-md",
+      "en": "6. Put the rules in CLAUDE.md",
+      "zh": "6. 把规则写进 CLAUDE.md"
+    },
+    {
+      "type": "p",
+      "en": "Claude Code reads this file at the start of every session. Without it you repeat the same five complaints in every chat.",
+      "zh": "每次会话开始，Claude Code 都会读取这个文件。少了它，每次聊天你都得把那五句牢骚再说一遍。"
+    },
+    {
+      "type": "code",
+      "en": "# 3D project rules\n\n- Blender 5.3 through bpy, run with .venv/bin/python. Cycles on CPU.\n- parts.json holds every size and position in centimeters. Never type a size into the code.\n- X is width, Y is depth (front is negative), Z is up. The ground is Z = 0.\n- Every part has a name and an \"on\" field: the part it touches.\n- Work in stages: grey, bevel, final. Do not start the next stage until I say so.\n- After every change run the gap check, then render, then open the PNG and look at it.\n- Report three things: number of gaps, triangle count, and the worst problem you can see.\n- If something looks wrong, change one thing and render again.\n- Never overwrite my .blend file. Save a new version.",
+      "zh": "# 3D 项目规则\n\n- 通过 bpy 使用 Blender 5.3，用 .venv/bin/python 运行。用 CPU 跑 Cycles 渲染。\n- 所有尺寸和位置都写在 parts.json 里，单位为厘米。绝不把尺寸直接写进代码。\n- X 轴表示宽度，Y 轴表示深度（负方向朝前），Z 轴向上。地面位于 Z = 0。\n- 每个零件都有名称和一个 \"on\" 字段，后者指明它与哪个零件接触。\n- 分阶段工作，依次是 grey、bevel、final。没等我发话，不要进入下一阶段。\n- 每次修改后，先运行间隙检查，再渲染，最后打开 PNG 看图。\n- 汇报三件事，分别是间隙数量、三角面数，以及你看得出来的最严重的问题。\n- 如果看着不对，一次只改一处，然后重新渲染。\n- 绝不覆盖我的 .blend 文件。另存为新版本。",
+      "prompt": true,
+      "copyLabel": "CLAUDE.md"
+    },
+    {
+      "type": "p",
+      "en": "The last report line matters most. Ask “does it look good?” and you get a yes. Ask for the worst problem and you get something to fix.",
+      "zh": "汇报要求里，最后一项最重要。你问「好看吗？」得到的回答就是「好看」。让它指出最严重的问题，你才知道该改哪里。"
+    },
+    {
+      "type": "heading",
+      "anchor": "measurable-references",
+      "en": "7. Pick a reference you can measure",
+      "zh": "7. 选一张能量出尺寸的参考图"
+    },
+    {
+      "type": "p",
+      "en": "“Make a cool retro boombox” leaves a hundred decisions to luck. Before the first prompt, get:",
+      "zh": "只说「做一台很酷的复古手提收录机」，就有上百处细节只能碰运气。发第一条提示词之前，先准备好这几样东西。"
+    },
+    {
+      "type": "ul",
+      "en": "One real size. Total width is enough, the rest can be counted from the photo.",
+      "zh": "一个真实尺寸。知道总宽度就够了，其余尺寸都能从照片上按比例推算。"
+    },
+    {
+      "type": "ul",
+      "en": "A straight front view, and a side view if the depth matters.",
+      "zh": "一张正面平视图。如果前后进深很重要，再来一张侧视图。"
+    },
+    {
+      "type": "ul",
+      "en": "A list of parts you can name. If you cannot name it, Claude will guess it.",
+      "zh": "一份你能叫出名字的零件清单。你叫不上名字的，Claude 就只能猜。"
+    },
+    {
+      "type": "p",
+      "en": "Felix Rieseberg gave Opus two photos to turn into Blender scenes. Claude drove Blender through Python and scored its own work by counting pixels that matched the photo.",
+      "zh": "Felix Rieseberg 给了 Opus 两张照片，让它在 Blender 中还原成场景。Claude 通过 Python 操作 Blender，数一数渲染结果和照片有多少像素吻合，给自己的作品打分。"
+    },
+    {
+      "type": "quote",
+      "en": "Claude is finally getting good at 3D modeling. I've given Opus two photos to turn into 3D scenes in Blender and it absolutely crushed it.\n\nClaude controlled Blender through Python and judged its work by comparing the number of matching pixels between photo and scene.",
+      "by": "felixrieseberg",
+      "url": "https://x.com/felixrieseberg/status/2119777031336452518",
+      "zh": "Claude 终于开始擅长 3D 建模了。我给了 Opus 两张照片，让它在 Blender 中还原成 3D 场景，结果它做得太漂亮了。\n\nClaude 通过 Python 控制 Blender，再用照片与场景之间相互吻合的像素数量来评判自己的作品。"
+    },
+    {
+      "type": "video",
+      "anchor": "photo-reconstruction",
+      "poster": "assets/claude-blender/poster-05.webp",
+      "description": "Felix Rieseberg 演示 · 根据照片在 Blender 里重建场景",
+      "url": "https://x.com/felixrieseberg/status/2119777031336452518",
+      "original": "https://pbs.twimg.com/amplify_video_thumb/2119688146027941888/img/MzJ_r6PG7uvfImQw?format=webp&name=medium",
+      "width": 1200,
+      "height": 675
+    },
+    {
+      "type": "p",
+      "en": "Send this with your reference:",
+      "zh": "把这段话和参考图一起发过去。"
+    },
+    {
+      "type": "code",
+      "en": "Here is the front view of the object. The real width is 44 cm.\nDo not write any Blender code yet.\n1. List every separate part you can see.\n2. Estimate each size in cm from the known width.\n3. Mark the numbers you are unsure about.\nAsk me about the unsure ones, at most five questions.",
+      "zh": "这是物体的正视图。实物宽 44 厘米。\n先不要写任何 Blender 代码。\n1. 列出你能看见的每一个独立零件。\n2. 根据已知宽度，估算每个零件的尺寸，单位为厘米。\n3. 标出你拿不准的数字。\n就拿不准的地方向我提问，最多问五个问题。",
+      "prompt": true
+    },
+    {
+      "type": "heading",
+      "anchor": "dimensions-before-geometry",
+      "en": "8. Write the numbers before the geometry",
+      "zh": "8. 先写尺寸，再建几何体"
+    },
+    {
+      "type": "figure",
+      "anchor": "boombox-dimensions",
+      "src": "https://pbs.twimg.com/media/HaQF55xWsAA4r7Y?format=jpg&name=orig",
+      "original": "https://x.com/ditherxyz/article/2135843391292510690/media/2135838615598968832",
+      "file": "assets/claude-blender/figure-04.jpg",
+      "width": 2400,
+      "height": 1350,
+      "caption": "收录机尺寸图 · parts.json 里的零件与接触关系",
+      "rows": [
+        [
+          "NUMBERS BEFORE GEOMETRY",
+          "先定尺寸，再建几何体"
+        ],
+        [
+          "drawn straight from parts.json, centimeters",
+          "直接按 parts.json 绘制，单位为厘米"
+        ],
+        [
+          "handle\n40 × 3 × 2.4, on post_l",
+          "提手\n40 × 3 × 2.4，架在左支柱上"
+        ],
+        [
+          "body\n44 × 13 × 24, on nothing",
+          "机身\n44 × 13 × 24，未指定支撑件"
+        ],
+        [
+          "ring_l\n14 wide, on face",
+          "左喇叭外圈\n宽 14，装在面板上"
+        ],
+        [
+          "post_r\n2 × 3 × 7, on body",
+          "右支柱\n2 × 3 × 7，装在机身上"
+        ],
+        [
+          "key_5\n3 × 3 × 1.4, on body",
+          "第 5 个按键\n3 × 3 × 1.4，装在机身上"
+        ],
+        [
+          "dial\n36 × 0.8 × 3, on face",
+          "调谐刻度盘\n36 × 0.8 × 3，装在面板上"
+        ],
+        [
+          "deck\n9 × 1 × 7, on face",
+          "磁带仓\n9 × 1 × 7，装在面板上"
+        ],
+        [
+          "44 cm",
+          "44 厘米"
+        ]
+      ]
+    },
+    {
+      "type": "p",
+      "en": "Now the parts list becomes a file. Four lines from mine:",
+      "zh": "现在把零件清单写成文件。下面是我那份文件里的四条记录。"
+    },
+    {
+      "type": "code",
+      "en": "{\n  \"body\":   {\"shape\": \"box\", \"size\": [44, 13, 24], \"at\": [0, 0, 14],     \"on\": null,     \"color\": \"orange\"},\n  \"face\":   {\"shape\": \"box\", \"size\": [41, 1, 21],  \"at\": [0, -7, 14],    \"on\": \"body\",   \"color\": \"black\"},\n  \"post_l\": {\"shape\": \"box\", \"size\": [2, 3, 7],    \"at\": [-19, 1, 29.5], \"on\": \"body\",   \"color\": \"black\"},\n  \"handle\": {\"shape\": \"box\", \"size\": [40, 3, 2.4], \"at\": [0, 1, 34.2],   \"on\": \"post_l\", \"color\": \"chrome\"}\n}",
+      "verbatim": "parts.json 的四条记录，键名、数字、缩进与枚举值保持原样。",
+      "prompt": true,
+      "copyLabel": "parts.json"
+    },
+    {
+      "type": "p",
+      "en": "The “on” field is the useful one. It says what holds each part, so a script can check it later.",
+      "zh": "真正派得上用场的是「on」字段。它说明每个零件靠什么支撑，之后就能用脚本来检查。"
+    },
+    {
+      "type": "p",
+      "en": "It also makes edits cheap. A wider handle is one number, and the Python code stays the same.",
+      "zh": "这样改起来也省事。想把提手加宽，只改一个数字就行，Python 代码一行都不用动。"
+    },
+    {
+      "type": "code",
+      "en": "Write parts.json from the list we agreed on. Units are centimeters, the ground is Z = 0.\nEach part gets: shape, size, at (its center), on (the part it touches), color.\nThen add up the heights and show me the math: do the feet reach Z = 0, does the handle rest on its posts?\nNo Blender code yet.",
+      "zh": "根据我们定下来的清单编写 parts.json。单位为厘米，地面位于 Z = 0。\n为每个零件填写 shape、size、at（中心位置）、on（与它接触的零件）、color。\n然后把各段高度加起来，把计算过程列给我看。底脚有没有落在 Z = 0 上？提手有没有架在支柱上？\n先别写 Blender 代码。",
+      "prompt": true
+    },
+    {
+      "type": "heading",
+      "anchor": "three-pass-modeling",
+      "en": "9. Build in three passes",
+      "zh": "9. 分三遍建模"
+    },
+    {
+      "type": "figure",
+      "anchor": "modeling-stages",
+      "src": "https://pbs.twimg.com/media/HaQGB9rXgAAR-ZU?format=jpg&name=orig",
+      "original": "https://x.com/ditherxyz/article/2135843391292510690/media/2135838754086551552",
+      "file": "assets/claude-blender/figure-05.jpg",
+      "width": 2400,
+      "height": 1350,
+      "caption": "同一份脚本的三个阶段 · 大形、倒角、材质",
+      "rows": [
+        [
+          "ONE SCRIPT, THREE PASSES",
+          "一份脚本，分三遍做"
+        ],
+        [
+          "24 parts, 4 CPU cores, no graphics card",
+          "24 个零件，4 个 CPU 核心，没用显卡"
+        ],
+        [
+          "1\nblockout",
+          "第 1 遍\n搭大形"
+        ],
+        [
+          "9,768 triangles",
+          "9,768 个三角面"
+        ],
+        [
+          "2\nbevels",
+          "第 2 遍\n做倒角"
+        ],
+        [
+          "26,184 triangles",
+          "26,184 个三角面"
+        ],
+        [
+          "3\nmaterials",
+          "第 3 遍\n上材质"
+        ],
+        [
+          "26,184 triangles",
+          "26,184 个三角面"
+        ]
+      ]
+    },
+    {
+      "type": "p",
+      "en": "Pass one is grey boxes and cylinders. Judge proportions here and nothing else. A wrong proportion costs one number now, and a redo after the materials are on.",
+      "zh": "第一遍只用灰色的长方体和圆柱体。这时只看比例，其他一概不管。比例不对，现在改一个数字就够了，等上完材质再改就得返工。"
+    },
+    {
+      "type": "p",
+      "en": "Pass two is bevels. Real objects have no perfectly sharp edges, and a rounded edge catches light. The triangle count went from 9,768 to 26,184, and the shape started to look manufactured.",
+      "zh": "第二遍做倒角。现实中的物体没有绝对锋利的棱边，磨圆的边缘能接住光。三角面数从 9,768 增至 26,184，模型开始有了工业制品的样子。"
+    },
+    {
+      "type": "p",
+      "en": "Pass three is materials and light. Every object uses the same five values: three for color, one for roughness, one for metal.",
+      "zh": "第三遍上材质、打光。每个物体都用同样的五个参数，三个表示颜色，一个表示粗糙度，一个表示金属度。"
+    },
+    {
+      "type": "code",
+      "en": "Write build.py. It reads parts.json and builds every part with bpy.\nIt takes one argument, the stage: grey, bevel or final.\ngrey = plain shapes, one grey material.\nbevel = the same shapes with rounded edges, the body rounder than the rest.\nfinal = real materials by the color field.\nRun only the grey stage, render it, open the picture and tell me which proportion looks most wrong.",
+      "zh": "编写 build.py，让它读取 parts.json，并用 bpy 搭建每一个零件。\n它只接受一个参数，指定当前阶段，可选 grey、bevel 或 final。\ngrey = 只用基础形体，统一用一种灰色材质。\nbevel = 保留原有形体，把边缘倒圆，机身的圆角要比其他零件大。\nfinal = 按 color 字段赋予实际材质。\n只运行 grey 阶段，渲染后打开图片，告诉我哪一处比例看起来最不对劲。",
+      "prompt": true
+    },
+    {
+      "type": "p",
+      "en": "When the blockout is right:",
+      "zh": "大形的比例确认无误后，再发这一条。"
+    },
+    {
+      "type": "code",
+      "en": "The proportions are approved, do not move anything.\nRun the bevel stage from the same camera and compare it with the grey render.\nTell me which edges are still too sharp or too soft.",
+      "zh": "比例已确认，不要移动任何东西。\n保持同一机位，运行 bevel 阶段，把结果与 grey 阶段的渲染图作比较。\n告诉我哪些边缘依然太尖，哪些又太圆了。",
+      "prompt": true
+    },
+    {
+      "type": "p",
+      "en": "And then:",
+      "zh": "然后是这一条。"
+    },
+    {
+      "type": "code",
+      "en": "Run the final stage. One large soft light from the upper left, one weak cool light from the right, one behind.\nLook at the render and check: does metal look like metal, do black parts keep their shape, is anything overexposed?\nFix the worst one and render again. Stop after three rounds.",
+      "zh": "运行 final 阶段。左上方放一盏大面积柔光灯，右侧放一盏较弱的冷光灯，后方再放一盏灯。\n查看渲染图，逐项检查。金属看起来像金属吗？黑色零件的轮廓还清楚吗？有没有哪里过曝？\n修正最严重的问题，再渲染一次。做满三轮就停。",
+      "prompt": true
+    },
+    {
+      "type": "heading",
+      "anchor": "gap-detection",
+      "en": "10. Let a script find the gaps",
+      "zh": "10. 让脚本找出间隙"
+    },
+    {
+      "type": "figure",
+      "anchor": "handle-gap",
+      "src": "https://pbs.twimg.com/media/HaQGPjlXEAAwT-w?format=jpg&name=orig",
+      "original": "https://x.com/ditherxyz/article/2135843391292510690/media/2135838987600203776",
+      "file": "assets/claude-blender/figure-06.jpg",
+      "width": 2400,
+      "height": 1350,
+      "caption": "找出悬空的提手 · 修正 20 毫米间隙前后",
+      "rows": [
+        [
+          "FIND THE FLOATING PART",
+          "找出悬空的零件"
+        ],
+        [
+          "GAP handle -> post_l 20.0 mm",
+          "提手与左支柱之间有 20.0 毫米的间隙"
+        ],
+        [
+          "PARTS 24 GAPS 1",
+          "24 个零件，1 处间隙"
+        ],
+        [
+          "PARTS 24 GAPS 0",
+          "24 个零件，0 处间隙"
+        ]
+      ]
+    },
+    {
+      "type": "p",
+      "en": "I raised the handle by 2 cm on purpose. In this render you can see it. A 1 mm gap would slip past you until the camera moves in close.",
+      "zh": "我故意把提手抬高了 2 厘米。这张渲染图里一眼就能看出来。要是缝隙只有 1 毫米，镜头没推近，你多半就漏掉了。"
+    },
+    {
+      "type": "p",
+      "en": "The script compares the bounding box of each part with the part it should touch:",
+      "zh": "脚本把每个零件的包围盒，和它应该接触的那个零件的包围盒作比较。"
+    },
+    {
+      "type": "code",
+      "en": "import bpy, json\nfrom mathutils import Vector\n\nparts = json.load(open(\"/full/path/parts.json\"))\n\ndef bounds(o):\n    c = [o.matrix_world @ Vector(v) for v in o.bound_box]\n    return [min(p[i] for p in c) for i in range(3)], [max(p[i] for p in c) for i in range(3)]\n\nbpy.context.view_layer.update()\nbad = 0\nfor name, p in parts.items():\n    if not p[\"on\"]:\n        continue\n    (a0, a1), (b0, b1) = bounds(bpy.data.objects[name]), bounds(bpy.data.objects[p[\"on\"]])\n    gap = max(max(a0[i] - b1[i], b0[i] - a1[i]) for i in range(3)) * 1000\n    if gap > 0.01:\n        bad += 1\n        print(\"GAP\", name, \"->\", p[\"on\"], round(gap, 2), \"mm\")\nprint(\"PARTS\", len(parts), \"GAPS\", bad)",
+      "verbatim": "Python 间隙检查脚本，保留原文缩进、路径占位符和输出字符串。",
+      "prompt": true,
+      "copyLabel": "Python"
+    },
+    {
+      "type": "p",
+      "en": "It reads parts.json and expects object names in Blender to match the names in the file, at a scale of 1 unit = 1 meter. The broken handle printed “GAP handle -> post_l 20.0 mm”.",
+      "zh": "脚本读取 parts.json，要求 Blender 中的物体名与文件里的名称一致，比例为 1 个单位等于 1 米。提手悬空时，脚本打印出「GAP handle -> post_l 20.0 mm」。"
+    },
+    {
+      "type": "p",
+      "en": "It has a limit. Bounding boxes are rectangles around the part, so for curved or tilted parts zero gaps means “probably touching”. Look at those up close.",
+      "zh": "它也有局限。包围盒只是框住零件的长方体，所以遇到弯曲或倾斜的零件，零间隙只能说明「很可能碰到了」。这些地方得拉近了看。"
+    },
+    {
+      "type": "heading",
+      "anchor": "scene-building",
+      "en": "11. From one object to a whole scene",
+      "zh": "11. 从一个物体到一整个场景"
+    },
+    {
+      "type": "figure",
+      "anchor": "tokyo-alley",
+      "src": "https://pbs.twimg.com/media/HaQGbNgWAAEQLuo?format=jpg&name=orig",
+      "original": "https://x.com/ditherxyz/article/2135843391292510690/media/2135839187832012801",
+      "file": "assets/claude-blender/figure-07.jpg",
+      "width": 2400,
+      "height": 1350,
+      "caption": "用 Python 搭建东京雨巷 · 全景与三处细节",
+      "rows": [
+        [
+          "A WHOLE STREET FROM PYTHON",
+          "用 Python 搭出一整条街"
+        ],
+        [
+          "the street",
+          "街景"
+        ],
+        [
+          "the cat",
+          "猫"
+        ],
+        [
+          "the machine",
+          "自动售货机"
+        ],
+        [
+          "the can",
+          "易拉罐"
+        ],
+        [
+          "1.3M polygons",
+          "130 万个多边形"
+        ],
+        [
+          "541 frames",
+          "541 帧"
+        ],
+        [
+          "2,379 droplets",
+          "2,379 颗水珠"
+        ],
+        [
+          "0 graphics cards",
+          "0 块显卡"
+        ],
+        [
+          "some props: Poly Haven",
+          "部分道具来自 Poly Haven"
+        ]
+      ],
+      "note": "街景中的招牌和包装是模型材质。ラーメン 是拉面，焼き鳥 是烤鸡肉串，罐上的汽水名是 NAMI SODA。"
+    },
+    {
+      "type": "p",
+      "en": "This Tokyo side street was built the same way: Opus 5.6, Python files, no Blender window. The first version was 541 frames for 22.5 seconds, 1.3 million polygons, 2,379 separate water droplets on the can. It took about 24 seconds per frame at 720p, around 4.5 hours in total on the same 4 cores.",
+      "zh": "这条东京小巷也是这么搭出来的。用 Opus 5.6 写 Python 文件，不开 Blender 窗口。第一版共 541 帧，时长 22.5 秒，场景里有 130 万个多边形，易拉罐上有 2,379 颗独立的水珠。以 720p 渲染，每帧约需 24 秒，同样用那 4 个核心，总共花了约 4.5 小时。\n\n〔译注　按 541 帧、每帧约 24 秒估算，渲染约需 3.6 小时。原文没有说明总耗时 4.5 小时是否还包括其他步骤。〕"
+    },
+    {
+      "type": "p",
+      "en": "What changes when the scene gets big:",
+      "zh": "场景大了，做法也得跟着变。"
+    },
+    {
+      "type": "ul",
+      "en": "Split the code by job. Mine is textures, scene, render, final picture. A color change should not rebuild the street.",
+      "zh": "按用途拆分代码。我分成纹理、场景、渲染、最终出图四部分。改个颜色，没必要把整条街重建一遍。"
+    },
+    {
+      "type": "ul",
+      "en": "Build one object at a time in its own empty file, then place it.",
+      "zh": "每次只建一个物体，在单独的空文件里做好，再放进场景。"
+    },
+    {
+      "type": "ul",
+      "en": "Check motion on tiny frames first. At 384 pixels wide a frame took 1.6 seconds, so a bad camera move cost me minutes.",
+      "zh": "先用很小的画面测试运动效果。画面宽 384 像素时，一帧只要 1.6 秒，运镜搞砸一次，也就损失几分钟。"
+    },
+    {
+      "type": "ul",
+      "en": "Save every frame as its own file and skip the finished ones. A crash at hour three then costs one frame.",
+      "zh": "每帧单独存成一个文件，渲染时跳过已完成的帧。这样即使跑到第三个小时崩溃，也只损失一帧。"
+    },
+    {
+      "type": "ul",
+      "en": "Repair with a crop. If only the cat is wrong, render only the cat’s rectangle.",
+      "zh": "局部出错就只渲染局部。要是只有猫不对，就只渲染框住猫的那块矩形区域。"
+    },
+    {
+      "type": "ul",
+      "en": "Do not model what already exists for free. My street uses some Poly Haven textures and props, and Blender 5.3 can load a light version of that library from its extensions.",
+      "zh": "有现成的免费素材，就别从头建模。我的街景用了 Poly Haven 的一些纹理和道具，Blender 5.3 可以通过扩展加载这个素材库的轻量版。"
+    },
+    {
+      "type": "quote",
+      "en": "Blender 5.3 is out! And guess what? It comes with Poly Haven in the box!\n\nThe official #b3d extension platform now supports asset libraries, and a “lite” version of our library is available there for everyone :) Just open Blender > preferences > extensions > enable ours, and a bunch of collections of our assets are at your fingertips (including some demo scenes!)\n\nWe aim to add more content over time as we get closer to our funding goals, more info here: blog.polyhaven.com/liberating-our…\n\nThanks for all the help getting us set up there @dfelinto  ❤️",
+      "links": [
+        [
+          "#b3d",
+          "https://x.com/hashtag/b3d?src=hashtag_click"
+        ],
+        [
+          "blog.polyhaven.com/liberating-our…",
+          "https://blog.polyhaven.com/liberating-our-blender-add-on/"
+        ],
+        [
+          "@dfelinto",
+          "https://x.com/dfelinto"
+        ]
+      ],
+      "by": "polyhaven",
+      "url": "https://x.com/polyhaven/status/2120910172117680589",
+      "zh": "Blender 5.3 发布啦！猜怎么着？现在 Blender 自带 Poly Haven 了！\n\n官方 #b3d 扩展平台已经支持资产库了，我们也在上面为大家提供了素材库的「轻量版」 :) 只要打开 Blender > 偏好设置 > 扩展，启用我们的扩展，就能随手用上成套的素材（还包括一些示例场景！）。\n\n随着筹资目标逐步实现，我们计划陆续加入更多内容。详情见 blog.polyhaven.com/liberating-our…\n\n感谢 @dfelinto 为帮我们入驻平台所做的一切 ❤️"
+    },
+    {
+      "type": "video",
+      "anchor": "poly-haven",
+      "poster": "assets/claude-blender/poster-06.webp",
+      "description": "Poly Haven 演示 · 在 Blender 5.3 里使用轻量版素材库",
+      "url": "https://x.com/polyhaven/status/2120910172117680589",
+      "original": "https://pbs.twimg.com/amplify_video_thumb/2120909994228936704/img/xwCvjMSxPY5HUNgP?format=webp&name=medium",
+      "width": 1200,
+      "height": 656
+    },
+    {
+      "type": "code",
+      "en": "Plan this scene before building it. Give me:\n1. A list of objects, and for each one: build it in code, or take it from Poly Haven.\n2. A top view with positions in meters.\n3. The camera path as five points with times.\n4. What to test at low resolution before the long render.\nWait for my OK.",
+      "zh": "先规划好这个场景再动手搭建。请给我以下内容。\n1. 物体清单，逐一注明是用代码建模，还是从 Poly Haven 获取。\n2. 一张标出各物体位置的俯视图，单位为米。\n3. 用五个带时间标记的点表示相机路径。\n4. 开始长时间渲染前，需要先用低分辨率测试哪些内容。\n等我确认后再继续。",
+      "prompt": true
+    },
+    {
+      "type": "heading",
+      "anchor": "file-safety",
+      "en": "12. Protect your files",
+      "zh": "12. 保护好你的文件"
+    },
+    {
+      "type": "p",
+      "en": "The connector lets Claude run Python inside Blender, and Blender Lab itself warns that nothing guards your data from that code.",
+      "zh": "连接器允许 Claude 在 Blender 内运行 Python。Blender Lab 自己也提醒过，这些代码能接触到你的数据，中间没有任何防护。"
+    },
+    {
+      "type": "ul",
+      "en": "Work on a copy, never on the only .blend file.",
+      "zh": "只在副本上操作，千万别拿仅有的一份 .blend 文件来试。"
+    },
+    {
+      "type": "ul",
+      "en": "Keep client files and private folders away from the project folder.",
+      "zh": "把客户文件和私人文件夹放在项目目录之外。"
+    },
+    {
+      "type": "ul",
+      "en": "Save by hand before a big prompt. In the live setup changes stay unsaved until you save them in Blender.",
+      "zh": "发出涉及大量改动的提示词之前，先手动保存。实时连接时，必须在 Blender 里点保存，改动才会写入文件。"
+    },
+    {
+      "type": "ul",
+      "en": "Do not run random scripts or .blend files from strangers through it.",
+      "zh": "不要通过它随意运行陌生人给的脚本或 .blend 文件。"
+    },
+    {
+      "type": "heading",
+      "anchor": "troubleshooting",
+      "en": "13. When it breaks",
+      "zh": "13. 出了问题怎么办"
+    },
+    {
+      "type": "ul",
+      "en": "Claude cannot see Blender. The add-on is not running, or you are in the browser version of Claude.",
+      "zh": "Claude 找不到 Blender。可能是插件没在运行，也可能是你用的是网页版 Claude。"
+    },
+    {
+      "type": "ul",
+      "en": "It worked, then stopped. A second Claude window or a second add-on is holding port 9876. Close one.",
+      "zh": "刚才还好好的，突然就不行了。另一个 Claude 窗口或第二个插件占着 9876 端口。关掉其中一个。"
+    },
+    {
+      "type": "ul",
+      "en": "A long command dies. Live requests time out after 300 seconds. Split the job, or move the render to the headless way.",
+      "zh": "长时间运行的命令中途挂了。实时请求会在 300 秒后超时。把任务拆小，或者改用无界面模式渲染。"
+    },
+    {
+      "type": "ul",
+      "en": "Everything is huge or tiny. Units got mixed. Ask for the size of one known part in centimeters.",
+      "zh": "所有东西都大得离谱，或者小得看不见。单位混用了。挑一个你知道尺寸的零件，让 Claude 报出它的尺寸，单位用厘米。"
+    },
+    {
+      "type": "ul",
+      "en": "The render is black. No light, or the camera is inside an object. Ask Claude to print both positions.",
+      "zh": "渲染出来一片黑。可能没打光，也可能是相机在物体内部。让 Claude 打印出光源和相机各自的位置。"
+    },
+    {
+      "type": "ul",
+      "en": "It looks like plastic. Same roughness on every material, no bevels, or one flat light.",
+      "zh": "看起来像塑料。可能是所有材质的粗糙度都一样，没做倒角，或者只打了一盏缺乏层次感的平光。"
+    },
+    {
+      "type": "ul",
+      "en": "Every fix breaks something else. The prompt is too big. Go back to the last good version and change one part.",
+      "zh": "每修一处，就弄坏另一处。提示词包揽的事太多了。退回上一个正常的版本，只改一个零件。"
+    },
+    {
+      "type": "heading",
+      "anchor": "further-reading",
+      "en": "Who to study next",
+      "zh": "接下来可以跟谁学"
+    },
+    {
+      "type": "p",
+      "en": "Matthew Abides zoomed into a rally car that Opus 5.6 built in Blender: 7.6 million polygons, 1,935 parts, and 1,251 stitches on one glove, each its own model.",
+      "zh": "Matthew Abides 把镜头推近，展示了 Opus 5.6 在 Blender 里做的拉力赛车。整车有 760 万个多边形、1,935 个零件，光一只手套上就有 1,251 针缝线，每一针都是单独建的模型。"
+    },
+    {
+      "type": "quote",
+      "en": "just look how crazy the detail on opus 5.6 is\n\nthis is the rally car it built in blender, zoomed all the way in\n\n7.6m polygons across 1,935 parts. the race suit alone is 933k\n\nevery stitch on that glove is its own 3d model, 1,251 of them",
+      "by": "matthewabides",
+      "url": "https://x.com/matthewabides/status/2135196244297613421",
+      "zh": "看看 Opus 5.6 的细节有多离谱。\n\n这是它在 Blender 里做的拉力赛车，已经放到最大了。\n\n1,935 个零件，合计 760 万个多边形。光赛车服就占了 93.3 万个。\n\n那只手套上的每一针缝线都是一个独立的 3D 模型，足足 1,251 针。"
+    },
+    {
+      "type": "figure",
+      "anchor": "intercom",
+      "src": "https://pbs.twimg.com/media/HaG9qMaW0AAtoNL?format=jpg&name=large",
+      "original": "https://x.com/matthewabides/status/2135196244297613421/photo/1",
+      "file": "assets/claude-blender/figure-08.jpg",
+      "width": 1638,
+      "height": 2048,
+      "caption": "拉力赛车特写 · 车内通话器和线束",
+      "note": "SS7  1.9 BAR（第 7 特殊赛段，1.9 巴） · DRIVER（车手） · CO-DRIVER（领航员） · PHONES（耳机） · ON（开）"
+    },
+    {
+      "type": "figure",
+      "anchor": "ignition",
+      "src": "https://pbs.twimg.com/media/HaG9qKeWkAA_TBj?format=jpg&name=large",
+      "original": "https://x.com/matthewabides/status/2135196244297613421/photo/2",
+      "file": "assets/claude-blender/figure-09.jpg",
+      "width": 1638,
+      "height": 2048,
+      "caption": "拉力赛车特写 · 点火开关与启动按钮",
+      "note": "IGN（点火） · START（启动）"
+    },
+    {
+      "type": "figure",
+      "anchor": "driver-gloves",
+      "src": "https://pbs.twimg.com/media/HaG9qKdWUAER6RB?format=jpg&name=large",
+      "original": "https://x.com/matthewabides/status/2135196244297613421/photo/3",
+      "file": "assets/claude-blender/figure-10.jpg",
+      "width": 1638,
+      "height": 2048,
+      "caption": "拉力赛车特写 · 车手手套的缝线、布料与皮革"
+    },
+    {
+      "type": "figure",
+      "anchor": "wheel-rim",
+      "src": "https://pbs.twimg.com/media/HaG9qKfWoAEqCmJ?format=jpg&name=large",
+      "original": "https://x.com/matthewabides/status/2135196244297613421/photo/4",
+      "file": "assets/claude-blender/figure-11.jpg",
+      "width": 1638,
+      "height": 2048,
+      "caption": "拉力赛车特写 · 金色轮毂、螺栓和漆面磨损"
+    },
+    {
+      "type": "figure",
+      "anchor": "gear-lever",
+      "src": "https://pbs.twimg.com/media/HaG9qKhXwAARzC9?format=jpg&name=large",
+      "original": "https://x.com/matthewabides/status/2135196244297613421/photo/5",
+      "file": "assets/claude-blender/figure-12.jpg",
+      "width": 1638,
+      "height": 2048,
+      "caption": "拉力赛车特写 · 金属换挡杆表面的反光与划痕"
+    },
+    {
+      "type": "figure",
+      "anchor": "brake-caliper",
+      "src": "https://pbs.twimg.com/media/HaG9qKeW8AA9Cji?format=jpg&name=large",
+      "original": "https://x.com/matthewabides/status/2135196244297613421/photo/6",
+      "file": "assets/claude-blender/figure-13.jpg",
+      "width": 1638,
+      "height": 2048,
+      "caption": "拉力赛车特写 · 红色制动卡钳与刹车盘"
+    },
+    {
+      "type": "quote",
+      "en": "opus 5.6 completely mogs this and you don't have to fill out a form to use it\n\ngood luck selling voyager\n\nclaude built every 3d model in the scene itself. whole thing took 5 hours and 8% of my weekly limit on max effort\n\nit's playable btw",
+      "by": "matthewabides",
+      "url": "https://x.com/matthewabides/status/2135180140103790744",
+      "zh": "Opus 5.6 完全碾压这玩意儿，用之前还不用填表。\n\n祝你们卖 Voyager 好运。\n\n场景里每个 3D 模型都是 Claude 自己建的。推理强度开到最高，整个过程花了 5 个小时，用掉我每周额度的 8%。\n\n顺带一提，这车还能开。"
+    },
+    {
+      "type": "video",
+      "anchor": "rally-cockpit",
+      "poster": "assets/claude-blender/poster-07.webp",
+      "description": "Matthew Abides 演示 · 从驾驶舱视角体验拉力赛车",
+      "url": "https://x.com/matthewabides/status/2135180140103790744",
+      "original": "https://pbs.twimg.com/amplify_video_thumb/2135179948348329984/img/gTSWMNhHfG1Dyos7?format=webp&name=medium",
+      "width": 1200,
+      "height": 675
+    },
+    {
+      "type": "p",
+      "en": "OpenAI is moving the same way. On December 23 it showed GPT-Ada working in professional 3D tools, from the camera path down to a single point on the mesh.",
+      "zh": "OpenAI 也在往这个方向走。12 月 23 日，它展示了 GPT-Ada 如何使用专业 3D 工具，大到相机的运动路径，小到网格上的一个点，都能操控。"
+    },
+    {
+      "type": "quote",
+      "en": "GPT-Ada helps artists build scenes using professional 3D tools, giving artists control over everything from the path a camera takes through a scene to the position of a single point on the mesh.",
+      "by": "OpenAI",
+      "url": "https://x.com/OpenAI/status/2135793213541896601",
+      "zh": "GPT-Ada 帮助艺术家用专业 3D 工具搭建场景。从相机穿行于场景的路线，到网格上单个点的位置，艺术家都能掌控。"
+    },
+    {
+      "type": "video",
+      "anchor": "camera-and-mesh",
+      "poster": "assets/claude-blender/poster-08.webp",
+      "description": "OpenAI 演示 · GPT-Ada 在专业 3D 工具里操作相机与网格",
+      "url": "https://x.com/OpenAI/status/2135793213541896601",
+      "original": "https://pbs.twimg.com/amplify_video_thumb/2135793173465268224/img/42lMEK1ICkgtQLV9?format=webp&name=medium",
+      "width": 1200,
+      "height": 675
+    },
+    {
+      "type": "p",
+      "en": "The structure of this guide was inspired by semichenkko’s Blender guide, which has its own setup and prompts.",
+      "zh": "这篇指南的结构受到了 semichenkko 那篇 Blender 指南的启发。那篇也有一套配置方法和提示词。"
+    },
+    {
+      "type": "card",
+      "en": "How to Make 3D in Blender With Claude: Full Setup, 13 Rules and Every Prompt\nClaude can now open Blender, read your scene and build a 3D model from one prompt. Blender's own developers shipped an official connector for it. Claude writes the Python, Blender runs it, and you",
+      "by": "semichenkko",
+      "url": "https://x.com/semichenkko/status/2125607927939551327",
+      "zh": "如何用 Claude 在 Blender 中做 3D，附完整配置、13 条规则和全部提示词\n现在，只需一条提示词，Claude 就能打开 Blender，读取你的场景并建出一个 3D 模型。Blender 的开发者亲自为它推出了官方连接器。Claude 写 Python，Blender 运行代码，而你……〔原卡片预览到此为止〕",
+      "em": [
+        [
+          "STRONG",
+          "How to Make 3D in Blender With Claude: Full Setup, 13 Rules and Every Prompt"
+        ]
+      ]
+    },
+    {
+      "type": "figure",
+      "anchor": "blender-guide",
+      "src": "https://pbs.twimg.com/media/HX-sufqXAAAaqbt?format=jpg&name=medium",
+      "original": "https://x.com/semichenkko/status/2125607927939551327",
+      "file": "assets/claude-blender/figure-14.jpg",
+      "width": 1200,
+      "height": 480,
+      "caption": "延伸阅读 · semichenkko 的 Blender 指南封面",
+      "rows": [
+        [
+          "OPUS 5.5 + FABLE 5.2 + BLENDER",
+          "Opus 5.5、Fable 5.2 与 Blender"
+        ],
+        [
+          "3D in Blender",
+          "在 Blender 里做 3D"
+        ],
+        [
+          "with Claude",
+          "借助 Claude"
+        ],
+        [
+          "Full setup · 13 rules · every prompt",
+          "完整配置 · 13 条规则 · 全部提示词"
+        ],
+        [
+          "0.37",
+          "标注尺寸 0.37"
+        ]
+      ]
+    },
+    {
+      "type": "heading",
+      "anchor": "limitations",
+      "en": "Honest notes",
+      "zh": "坦白说几句"
+    },
+    {
+      "type": "p",
+      "en": "The boombox and the street are real builds by Opus 5.6, and the scripts printed the numbers above. I have not run the same builds on Sonnet 5.6, so the split in section 5 rests on Anthropic’s published scores and prices. I wrote the prompts after the build, as a cleaner version of the work, so your result will differ. Prices, versions and scores were checked on December 23, 2026.",
+      "zh": "收录机和街景确实是 Opus 5.6 做出来的，上面的数字也是脚本实际打印出来的。我没让 Sonnet 5.6 做过同样的项目，所以第 5 节的分工建议依据的是 Anthropic 公布的分数和价格。这些提示词是我建完模型后，把实际操作整理得更简洁才写出来的，所以你得到的结果会有所不同。我在 2026 年 12 月 23 日核对了价格、版本和分数。"
+    },
+    {
+      "type": "p",
+      "en": "Start with an object on your desk that has fewer than 25 parts and one side you can measure with a ruler. The first grey render of mine took 36 seconds. ",
+      "zh": "从你桌上的一件东西开始吧。选一件零件少于 25 个、至少有一边能用尺子量的东西。我第一次渲染灰模，只用了 36 秒。"
+    }
+  ]
+}

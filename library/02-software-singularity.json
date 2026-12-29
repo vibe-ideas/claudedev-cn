@@ -12,11 +12,13 @@
   "blocks": [
     {
       "type": "p",
+      "anchor": "software-era",
       "en": "In 1948, the era of software began. Starting with machine code, we began to program by loading virtual instructions into a computer’s memory rather than using physical punch cards and switches as we had done in the decades prior. We then built the first high level languages. These increased in sophistication over the coming decades: from COBOL, to Prolog, to Python and Haskell and Java and every language family in between. Now, we write prompts that the model uses to generate source code.",
       "zh": "1948 年，软件时代拉开了序幕。从机器码开始，我们把虚拟的指令载入计算机内存来编程，告别了此前几十年里用的实体穿孔卡和开关。随后，我们创造了第一批高级语言。在接下来的几十年里，这些语言日趋成熟，从 COBOL 到 Prolog，再到 Python、Haskell、Java，以及其间的各个语言家族。现在，我们写提示词，模型根据提示词生成源代码。"
     },
     {
       "type": "p",
+      "anchor": "program-length",
       "en": "If we plot the universe of programs by language, we can compare how much code it takes to represent a given program over time. The x-axis represents the year the language was introduced.",
       "zh": "如果把各式各样的程序按编程语言画在一张图上，就能比较在不同时期，表达同一个程序需要写多少代码。横轴表示语言问世的年份。",
       "links": [
@@ -28,6 +30,7 @@
     },
     {
       "type": "figure",
+      "anchor": "program-length-chart",
       "file": "assets/software-singularity/dots.png",
       "width": 4200,
       "height": 2215,
@@ -63,6 +66,7 @@
     },
     {
       "type": "p",
+      "anchor": "programming-friction",
       "en": "This is an imperfect proxy for what I call friction, or economists might call transaction cost: the overhead between what a person wants and a machine doing it. Looking at it through this lens, there are three distinct eras of software programming:",
       "zh": "从一个人想做某件事，到机器真正把它做出来，中间要付出额外的代价。我把它称为“摩擦”，经济学家可能会叫它“交易成本”。代码量可以间接衡量这种摩擦，尽管并不精确。从这个角度看，软件编程可以分为三个截然不同的时代。",
       "em": [
@@ -78,26 +82,31 @@
     },
     {
       "type": "ol",
+      "anchor": "machine-code",
       "en": "Machine code and assembly (1948–1957)",
       "zh": "机器码和汇编语言（1948—1957 年）"
     },
     {
       "type": "ol",
+      "anchor": "high-level-languages",
       "en": "High level languages (1957–2024)",
       "zh": "高级语言（1957—2024 年）"
     },
     {
       "type": "ol",
+      "anchor": "ai-prompting",
       "en": "Prompting AI (2024–present)",
       "zh": "用提示词指挥 AI（2024 年至今）"
     },
     {
       "type": "p",
+      "anchor": "abstraction",
       "en": "High level languages were closer to English than to the ones-and-zeros of computer hardware. Coming from Assembly, the friction it cost to will a program into existence dropped by an order of magnitude: not only did it take less keystrokes to build working software, but it also required less specialized education and domain expertise. By offloading some of the hard work to the compiler, programmers became more productive. At the same time, the higher level of abstraction made the field accessible to more people. This increased the demand for programmers and ballooned the volume of software in the world, in turn making it easier to reach for software as the solution to a much broader set of problems. Over the better part of a century, software grew from being a niche technology focused on government and research, to becoming something that powers most of modern life, from transportation, to finance, to health care, commerce, and entertainment. And yet, the vast majority of problems that could be solved with software were not, because there were still relatively few programmers in the world. Much of the time, the cost was simply too high to be worth it.",
       "zh": "高级语言跟英语更接近，离计算机硬件里的 0 和 1 更远。从汇编语言过渡到高级语言，让一个程序从想法变成现实所遇到的摩擦降低了一个数量级。要做出能用的软件，敲键盘的次数少了，对专业训练和领域知识的要求也降低了。程序员把一部分苦活交给编译器，生产效率随之提高。与此同时，抽象层次的提升让更多人有机会进入这一行。程序员的需求因此增加，全世界的软件数量也迅速膨胀。反过来，人们面对更广泛的问题时，也更容易想到用软件来解决。在将近一个世纪的时间里，软件从主要用于政府和科研的小众技术，发展成了现代生活大部分领域的支柱，从交通、金融到医疗、商业和娱乐，无所不包。即便如此，世界上的程序员依然相对稀少，绝大多数本可用软件解决的问题都没能用软件解决。很多时候，代价实在太高，算下来不值得。"
     },
     {
       "type": "figure",
+      "anchor": "programming-access-chart",
       "file": "assets/software-singularity/planets.png",
       "width": 4200,
       "height": 2420,
@@ -125,6 +134,7 @@
     },
     {
       "type": "p",
+      "anchor": "language-models",
       "en": "A few years ago, friction began to drop again, by another order of magnitude, as LLMs became powerful enough to enable us to create programs through prompting rather than writing source code by hand. The friction continues to drop: it takes less prompting to write a program today than it did a year ago. The length of task a model can finish on its own, measured in skilled human time, was about fifty minutes in March 2025 and is now roughly thirty to forty hours, and often significantly longer in practice. We have gone from hardware, to machine code, to high level languages, to agents, to agents managing agents.",
       "zh": "几年前，摩擦又降了一个数量级。大语言模型变得足够强大，我们只要给出提示词就能创建程序，不必再手写源代码。摩擦还在继续降低。今天写出一个程序，需要给的提示比一年前更少了。如果以熟手完成同一任务所需的工时来衡量，2025 年 3 月，模型可以独立完成约 50 分钟的工作。如今已能完成约 30 至 40 小时的工作，实际用起来往往还要长得多。我们从硬件一路走到机器码、高级语言、智能体，如今又走到了由智能体管理智能体的阶段。",
       "links": [
@@ -150,6 +160,7 @@
     },
     {
       "type": "p",
+      "anchor": "ai-written-code",
       "en": "Models are becoming better at writing code, and as a result, they are writing an increasing percentage of the code across the industry. When Claude Code launched in February 2025, Claude wrote a low single-digit percentage of the code merged at Anthropic. Fifteen months later, it wrote more than 80%. Today it’s nearly 100%, and I haven’t written a line by hand in over a year. At Google, the share of new code written by AI tripled, to three-quarters, in about a year and a half. LLMs writing more of the code has become increasingly common across the industry.",
       "zh": "模型越来越擅长写代码，整个行业里由模型编写的代码占比也在不断上升。2025 年 2 月 Claude Code 上线时，Anthropic 合入的代码中，Claude 写的占比只有百分之几，在个位数里也算低的。15 个月后，这个比例超过了 80%。今天，已经接近 100% 了。我自己也有一年多没手写过一行代码了。在 Google，大约一年半的时间里，AI 编写的新代码占比升到了原先的三倍，达到四分之三。把越来越多的代码交给大语言模型来写，在整个行业里都变得越来越普遍。",
       "links": [
@@ -185,6 +196,7 @@
     },
     {
       "type": "p",
+      "anchor": "engineering-output",
       "related": ["code-review"],
       "en": "As the friction to write code declines, so the pace of software development accelerates. At Anthropic, the output of one product engineer is what the output of 10-100 engineers used to be a couple of years ago, and the rate of increase in output is itself accelerating (this is not a statement about acceleration in model research, but rather the pace of development of the products that we build for ourselves and for customers). And even as we produce more code, shipped defects have decreased substantially, and reliability and performance have improved as a result. Over the last year, many of us have stopped manually writing, debugging, and optimizing code; we have also increasingly automated the process of shepherding code to production. Claude Code is written using Claude, as is our tooling for releasing code to production.",
       "zh": "写代码的摩擦越小，软件开发的速度就越快。在 Anthropic，如今一名产品工程师的产出，抵得上几年前 10 到 100 名工程师的产出，而且产出的增速本身还在加快。（我这里说的是我们为自己和客户开发产品的速度。模型研究有没有加速，是另一个问题。）即便写出的代码更多了，随产品一起上线的缺陷却大幅减少，可靠性和性能也因此有所提升。过去一年里，我们当中许多人已经不再手写代码、手动调试和优化代码了。把代码一路送上生产环境的过程，我们也越来越多地交给自动化来完成。Claude Code 是用 Claude 写的，把代码发布到生产环境的工具也是。",
@@ -205,6 +217,7 @@
     },
     {
       "type": "p",
+      "anchor": "memory-bug",
       "en": "Getting there was not a straight path. In March I shipped a bug that made Claude forgetful for two weeks, a change that made it past every human and automated check we had. When we replayed the review afterward with all of the code in view, Opus 4.6 still missed it, and Opus 4.7, released ten weeks later, caught it. I have experienced many such mistakes on the road from high level languages to prompting; each failure is a test case that I examine, iterate on, and automate the solution for so that it does not happen again.",
       "zh": "走到今天并非一帆风顺。3 月份，我上线的一个 bug 让 Claude 足足健忘了两个星期。那次改动通过了我们所有的人工检查和自动化检查。事后，我们把全部代码摆在模型面前，重新跑了一遍评审。Opus 4.6 依然没发现它，而晚了 10 周发布的 Opus 4.7 把它揪了出来。从高级语言走向提示词编程的路上，我犯过很多这样的错。每一次失败都是一个测试用例。我会仔细研究，反复改进，再把解决办法自动化，避免重蹈覆辙。",
       "links": [
@@ -216,6 +229,7 @@
     },
     {
       "type": "figure",
+      "anchor": "language-and-ai-chart",
       "file": "assets/software-singularity/leverage.png",
       "width": 4200,
       "height": 1700,
@@ -243,6 +257,7 @@
     },
     {
       "type": "p",
+      "anchor": "bottlenecks",
       "en": "The acceleration in product development is driven partly by repeatedly identifying and resolving bottlenecks across design, coding, permission prompts, code review, merging code, security review, and other processes. Because our infrastructure is expressed in code, the model is double-leveraged: it both writes the code, and makes it even faster and cheaper to deliver that code to users via better infrastructure. Much of the speed-up is also cultural: at Anthropic, individuals are empowered to experiment with new ideas, to propose and own large product areas and business lines, and to do their work with little unnecessary red tape and bureaucracy. As a result, the scope of work that a single person owns is rapidly expanding: it is often the case that one or two engineers own products and features that previously would have required dozens or hundreds of engineers. Very small teams, sometimes just one or two people, are building new programming languages, browsers, and operating systems (these are some of the most complex kinds of software we have built, as an industry). In a growing number of domains, we have to keep finding harder problems to give the model.",
       "zh": "产品开发能加速，一部分原因在于我们反复找出并解决各个环节的瓶颈，涉及设计、编码、权限确认、代码评审、代码合并、安全评审等。由于我们的基础设施也用代码来描述，模型的作用就有了两重。它既写代码，又能改进基础设施，让我们更快、更便宜地把这些代码交到用户手里。提速还有很大一部分要归功于文化。在 Anthropic，个人有权尝试新想法，提出并负责大块的产品领域和业务线，工作时几乎不受多余的繁文缛节和官僚作风掣肘。于是，一个人负责的工作范围正在迅速扩大。过去需要数十乃至数百名工程师才能做出来的产品和功能，现在常常只由一两名工程师负责。很小的团队，有时就一两个人，正在开发新的编程语言、浏览器和操作系统。放眼整个行业，这些都属于我们造过的最复杂的几类软件。越来越多的领域里，我们得不断找出更难的问题交给模型。",
       "links": [
@@ -286,6 +301,7 @@
     },
     {
       "type": "p",
+      "anchor": "shorter-projects",
       "en": "As building software hits less friction, the time it takes to complete work is collapsing. In the past, I worked on software projects that were measured in weeks, months, and years. Large new products, major infrastructure migrations and new systems – these sometimes took hundreds or thousands of engineers many years to complete. Now, it is vanishingly rare for a project to take this long. What took hundreds of engineers several years now takes a handful of engineers a few months. The distance from idea to production continues to shrink. I see this in my own work, my colleagues’ work, and hear this in conversations with friends, customers, and CTOs.",
       "zh": "随着开发软件遇到的摩擦越来越小，完成工作所需的时间也在急剧缩短。过去我做软件项目，工期以周、月、年计。大型新产品、重大的基础设施迁移、新系统，有时要成百上千名工程师花上好多年才能完成。如今，耗时这么久的项目已经极为少见。过去几百名工程师要做上几年的事，现在几名工程师几个月就能做完。从有想法到上线的距离还在缩短。我在自己和同事的工作中都看到了这种变化，跟朋友、客户和首席技术官们聊起来，也听他们这么说。",
       "links": [
@@ -305,11 +321,13 @@
     },
     {
       "type": "p",
+      "anchor": "infrastructure-projects",
       "en": "There are still exceptions: some large infrastructure projects continue to take many months to complete; significant product changes impacting many users, or requiring coordination across many teams, can still take a long time. In most cases the slowdown is caused by coordination with non-engineering functions, other teams and organizations, or a company’s own processes. In some cases, it still requires significant human effort to steer the model to produce the correct code and coherent systems and usable products – this is something that I struggle with, and expect will soon be improved by more advanced models.",
       "zh": "当然还有例外。有些大型基础设施项目依然要花上好几个月。重大的产品改动如果影响到许多用户，或是需要很多团队协作，也还是可能耗时很久。大多数情况下，拖慢进度的是跟非工程部门、其他团队和组织之间的协调工作，或是公司自身的流程。有时，要引导模型写出正确的代码，搭出各部分协调一致的系统，做出好用的产品，人依然得花很大力气。这件事我自己也觉得棘手，不过我预计，随着更先进的模型出现，情况很快就会改善。"
     },
     {
       "type": "figure",
+      "anchor": "event-horizon",
       "file": "assets/software-singularity/inside.png",
       "width": 4200,
       "height": 2100,
@@ -319,6 +337,7 @@
     },
     {
       "type": "p",
+      "anchor": "roadmaps",
       "en": "It is becoming harder to see ahead. When I started the Claude Code team, we built six-month roadmaps to plot the course for where the product is going. Our first roadmap took 4-6 months to complete; the one after took 2-3 months; then one month; we have since given up on long-term roadmapping, and instead focus on improving our process for iterating and figuring out what to build next. As a team we set a goal, agree on a shared approach, then we leave it up to individuals and sub-teams to decide how to get there. I am increasingly finding that most of the work it takes to build software is no longer the coding; rather, it is articulating what should be built: the product problem, the high level system design, the process for verifying assumptions. Once we can clearly state these, we hand off execution to Claude to build while we dream up the next big idea.",
       "zh": "看清前方的路越来越难了。我刚组建 Claude Code 团队时，我们会做半年的路线图，规划产品往哪儿走。第一份路线图上的工作，我们用了 4 到 6 个月完成。下一份用了 2 到 3 个月，再下一份只用了 1 个月。后来我们干脆放弃了长期路线图，转而专心改进我们如何迭代、如何判断下一步该做什么。团队一起定下目标，就大方向达成共识，怎么抵达目的地则交给个人和各个小组自己决定。我越来越觉得，做软件的大部分工夫已经花在了把“该做什么”讲清楚上。产品要解决什么问题，系统总体上怎么设计，要走什么流程来验证假设，这些比编码更费工夫。一旦把这些说清楚，我们就把实现交给 Claude，自己去构想下一个大点子。",
       "em": [
@@ -334,16 +353,19 @@
     },
     {
       "type": "p",
+      "anchor": "future-software",
       "en": "I often find myself asking what the software of the future will look like. Imagine explaining Chromium to a programmer in 1950, or Grand Theft Auto to a game developer in the 1970s – because the level of abstraction had not yet been built up enough, and because creating software was a slow and tedious process, it was hard to imagine large-scale applications like these, let alone the market demanding more internet applications and home video games. I also think about explaining to my grandfather – a programmer in the 60’s and 70’s – how prompting now makes it possible for non-engineers to write the software of their choosing in the blink of an eye. As we’ve moved up the abstraction ladder, we have a new higher level language to express code, and it turns out that it’s English (or Japanese, or Spanish, …)! Both of these ideas must have sounded impossible a few decades ago. What will exist a decade from now that sounds impossible to us today?",
       "zh": "我常常问自己，未来的软件会长什么样？想象一下，向一名 1950 年的程序员解释 Chromium，或者向一名 20 世纪 70 年代的游戏开发者解释《侠盗猎车手》，会是什么情形。当时，软件的抽象层次还没发展到那个地步，做软件又慢又烦琐，很难想象会有这么大规模的应用，更难想象市场还会要求更多的互联网应用和家用电子游戏。我也常想起我的祖父，他在六七十年代当程序员。我要怎么跟他解释，今天即使没有工程背景的人，也能靠提示词一眨眼就写出自己想要的软件？我们沿着抽象的阶梯一路往上走，如今有了一门层次更高的新语言来表达代码。结果这门语言竟然就是英语（或日语、西班牙语……）！这两件事在几十年前听起来一定都不可能。还有哪些今天听来不可能的事，十年后就会成为现实？"
     },
     {
       "type": "p",
+      "anchor": "phase-change",
       "en": "It is easy to get caught up in the day-to-day as a programmer, but stepping back, the last couple of years have represented a phase shift. A small team can do an order of magnitude more work, an order of magnitude faster, tackling the hardest possible software projects that in the past were inaccessible if your team was too small, or if you didn’t have the right education or experience. It is becoming harder and harder to see what is ahead because by the time we can imagine it, we can simply build it. Every day, it feels like the limit is no longer the code – it is my own ability to imagine what’s next.",
       "zh": "当程序员很容易埋头于日常琐事。可退一步看，过去这几年发生的是一场相变。一个小团队能以快一个数量级的速度，完成多一个数量级的工作，挑战难度最高的软件项目。过去，团队太小，或者你没有合适的教育背景或经验，这类项目根本就轮不到你做。我们越来越难看清前方有什么，因为等我们能想象出它的样子，就已经可以直接把它做出来了。我每天都感觉，限制我的似乎只剩下自己想象下一步的能力，写代码早已跟得上了。"
     },
     {
       "type": "p",
+      "anchor": "singularity",
       "en": "We are entering the software singularity: the point at which software becomes faster to build than to plan. It is a narrower idea than the singularity of Good, Vinge, Kurzweil, and Hanson. It doesn’t require machines smarter than we are, only ones that can turn an idea into working software faster than we can decide what comes next. And perhaps, it is the first evidence of a general singularity in the making.",
       "zh": "我们正在迈入软件奇点。到了这个临界点，开发软件比规划软件还快。这个概念的范围比古德、文奇、库兹韦尔和汉森所说的奇点要窄。机器无须比我们聪明，只要它们能把想法变成可运行的软件，而且速度快过我们决定下一步做什么就够了。也许，这正是一个更普遍的奇点正在形成的最早迹象。",
       "links": [
@@ -367,11 +389,13 @@
     },
     {
       "type": "p",
+      "anchor": "what-comes-next",
       "en": "What comes next? That is up to all of us.",
       "zh": "接下来会怎样？这取决于我们所有人。"
     },
     {
       "type": "figure",
+      "anchor": "command-prompt",
       "file": "assets/software-singularity/closing-4-prompt.png",
       "width": 4200,
       "height": 1500,

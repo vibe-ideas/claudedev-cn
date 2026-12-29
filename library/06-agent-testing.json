@@ -13,6 +13,7 @@
   "blocks": [
     {
       "type": "figure",
+      "anchor": "testing-layers",
       "src": "https://pbs.twimg.com/media/HZy7mYNbUAA7Emz?format=jpg&name=medium",
       "file": "assets/agent-testing/figure-01.jpg",
       "width": 1200,
@@ -36,6 +37,7 @@
     },
     {
       "type": "figure",
+      "anchor": "testing-pyramid",
       "src": "https://pbs.twimg.com/media/HZy7aCla0AAO6QM.jpg",
       "file": "assets/agent-testing/figure-02.jpg",
       "width": 1200,
@@ -80,6 +82,7 @@
     },
     {
       "type": "heading",
+      "anchor": "agent-checks",
       "en": "What an agent needs from a check",
       "em": [
         [
@@ -127,6 +130,7 @@
     },
     {
       "type": "figure",
+      "anchor": "static-checks",
       "src": "https://pbs.twimg.com/media/HZy9zwwbQAAi6dy.jpg",
       "file": "assets/agent-testing/figure-03.jpg",
       "width": 1200,
@@ -158,6 +162,7 @@
     },
     {
       "type": "heading",
+      "anchor": "unit-and-integration-tests",
       "en": "Unit and integration tests",
       "em": [
         [
@@ -179,6 +184,7 @@
     },
     {
       "type": "figure",
+      "anchor": "unit-test-example",
       "src": "https://pbs.twimg.com/media/HZy8vH0a0AAnAnz.jpg",
       "file": "assets/agent-testing/figure-04.jpg",
       "width": 1200,
@@ -202,6 +208,7 @@
     },
     {
       "type": "heading",
+      "anchor": "integration-tests",
       "en": "Integration tests",
       "em": [
         [
@@ -223,6 +230,7 @@
     },
     {
       "type": "figure",
+      "anchor": "integration-test-example",
       "src": "https://pbs.twimg.com/media/HZy9BKIb0AA1ZEP.jpg",
       "file": "assets/agent-testing/figure-05.jpg",
       "width": 1200,
@@ -251,6 +259,7 @@
     },
     {
       "type": "heading",
+      "anchor": "end-to-end-tests",
       "en": "End-to-end tests",
       "em": [
         [
@@ -278,6 +287,7 @@
     },
     {
       "type": "figure",
+      "anchor": "e2e-test-example",
       "src": "https://pbs.twimg.com/media/HZy9PPjaQAAw-21.jpg",
       "file": "assets/agent-testing/figure-06.jpg",
       "width": 1200,
@@ -321,6 +331,7 @@
     },
     {
       "type": "heading",
+      "anchor": "property-based-tests",
       "en": "Property-based tests",
       "em": [
         [
@@ -343,6 +354,7 @@
     },
     {
       "type": "figure",
+      "anchor": "property-test-example",
       "src": "https://pbs.twimg.com/media/HZy9byha4AExteV.jpg",
       "file": "assets/agent-testing/figure-07.jpg",
       "width": 1200,
@@ -401,6 +413,7 @@
     },
     {
       "type": "heading",
+      "anchor": "tla-plus-specs",
       "en": "TLA+ specs",
       "em": [
         [
@@ -423,6 +436,7 @@
     },
     {
       "type": "figure",
+      "anchor": "tla-plus-model-checking",
       "src": "https://pbs.twimg.com/media/HZy9m87bwAAaxG7.jpg",
       "file": "assets/agent-testing/figure-08.jpg",
       "width": 1200,
@@ -466,6 +480,7 @@
     },
     {
       "type": "heading",
+      "anchor": "claude-code-e2e-suite",
       "en": "Building an e2e suite with Claude Code",
       "em": [
         [
@@ -543,6 +558,7 @@
     },
     {
       "type": "heading",
+      "anchor": "test-coverage-and-delegation",
       "en": "Your test suite decides what you can delegate",
       "em": [
         [
@@ -589,6 +605,7 @@
     },
     {
       "type": "figure",
+      "anchor": "pangram-report",
       "src": "https://pbs.twimg.com/media/HZy29tYbEAA_XfL.png",
       "file": "assets/agent-testing/figure-09.png",
       "width": 852,

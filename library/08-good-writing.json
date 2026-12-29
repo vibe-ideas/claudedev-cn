@@ -13,6 +13,7 @@
   "blocks": [
     {
       "type": "figure",
+      "anchor": "cover",
       "src": "https://pbs.twimg.com/media/HY_8d4makAEpJBu?format=jpg&name=medium",
       "file": "assets/good-writing/figure-01.jpg",
       "width": 1200,
@@ -94,6 +95,7 @@
     },
     {
       "type": "heading",
+      "anchor": "useful",
       "en": "Useful",
       "zh": "有用"
     },
@@ -200,6 +202,7 @@
     },
     {
       "type": "heading",
+      "anchor": "clear",
       "en": "Clear",
       "zh": "清楚"
     },
@@ -300,6 +303,7 @@
     },
     {
       "type": "heading",
+      "anchor": "yours",
       "en": "Yours",
       "zh": "写出你自己"
     },
@@ -361,6 +365,7 @@
     },
     {
       "type": "heading",
+      "anchor": "making-it",
       "en": "Making it",
       "zh": "把文章写出来"
     },
@@ -432,6 +437,7 @@
     },
     {
       "type": "heading",
+      "anchor": "getting-it-on-the-page",
       "en": "Getting it on the page",
       "zh": "怎样把想法落到纸上"
     },
@@ -505,6 +511,7 @@
     },
     {
       "type": "figure",
+      "anchor": "pangram-report",
       "src": "https://pbs.twimg.com/media/HY-7pEobUAAx7cQ.png",
       "file": "assets/good-writing/figure-02.png",
       "width": 856,

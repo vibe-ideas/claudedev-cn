@@ -13,6 +13,7 @@
   "blocks": [
     {
       "type": "figure",
+      "anchor": "cover",
       "src": "https://pbs.twimg.com/media/HVr9iXNbIAAB7Yn?format=jpg&name=medium",
       "file": "assets/mods/figure-01.jpg",
       "width": 1200,
@@ -50,6 +51,7 @@
     },
     {
       "type": "video",
+      "anchor": "mods-demo",
       "description": "Lydia 演示 Claude Code Mods",
       "width": 1200,
       "height": 675,
@@ -202,6 +204,7 @@
     },
     {
       "type": "video",
+      "anchor": "multiplayer-doom",
       "description": "等待 Claude 工作时玩多人《毁灭战士》",
       "width": 1200,
       "height": 722,
@@ -245,6 +248,7 @@
     },
     {
       "type": "video",
+      "anchor": "mod-previews",
       "src": "https://video.twimg.com/amplify_video/2115184658090721280/vid/avc1/1920x1080/hG2QcnlKqRVdYg_v.mp4?tag=29",
       "description": "Token Weather、Blast Radius 和 Replay Theater 演示",
       "width": 1200,
@@ -258,6 +262,7 @@
     },
     {
       "type": "heading",
+      "anchor": "how-mods-work",
       "en": "How mods work",
       "zh": "Mod 的工作原理"
     },
@@ -273,6 +278,7 @@
     },
     {
       "type": "figure",
+      "anchor": "hook-chain",
       "src": "https://pbs.twimg.com/media/HVrxH0sb0AAoktz.jpg",
       "file": "assets/mods/figure-02.jpg",
       "width": 1200,
@@ -352,6 +358,7 @@
     },
     {
       "type": "subheading",
+      "anchor": "mods-vs-hooks",
       "en": "What makes mods different from settings hooks",
       "zh": "Mod 和设置里的钩子有什么区别"
     },
@@ -379,6 +386,7 @@
     },
     {
       "type": "heading",
+      "anchor": "token-weather",
       "en": "Write your first mod: Token Weather",
       "zh": "写第一个 Mod，做个 Token Weather"
     },
@@ -389,6 +397,7 @@
     },
     {
       "type": "figure",
+      "anchor": "token-weather-display",
       "src": "https://pbs.twimg.com/media/HVrx1v4aUAAeZfp.jpg",
       "file": "assets/mods/figure-03.jpg",
       "width": 1200,
@@ -429,6 +438,7 @@
     },
     {
       "type": "video",
+      "anchor": "token-weather-demo",
       "src": "https://video.twimg.com/amplify_video/2115184832108179456/vid/avc1/1920x1080/9hzvU3Fob4afOGIT.mp4?tag=29",
       "description": "Token Weather 根据上下文用量改变颜色",
       "width": 1200,
@@ -442,6 +452,7 @@
     },
     {
       "type": "subheading",
+      "anchor": "building-with-claude",
       "en": "Tell it to Claude, and watch Claude build it",
       "zh": "把想法告诉 Claude，看它动手做"
     },
@@ -473,6 +484,7 @@
     },
     {
       "type": "subheading",
+      "anchor": "iteration",
       "en": "Iterate, by asking",
       "zh": "开口提要求，一轮轮改"
     },
@@ -493,6 +505,7 @@
     },
     {
       "type": "subheading",
+      "anchor": "persistence",
       "en": "Staying around",
       "zh": "把 Mod 留下来"
     },
@@ -514,6 +527,7 @@
     },
     {
       "type": "heading",
+      "anchor": "publishing-and-installing",
       "en": "Publishing and installing mods",
       "zh": "发布和安装 Mod"
     },
@@ -556,6 +570,7 @@
     },
     {
       "type": "subheading",
+      "anchor": "safety",
       "en": "Safety",
       "zh": "安全须知"
     },
@@ -571,6 +586,7 @@
     },
     {
       "type": "heading",
+      "anchor": "more-examples",
       "en": "Two more examples",
       "zh": "再看两个例子"
     },
@@ -591,6 +607,7 @@
     },
     {
       "type": "subheading",
+      "anchor": "blast-radius",
       "en": "Blast Radius: preview changes for a dangerous command",
       "zh": "Blast Radius，预览危险命令会带来哪些改动"
     },
@@ -622,6 +639,7 @@
     },
     {
       "type": "video",
+      "anchor": "blast-radius-demo",
       "src": "https://video.twimg.com/amplify_video/2115184950156935168/vid/avc1/1920x1080/E96CHcsb47SdFMzM.mp4?tag=29",
       "description": "Blast Radius 在命令执行前提示风险",
       "width": 1200,
@@ -645,6 +663,7 @@
     },
     {
       "type": "figure",
+      "anchor": "git-reset-preview",
       "src": "https://pbs.twimg.com/media/HVqlmfGagAAWV1g.jpg",
       "file": "assets/mods/figure-04.jpg",
       "width": 1100,
@@ -685,6 +704,7 @@
     },
     {
       "type": "subheading",
+      "anchor": "replay-theater",
       "en": "Replay Theater: reviewing what happened at the end of the turn",
       "zh": "Replay Theater，在一轮结束后回看发生了什么"
     },
@@ -709,6 +729,7 @@
     },
     {
       "type": "video",
+      "anchor": "replay-theater-demo",
       "src": "https://video.twimg.com/amplify_video/2115185125340405760/vid/avc1/1920x1080/xanejkzBEyoZ-qLk.mp4?tag=29",
       "description": "Replay Theater 回放五次文件编辑",
       "width": 1200,
@@ -732,6 +753,7 @@
     },
     {
       "type": "figure",
+      "anchor": "terminal-replay",
       "src": "https://pbs.twimg.com/media/HVrzOgNagAAk0GT.png",
       "file": "assets/mods/figure-05.png",
       "width": 840,
@@ -767,6 +789,7 @@
     },
     {
       "type": "heading",
+      "anchor": "community-mods",
       "en": "A few community mods I love",
       "zh": "几个我喜欢的社区 Mod"
     },
@@ -795,6 +818,7 @@
     },
     {
       "type": "video",
+      "anchor": "stack-demo",
       "description": "Claude Code 的 /stack 演示",
       "width": 1200,
       "height": 766,
@@ -814,6 +838,7 @@
     },
     {
       "type": "video",
+      "anchor": "cc-stretch",
       "src": "https://video.twimg.com/tweet_video/HVrznQRaoAAAhyr.mp4",
       "description": "cc-stretch 展开和折叠文本",
       "width": 960,
@@ -837,6 +862,7 @@
     },
     {
       "type": "video",
+      "anchor": "mindful-claude",
       "src": "https://video.twimg.com/tweet_video/HVrzwY5aUAAPsiZ.mp4",
       "description": "Mindful Claude 引导呼吸",
       "width": 1197,
@@ -856,6 +882,7 @@
     },
     {
       "type": "figure",
+      "anchor": "remctl",
       "src": "https://pbs.twimg.com/media/HVrz5TZaYAA8Svs.png",
       "file": "assets/mods/figure-06.png",
       "width": 1200,
@@ -902,6 +929,7 @@
     },
     {
       "type": "heading",
+      "anchor": "mod-ideas",
       "en": "What will you mod?",
       "zh": "你想改造什么？"
     },
@@ -936,6 +964,7 @@
     },
     {
       "type": "video",
+      "anchor": "tetris",
       "src": "https://video.twimg.com/tweet_video/HSMaUpXbwAAvdSL.mp4",
       "description": "在 Claude 里玩俄罗斯方块",
       "width": 1372,
@@ -945,6 +974,7 @@
     },
     {
       "type": "subheading",
+      "anchor": "sharing",
       "en": "Share your mod!",
       "zh": "分享你的 Mod 吧！"
     },

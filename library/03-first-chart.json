@@ -13,11 +13,13 @@
   "blocks": [
     {
       "type": "p",
+      "anchor": "software-today",
       "en": "Over the past few months, I have been thinking more than ever about the era of software that we are in. Programming, the way teams build, the time scales we plan on, and the ambitions we aim for are changing. We all get to decide what's next.",
       "zh": "过去几个月，我比以往任何时候都更常思考，我们究竟处在一个怎样的软件时代。编程本身、团队开发的方式、我们做规划时考虑的时间跨度，以及我们想要实现的抱负，都在变化。下一步往哪儿走，我们每个人都能参与决定。"
     },
     {
       "type": "card",
+      "anchor": "essay",
       "en": "We are entering the software singularity",
       "zh": "我们正在迈入软件奇点",
       "url": "https://borischerny.com/ai/2026/12/21/software-singularity.html",
@@ -26,12 +28,14 @@
     },
     {
       "type": "heading",
+      "anchor": "chart-source",
       "en": "Source for the first chart:",
       "zh": "第一张图的来源",
       "url": "https://x.com/bcherny/status/2135160429538423287"
     },
     {
       "type": "card",
+      "anchor": "chart-repository",
       "en": "github.com/bcherny/univer…",
       "zh": "在 GitHub 查看 universe-of-programs-over-time 项目",
       "url": "https://github.com/bcherny/universe-of-programs-over-time",
@@ -39,6 +43,7 @@
     },
     {
       "type": "card",
+      "anchor": "chart-session",
       "en": "claude.ai/code/cshk_01VZ…",
       "zh": "在 Claude Code 中查看绘制这张图的过程",
       "url": "https://claude.ai/code/cshk_01VZTty4Yxz4ZChr33PmboDWT8MSEt2pkYuJSayKAV7jby",

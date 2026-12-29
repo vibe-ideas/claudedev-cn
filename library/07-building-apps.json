@@ -13,6 +13,7 @@
   "blocks": [
     {
       "type": "figure",
+      "anchor": "cover",
       "src": "https://pbs.twimg.com/media/HZjIR-4bkAAiObf?format=png&name=medium",
       "file": "assets/building-apps/figure-01.png",
       "width": 1200,
@@ -49,6 +50,7 @@
     },
     {
       "type": "video",
+      "anchor": "game-trailer",
       "src": "https://video.twimg.com/amplify_video/2132677263560994816/vid/avc1/1920x816/P1o3WdsDrZjSlvGY.mp4?tag=29",
       "description": "单板滑雪游戏《Shred The Halls》预告片",
       "width": 1200,
@@ -62,6 +64,7 @@
     },
     {
       "type": "figure",
+      "anchor": "game-development-session",
       "src": "https://pbs.twimg.com/media/HZjAkvybEAAvRat.jpg",
       "file": "assets/building-apps/figure-02.jpg",
       "width": 1199,
@@ -132,6 +135,7 @@
     },
     {
       "type": "heading",
+      "anchor": "whole-app",
       "en": "1. Be ambitious and ask for the whole build",
       "zh": "1. 胆子大一点，把整个项目交给它"
     },
@@ -213,6 +217,7 @@
     },
     {
       "type": "heading",
+      "anchor": "agent-coordination",
       "en": "2. Talk to a Claude and let it run the others",
       "zh": "2. 只和一个 Claude 对话，让它调度其他 Claude"
     },
@@ -234,6 +239,7 @@
     },
     {
       "type": "figure",
+      "anchor": "task-delegation",
       "src": "https://pbs.twimg.com/media/HZjB3hWasAApsHw.jpg",
       "file": "assets/building-apps/figure-03.jpg",
       "width": 1200,
@@ -299,6 +305,7 @@
     },
     {
       "type": "heading",
+      "anchor": "testable-apps",
       "en": "3. Build the app so Claude can use it",
       "zh": "3. 开发应用时，让 Claude 自己也能用起来"
     },
@@ -309,6 +316,7 @@
     },
     {
       "type": "figure",
+      "anchor": "player-teleport",
       "src": "https://pbs.twimg.com/media/HZj8Ibfa4AAB3CC.jpg",
       "file": "assets/building-apps/figure-04.jpg",
       "width": 1200,
@@ -341,6 +349,7 @@
     },
     {
       "type": "figure",
+      "anchor": "gameplay-test-results",
       "src": "https://pbs.twimg.com/media/HZjB-_AbIAAAJRj.jpg",
       "file": "assets/building-apps/figure-05.jpg",
       "width": 1200,
@@ -410,6 +419,7 @@
     },
     {
       "type": "figure",
+      "anchor": "playtesting-tools",
       "src": "https://pbs.twimg.com/media/HZjCFFfboAATZND.jpg",
       "file": "assets/building-apps/figure-06.jpg",
       "width": 1199,
@@ -440,6 +450,7 @@
     },
     {
       "type": "heading",
+      "anchor": "design-artifacts",
       "en": "4. Make decisions in artifacts",
       "zh": "4. 看着可交互的成品做决定"
     },
@@ -472,6 +483,7 @@
     },
     {
       "type": "figure",
+      "anchor": "camera-options",
       "src": "https://pbs.twimg.com/media/HZjCTU-asAAi8_r.jpg",
       "file": "assets/building-apps/figure-07.jpg",
       "width": 1200,
@@ -528,6 +540,7 @@
     },
     {
       "type": "heading",
+      "anchor": "subagent-debates",
       "en": "5. Have subagents argue",
       "zh": "5. 让子智能体相互质疑"
     },
@@ -596,6 +609,7 @@
     },
     {
       "type": "figure",
+      "anchor": "subagent-context",
       "src": "https://pbs.twimg.com/media/HZjCaPGa8AA5Q0P.png",
       "file": "assets/building-apps/figure-08.png",
       "width": 1200,
@@ -622,6 +636,7 @@
     },
     {
       "type": "heading",
+      "anchor": "tla-plus-state-machines",
       "en": "6. Point TLA+ at your state machines",
       "zh": "6. 用 TLA+ 检查状态机"
     },
@@ -653,6 +668,7 @@
     },
     {
       "type": "figure",
+      "anchor": "tla-plus-reproduction",
       "src": "https://pbs.twimg.com/media/HZjCfBtbAAAZuBa.png",
       "file": "assets/building-apps/figure-09.png",
       "width": 1200,
@@ -700,6 +716,7 @@
     },
     {
       "type": "figure",
+      "anchor": "lost-score-bug",
       "src": "https://pbs.twimg.com/media/HZjCoDPaEAA-VSp.jpg",
       "file": "assets/building-apps/figure-10.jpg",
       "width": 1200,
@@ -753,6 +770,7 @@
     },
     {
       "type": "heading",
+      "anchor": "cloud-sessions",
       "en": "7. Close the laptop",
       "zh": "7. 合上笔记本"
     },
@@ -774,6 +792,7 @@
     },
     {
       "type": "figure",
+      "anchor": "cloud-handoff",
       "src": "https://pbs.twimg.com/media/HZjCs86bUAAWlFm.jpg",
       "file": "assets/building-apps/figure-11.jpg",
       "width": 1199,
@@ -819,6 +838,7 @@
     },
     {
       "type": "figure",
+      "anchor": "session-switching",
       "src": "https://pbs.twimg.com/media/HZjDAGXbYAACgaw.jpg",
       "file": "assets/building-apps/figure-12.jpg",
       "width": 1200,
@@ -849,6 +869,7 @@
     },
     {
       "type": "figure",
+      "anchor": "remote-settings",
       "src": "https://pbs.twimg.com/media/HZjDFrsawAAjaSX.jpg",
       "file": "assets/building-apps/figure-13.jpg",
       "width": 1200,
@@ -914,6 +935,7 @@
     },
     {
       "type": "heading",
+      "anchor": "session-inbox",
       "en": "8. Treat local sessions like an inbox",
       "zh": "8. 像处理收件箱一样管理本地会话"
     },
@@ -935,6 +957,7 @@
     },
     {
       "type": "figure",
+      "anchor": "inbox-view",
       "src": "https://pbs.twimg.com/media/HZjDKh-bIAAZAxM.png",
       "file": "assets/building-apps/figure-14.png",
       "width": 1200,
@@ -984,6 +1007,7 @@
     },
     {
       "type": "figure",
+      "anchor": "split-view",
       "src": "https://pbs.twimg.com/media/HZjDZaPbsAAcD-w.jpg",
       "file": "assets/building-apps/figure-15.jpg",
       "width": 1200,
@@ -1072,6 +1096,7 @@
     },
     {
       "type": "figure",
+      "anchor": "risk-levels",
       "src": "https://pbs.twimg.com/media/HZjD1-aboAAFaJQ.jpg",
       "file": "assets/building-apps/figure-16.jpg",
       "width": 1200,
@@ -1102,6 +1127,7 @@
     },
     {
       "type": "heading",
+      "anchor": "compaction",
       "en": "9. Let it compact",
       "zh": "9. 放手让它压缩上下文"
     },
@@ -1144,6 +1170,7 @@
     },
     {
       "type": "heading",
+      "anchor": "custom-setup",
       "en": "10. Have Claude build your setup",
       "zh": "10. 让 Claude 搭建你自己的工作环境"
     },
@@ -1166,6 +1193,7 @@
     },
     {
       "type": "figure",
+      "anchor": "avalanche-playtest",
       "src": "https://pbs.twimg.com/media/HZjD-kqbIAArMm2.png",
       "file": "assets/building-apps/figure-17.png",
       "width": 1200,
@@ -1229,6 +1257,7 @@
     },
     {
       "type": "heading",
+      "anchor": "try-it-tonight",
       "en": "Try it tonight",
       "zh": "今晚就试试"
     },
@@ -1244,6 +1273,7 @@
     },
     {
       "type": "figure",
+      "anchor": "pangram-report",
       "src": "https://pbs.twimg.com/media/HZkA0z4asAAdSbK.png",
       "file": "assets/building-apps/figure-18.png",
       "width": 850,

@@ -13,6 +13,7 @@
   "blocks": [
     {
       "type": "figure",
+      "anchor": "agent-relationship",
       "src": "https://pbs.twimg.com/media/HWfhdJTasAAa-X_?format=jpg&name=medium",
       "file": "assets/managing-agents/figure-01.jpg",
       "width": 1200,
@@ -72,6 +73,7 @@
     },
     {
       "type": "heading",
+      "anchor": "self-checks",
       "en": "Give it a way to check its work",
       "zh": "给它一个自查的办法"
     },
@@ -165,6 +167,7 @@
     },
     {
       "type": "heading",
+      "anchor": "clear-context",
       "en": "Set clear context",
       "zh": "把背景交代清楚"
     },
@@ -235,6 +238,7 @@
     },
     {
       "type": "heading",
+      "anchor": "lasting-corrections",
       "en": "Make every correction compound",
       "zh": "让每次纠正都能在以后继续起作用"
     },
@@ -305,6 +309,7 @@
     },
     {
       "type": "heading",
+      "anchor": "decision-boundaries",
       "en": "Let it decide, and enforce only what can't bend",
       "zh": "让它自己判断，只强制执行没有商量余地的规则"
     },
@@ -358,6 +363,7 @@
     },
     {
       "type": "heading",
+      "anchor": "planning",
       "en": "Plan before it builds",
       "zh": "先做好计划，再开始实现"
     },
@@ -395,6 +401,7 @@
     },
     {
       "type": "heading",
+      "anchor": "early-feedback",
       "en": "Steer early, reset fast",
       "zh": "尽早纠偏，及时重来"
     },
@@ -432,6 +439,7 @@
     },
     {
       "type": "heading",
+      "anchor": "human-judgment",
       "en": "Delegate the task, never the judgment",
       "zh": "工作可以交出去，判断得自己做"
     },
@@ -479,6 +487,7 @@
     },
     {
       "type": "heading",
+      "anchor": "unattended-runs",
       "en": "Design the run that doesn't need you",
       "zh": "设计一趟不需要你在场的任务"
     },
@@ -577,6 +586,7 @@
     },
     {
       "type": "heading",
+      "anchor": "scaling-verification",
       "en": "Scale verification, not attention",
       "zh": "扩大验证能力，别指望注意力也跟着增长"
     },
@@ -614,6 +624,7 @@
     },
     {
       "type": "heading",
+      "anchor": "what-not-to-build",
       "en": "Decide what not to build",
       "zh": "决定哪些东西不做"
     },
@@ -651,6 +662,7 @@
     },
     {
       "type": "heading",
+      "anchor": "limits-of-the-analogy",
       "en": "Where the analogy breaks",
       "zh": "这个类比在哪些地方不成立"
     },
@@ -761,6 +773,7 @@
     },
     {
       "type": "heading",
+      "anchor": "leading-without-a-title",
       "en": "You don't need the title",
       "zh": "不必有经理的头衔"
     },
@@ -839,6 +852,7 @@
     },
     {
       "type": "figure",
+      "anchor": "pangram-report",
       "src": "https://pbs.twimg.com/media/HWfkvYrbgAARn-i.png",
       "file": "assets/managing-agents/figure-02.png",
       "width": 858,

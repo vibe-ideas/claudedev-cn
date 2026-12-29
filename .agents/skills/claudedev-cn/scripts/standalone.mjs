@@ -3,7 +3,7 @@ import { dirname, join, sep } from 'node:path';
 
 // Reuse the trusted reader, never the collection, article layouts or deployment.
 const files = [
-  'LICENSE', 'build.mjs', 'site/app.js', 'site/art.mjs', 'site/article.mjs',
+  'LICENSE', 'build.mjs', 'site/app.js', 'site/anchors.mjs', 'site/art.mjs', 'site/article.mjs',
   'site/collection.mjs', 'site/export.js', 'site/figures.mjs', 'site/portable.mjs',
   'site/style.css', 'site/symbols.svg', 'site/illustrations/base.css',
   'site/illustrations/tables.css', 'site/illustrations/html.mjs', 'site/illustrations/previews.mjs',

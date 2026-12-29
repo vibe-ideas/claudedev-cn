@@ -1,3 +1,4 @@
+import { blender } from './blender.mjs';
 import { consoles } from './console.mjs';
 import { playtest } from './playtest.mjs';
 import { snow } from './snow.mjs';
@@ -16,9 +17,9 @@ import { labels, escape } from './html.mjs';
 import { cover, covers, pangram } from './covers.mjs';
 import { grids } from './tables.mjs';
 
-export const styles = ['base','covers','tables','testing','opus','boards','sessions','shipping','sketches','diagrams','today','singularity','snow','playtest','console'];
+export const styles = ['base','covers','tables','testing','opus','boards','sessions','shipping','sketches','diagrams','today','singularity','snow','playtest','console','blender'];
 
-const layouts = { ...consoles, ...playtest, ...snow, ...singularity, ...today, ...diagrams, ...sketches, ...shipping, ...sessions, ...boards, ...opus, ...tests, ...grids };
+const layouts = { ...blender, ...consoles, ...playtest, ...snow, ...singularity, ...today, ...diagrams, ...sketches, ...shipping, ...sessions, ...boards, ...opus, ...tests, ...grids };
 export function illustrationBody(block) {
   const key=layoutKey(block);
   const [slug,number]=key.split('/');

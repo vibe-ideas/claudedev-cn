@@ -20,6 +20,7 @@
 | 14 | [Claude Code Mods 入门](https://yidu.bread333.fun/#mods) | Addy Osmani | 2026-10-27 | [原文](https://x.com/i/article/2115184482940784640) | [JSON](library/14-mods.json) |
 | 15 | [Claude Code 团队如何做代码评审](https://yidu.bread333.fun/#code-review) | Addy Osmani | 2026-10-25 | [原文](https://x.com/i/article/2114435487905808384) | [JSON](library/15-code-review.json) |
 | 16 | [如何把更大的任务交给 Claude Code](https://yidu.bread333.fun/#bigger-work) | Addy Osmani | 2026-12-25 | [原文](https://x.com/addyosmani/article/2136723307953262903) | [JSON](library/16-bigger-work.json) |
+| 17 | [Claude + Blender：Opus 5.6 与 Sonnet 5.6 的 3D 创作完整指南](https://claudedev-cn.surge.sh/#claude-blender) | Dither | 2026-12-23 | [原文](https://x.com/ditherxyz/status/2135843391292510690) | [JSON](library/17-claude-blender.json) |
 
 ## 内容使用说明
 

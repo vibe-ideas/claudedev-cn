@@ -1,0 +1,167 @@
+/* Dither's Blender plates. The cabinet and its dimensions are drawn at the
+   source proportions. Text, including each callout, reflows independently. */
+.illustration .db {
+  --orange:#fb5913; --black:#0c0c0c; --paper:#e7e6e2; --ink-grid:#ffffff0e;
+  --grid:linear-gradient(var(--ink-grid) 1px,transparent 1px),linear-gradient(90deg,var(--ink-grid) 1px,transparent 1px);
+  overflow:hidden; padding:0; background:var(--black); color:white;
+  font:500 max(13px,1.68cqw)/1.28 Arial,var(--art-sans);
+}
+.db .ink > [lang="zh-CN"] { line-height:1.42 }
+.db .db-light,.db .db-dark {
+  background-image:var(--grid);
+  background-size:5cqw 5cqw;
+}
+.db-light { --ink-grid:#1111; background-color:var(--paper); color:var(--black) }
+.db-dark { background-color:#111; color:white }
+.db-black { background:var(--black); color:white }
+.db-orange,.db .db-subtitle,.db-wire .db-title,.db-gap .db-title,.db-street .db-title {
+  background:var(--orange); color:var(--black)
+}
+.db-split,.db-trio { display:grid; grid-template-columns:1fr 1fr }
+.db-trio { grid-template-columns:repeat(3,1fr) }
+.db-banner { padding:3cqw 0 2.8cqw }
+.db-title,.db-subtitle { width:fit-content; max-width:100%; padding:.35em .6em .32em 3.5cqw }
+.db-title { background:var(--black); font-size:max(19px,3.1cqw); font-weight:750; letter-spacing:-.035em; line-height:1.03 }
+.db-subtitle { font-weight:650 }
+.db-h { font-size:1.52em; font-weight:700; letter-spacing:-.02em; margin-bottom:.3em }
+.db .ink-photo { width:100%; align-self:center }
+.db-cover { background:#101010 }
+.db-print { display:flex; flex-direction:column; background:#f0efeb; color:white }
+.db-cover-top { position:relative; margin-top:auto }
+.db-cover-top .ink-photo { position:absolute; right:0; bottom:0; width:41.27% }
+.db-print .db-banner { position:relative; z-index:1; padding:2.6cqw 0 1cqw 2.6cqw }
+.db-print .db-title { font-size:max(19px,2.42cqw) }
+.db-print .db-title,.db-print .db-subtitle { padding-left:.5em }
+.db-wire { display:flex; flex-direction:column; justify-content:center }
+.db-wire-top,.db-wire-base { display:grid; align-items:center; grid-template-columns:40% auto; font-size:max(12px,1.28cqw) }
+.db-wire-top { grid-template-columns:41% 38% 21% }
+.db-wire .db-title { width:100%; padding:.26em; text-align:center; font-size:max(22px,3.46cqw) }
+.db-stats { padding:.75em 0 .75em 1em; font-weight:bold }
+.db-stats .ink+.ink { margin-top:.4em }
+.db-axes { position:relative; width:92% }
+.db-axes svg { stroke-width:2 }
+.db-axes .ink { position:absolute; width:1.36em; border-radius:50%; text-align:center; font-size:.85em; font-weight:bold; line-height:1.36; color:black }
+.db-z { top:0; left:36%; background:#4182ff }
+.db-y { bottom:0; left:2%; background:#82ce37 }
+.db-x { bottom:14%; right:2%; background:#ff383b }
+.db-dims { display:grid; grid-template-columns:1fr 1fr; gap:.8em; padding:1em .7em 0; font-weight:bold }
+.db-wire-base .ink-photo { align-self:end }
+.db-exploded .db-handle { margin-left:23.38%; width:57.89% }
+.db-exploded { align-self:end }
+.db-connect .db-banner { background:linear-gradient(90deg,var(--paper) 50%,#111 50%) }
+.db-column { display:flex; flex-direction:column; padding:1cqw 3.5cqw 3.5cqw }
+.db-window,.db-terminal { margin-top:1.3em; flex:1; border:.22em solid var(--black); color:#fff; font-size:max(12px,1.29cqw) }
+.db-window { display:flex; flex-direction:column; background:#222 }
+.db-menu { padding:.46em .7em; background:#191919 }
+.db-outline { display:grid; flex:1; grid-template-columns:68% 32%; align-items:center; background:#323234 }
+.db-objects { padding:.5em; background:#242424; align-self:stretch; display:flex; flex-direction:column; justify-content:center }
+.db-objects .ink { padding:.17em .42em; width:fit-content }
+.db-objects .ink:nth-child(2) { background:var(--orange); color:var(--black) }
+.db-terminal { display:flex; flex-direction:column; padding:1em; background:var(--black); border-color:var(--orange) }
+.db-terminal .ink-snippet { padding:0; background:none; font-weight:normal }
+.db-terminal .copy-code { margin:0 0 .5em auto }
+.db-terminal .ink-snippet code:before { content:"$ "; color:var(--orange) }
+.db-terminal .ink-photo { width:64%; margin:auto 0 0 auto }
+.db-output { font-family:var(--art-mono); margin:1em 0 .55em }
+.db-chain { display:flex; align-items:stretch; justify-content:space-between; font-size:max(12px,1.36cqw) }
+.db-node { flex:1; border:2px solid; padding:.65em; font-weight:bold }
+.db-node span::first-line { font-size:1.12em }
+.db-light .db-node:first-child { background:white }
+.db-light .db-node:last-child,.db-dark .db-node:nth-child(3) { color:var(--black); background:var(--orange) }
+.db-link { align-self:center; font:bold 1.65em/1 Arial; text-align:center }
+.db-loop,.db-return { display:flex; height:3.9em; text-align:center; align-items:center; justify-content:center }
+.db-return { margin-left:52% }
+.db-loop .ink { padding:0 .5em; font-size:max(12px,.85em) }
+.db-loop:before,.db-loop:after { content:""; width:18%; height:50%; margin-top:auto; border:solid var(--orange); border-width:2px 0 0 2px }
+.db-loop:after { border-width:2px 2px 0 0 }
+.db-models .db-banner { background:linear-gradient(90deg,var(--orange) 50%,#111 50%) }
+.db-model { font-size:max(28px,5.6cqw); font-weight:750; letter-spacing:-.052em }
+.db-price,.db-bench { font-weight:600; margin:.48em 0 }
+.db-meter { background:#0003; height:3.5cqw; margin-top:1.1em }
+.db-meter i { display:block; height:100%; background:#0a0a0a }
+.db-dark .db-meter { background:#fff2 }
+.db-dark .db-meter i { background:var(--orange) }
+.db-jobs { display:grid; grid-template-columns:60% 40%; align-items:end; margin-top:1.5em }
+.db-jobs .ink-photo { align-self:end }
+.db-tasks { font-weight:600 }
+.db-tasks .ink+.ink { margin-top:.7em }
+.db-foot { padding:1em 3.5cqw; font-size:max(13px,1.53cqw); font-weight:bold }
+.illustration .db-blueprint { background:#111; background-image:var(--grid); background-size:5cqw 5cqw }
+.db-plan { position:relative; margin:2.2cqw 0 }
+.db-cabinet { position:relative; margin:auto; width:57% }
+.db-width { position:absolute; color:var(--orange); top:92.25%; left:50%; transform:translate(-50%,-50%); font-weight:bold; text-align:center; background:#111; padding:0 .35em }
+.db-key { position:absolute; transform:translateY(-50%); width:20%; font-size:max(12px,1.36cqw); color:#ddd }
+.db-key .ink > span::first-line { font-weight:bold; color:white; font-size:1.2em }
+.db-left { left:1%; text-align:right }
+.db-right { right:1% }
+.db-pin { display:none }
+.db-stages .db-banner { background:linear-gradient(90deg,var(--paper) 33.33%,#111 33.33% 66.66%,var(--orange) 66.66%) }
+.db-number { font-size:max(48px,8cqw); font-weight:750; line-height:1; padding:.05em 0 .2em 3.5cqw }
+.db-pass { padding:1.3em 1em 2em 3.5cqw }
+.db-pass .db-h { font-size:1.3em }
+.db-gap .db-banner { background:linear-gradient(90deg,#111 50%,var(--paper) 50%) }
+.db-gap .db-split > div { display:flex; flex-direction:column }
+.db-gap .db-split > div > :last-child { padding:1.8em 3.5cqw; flex:1; font:bold max(12px,1.5cqw)/1.5 var(--art-mono) }
+.db-gap .ink+.ink { margin-top:.7em }
+.db-montage { display:grid; grid-template-columns:2fr 1fr; gap:4px }
+.db-tile { position:relative; display:flex; align-items:center }
+.db-tile .ink { position:absolute; bottom:0; left:0; padding:.4em .7em; background:var(--black); font-weight:700 }
+.db-details { display:grid; gap:4px }
+.db-street .db-banner { padding-bottom:1.5cqw }
+.db-facts { display:flex; flex-wrap:wrap; align-items:center; padding:2cqw 3.5cqw; gap:1.4em 3cqw; font-weight:700 }
+.db-facts .ink:not(:last-child) > span:first-child { color:#ff783b }
+.db-facts .ink:last-child { margin-left:auto; color:#ccc; font-weight:400; font-size:max(.9em,12px) }
+.illustration .db-related { background:#f9f0e5; color:#101010; display:grid; grid-template-columns:51% 49%; align-items:center }
+.db-reading { padding:5cqw 0 5cqw 3cqw; font-family:var(--art-mono) }
+.db-reading .ink:first-child { display:inline-block; width:fit-content; font-size:max(12px,1.43cqw); border:1.5px solid; padding:.45em 1.15em; border-radius:2.4em; text-align:center }
+.db-book { margin-top:.58em; font:800 max(26px,6.3cqw)/1 var(--art-sans); letter-spacing:-.05em }
+[data-mode] .db-reading .db-book > [lang="zh-CN"] { font-size:.78em }
+.db-script { color:#cc5b0d; font:bold italic max(30px,7.35cqw)/1 var(--art-serif); letter-spacing:-.05em; margin:.14em 0 .34em }
+.db-cars .ink { margin:0 12% .55em auto; width:35%; border-bottom:1px solid; text-align:center; transform:rotate(-6deg); font-size:max(12px,1.32cqw) }
+@container illustration (max-width:879px) {
+  .db-plan { display:grid; grid-template-columns:1fr 1fr; gap:1.2em; padding:2cqw 4cqw 5cqw }
+  .db-cabinet { grid-column:1/-1; width:min(100%,560px) }
+  .db-leader { display:none }
+  .db-key { position:static; display:flex; align-items:start; text-align:left; transform:none; width:auto; gap:.5em; font-size:max(13px,1.82cqw) }
+  .db-key .ink > span { text-wrap:balance }
+  .db-key .ink > [lang="zh-CN"] { word-break:keep-all }
+  .db-pin { display:block; flex:none; width:1.65em; color:#080808; background:var(--orange); font:bold 13px/1.65 Arial; text-align:center; border-radius:50%; box-shadow:0 0 0 1.25px white }
+  .db-cabinet .db-pin { position:absolute; transform:translate(-50%,-50%) }
+  .db-connect .db-column { padding-inline:2.4cqw }
+  .db-objects { padding:.25em }
+  .db-node { padding:.56em .4em }
+}
+@container illustration (max-width:680px) {
+  .db-split,.db-trio,.db-montage,.illustration .db-related { grid-template-columns:1fr }
+  .db-column { padding:5cqw }
+  .db-connect .db-column { padding-inline:4cqw }
+  .db .db-banner { padding-block:5cqw }
+  .db-print .db-title { font-size:5.5cqw }
+  .db-wire .db-title { font-size:6.4cqw }
+  .db-title,.db-subtitle { padding-left:4cqw }
+  .db-print .db-banner { padding:5cqw 0 2cqw 4cqw }
+  .db-window,.db-terminal,.db-chain,.db-wire-top,.db-wire-base { font-size:max(12px,2.4cqw) }
+  .db-node { padding:.55em .35em }
+  .db-connect .db-banner,.db-stages .db-banner { background:var(--paper) }
+  .db-models .db-banner { background:var(--orange) }
+  .db-gap .db-banner { background:#111 }
+  .db-model { font-size:9.8cqw }
+  .db-number { font-size:12cqw; padding-top:5cqw }
+  .db-meter { height:6cqw }
+  .db-tasks,.db-price,.db-bench,.db-facts,.db-pass { font-size:max(14px,3.2cqw) }
+  .db-details { grid-template-columns:1fr 1fr }
+  .db-details > :last-child { grid-column:1/-1 }
+  .db-details .db-tile { display:block }
+  .db-details .ink { position:static; padding:.6em .45em }
+  .db-facts { padding:5cqw 3.5cqw; border-top:1px solid #ffffff35; display:grid; grid-template-columns:1fr 1fr }
+  .db-facts .ink:last-child { grid-column:1/-1; margin:0 }
+  .db-reading { padding:6cqw 5cqw }
+  .db-book,.db-script { font-size:11cqw }
+}
+@container illustration (max-width:390px) {
+  .db-plan { gap:1em .85em }
+  .db-key { display:grid; gap:.4em }
+  .db-key .db-pin { justify-self:start }
+  .db-chain .db-link { font-size:1.16em }
+  .db-dims { gap:.3em; padding-right:.4em }
+}

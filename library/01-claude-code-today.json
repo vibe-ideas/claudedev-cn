@@ -27,6 +27,7 @@
     },
     {
       "type": "heading",
+      "anchor": "projects-and-tag",
       "en": "1/ I do 95% of my work in Projects, and 5% in Tag",
       "url": "https://x.com/bcherny/status/2135821783450460597",
       "zh": "1/ 我 95% 的工作在 Projects 里做，另外 5% 用 Tag"
@@ -53,6 +54,7 @@
     },
     {
       "type": "figure",
+      "anchor": "project-dashboard",
       "src": "https://pbs.twimg.com/media/HaPi8oYasAA4hy7?format=jpg&name=large",
       "file": "assets/claude-code-today/figure-01.jpg",
       "width": 2000,
@@ -132,6 +134,7 @@
     },
     {
       "type": "heading",
+      "anchor": "cloud-sessions",
       "en": "2/ I run everything in the cloud",
       "url": "https://x.com/bcherny/status/2135821785723757018",
       "zh": "2/ 我把活儿都放在云端跑"
@@ -153,6 +156,7 @@
     },
     {
       "type": "figure",
+      "anchor": "execution-settings",
       "src": "https://pbs.twimg.com/media/HaPlsVNaYAAjzn8?format=png&name=large",
       "file": "assets/claude-code-today/figure-02.png",
       "width": 712,
@@ -175,6 +179,7 @@
     },
     {
       "type": "heading",
+      "anchor": "auto-mode",
       "en": "3/ I use auto mode for everything",
       "url": "https://x.com/bcherny/status/2135821787854422273",
       "zh": "3/ 什么任务我都用自动模式"
@@ -202,6 +207,7 @@
     },
     {
       "type": "heading",
+      "anchor": "verification",
       "en": "4/ I give Claude a way to check its work",
       "url": "https://x.com/bcherny/status/2135821789733499201",
       "zh": "4/ 我会给 Claude 一个检验自己工作成果的办法"
@@ -228,6 +234,7 @@
     },
     {
       "type": "figure",
+      "anchor": "verify-skill",
       "src": "https://pbs.twimg.com/media/HaPovSVawAA5PHR?format=jpg&name=large",
       "file": "assets/claude-code-today/figure-03.jpg",
       "width": 1852,
@@ -266,6 +273,7 @@
     },
     {
       "type": "heading",
+      "anchor": "routines",
       "en": "5/ I use routines a ton",
       "url": "https://x.com/bcherny/status/2135821792099041602",
       "zh": "5/ 我大量使用定时任务（Routines）"
@@ -322,6 +330,7 @@
     },
     {
       "type": "heading",
+      "anchor": "clear-goals",
       "en": "6/ I tell Claude what I want, but am not too prescriptive",
       "url": "https://x.com/bcherny/status/2135821793848156191",
       "zh": "6/ 我会告诉 Claude 想要什么，但不会把每一步都规定死"
@@ -348,6 +357,7 @@
     },
     {
       "type": "heading",
+      "anchor": "tools-and-mcp",
       "en": "7/ I give Claude my tools and MCPs",
       "url": "https://x.com/bcherny/status/2135821795576156378",
       "zh": "7/ 我把自己的工具和 MCP 服务也给 Claude 用"
@@ -375,6 +385,7 @@
     },
     {
       "type": "heading",
+      "anchor": "design-principles",
       "en": "8/ I document product principles, design principles, and threat models in the code",
       "url": "https://x.com/bcherny/status/2135821797371326959",
       "zh": "8/ 我把产品原则、设计原则和威胁模型写进代码库"
@@ -411,6 +422,7 @@
     },
     {
       "type": "heading",
+      "anchor": "automated-reviews",
       "en": "9/ I automate my code review, stewarding, and approvals",
       "url": "https://x.com/bcherny/status/2135821799330050445",
       "zh": "9/ 我把代码评审、跟进合并和审批都自动化了"
@@ -456,6 +468,7 @@
     },
     {
       "type": "heading",
+      "anchor": "optimization",
       "en": "10/ I use Claude to optimize all the things",
       "url": "https://x.com/bcherny/status/2135821801209184764",
       "zh": "10/ 我用 Claude 优化一切能优化的东西"
@@ -482,6 +495,7 @@
     },
     {
       "type": "heading",
+      "anchor": "explainer-videos",
       "en": "11/ I love asking Claude for explanatory videos and artifacts",
       "url": "https://x.com/bcherny/status/2135821803000156538",
       "zh": "11/ 我特别喜欢让 Claude 制作讲解视频和交互作品（Artifacts）"
@@ -509,6 +523,7 @@
     },
     {
       "type": "video",
+      "anchor": "compiler-walkthrough",
       "description": "Boris 演示编译器的工作流程",
       "width": 1200,
       "height": 675,
@@ -541,6 +556,7 @@
     },
     {
       "type": "heading",
+      "anchor": "ambitious-tasks",
       "en": "12/ I ask Claude for things that I think are too hard",
       "url": "https://x.com/bcherny/status/2135821804933611812",
       "zh": "12/ 我会把自己觉得太难的事情交给 Claude 试试"

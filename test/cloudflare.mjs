@@ -19,12 +19,13 @@ const files=Object.entries(assets).filter(([path])=>path!=='/index.html');
 const imagePaths=blocks=>new Set(blocks.flatMap(b=>[b.file,b.poster].filter(Boolean)).map(path=>'/'+path));
 assert.equal(imagePaths(docs.slice(0,15).flatMap(d=>d.blocks)).size,130);
 assert.equal(imagePaths(docs.find(d=>d.slug==='bigger-work').blocks).size,27);
+assert.equal(imagePaths(docs.find(d=>d.slug==='claude-blender').blocks).size,22);
 const translated=blocks.filter(b=>b.type==='figure'&&b.rows?.length);
 const formerPngs=translated.map(b=>'/'+b.file.replace(/^assets\//,'assets/bilingual/').replace(/\.\w+$/,'.png'));
-assert.equal(new Set(formerPngs).size,123);
+assert.equal(new Set(formerPngs).size,131);
 assert.deepEqual(new Set(files.map(([path])=>path)),imagePaths(blocks));
-assert.equal(files.length,157);
-assert.equal(clips.length,32);
+assert.equal(files.length,179);
+assert.equal(clips.length,40);
 assert(files.every(([path,f])=>path.startsWith('/assets/') && f.type.startsWith('image/')));
 const staged=readdirSync(resolve(root,'.cf/public'),{recursive:true,withFileTypes:true})
   .filter(e=>!e.isDirectory()).map(e=>resolve(e.parentPath,e.name));
@@ -52,13 +53,15 @@ assert.deepEqual(docs.map(d=>d.url),sources);
 assert.deepEqual([...html.matchAll(/<article class="story" [^>]*?id="([^"]+)"/g)].map(m=>m[1]),docs.map(d=>d.slug));
 assert(html.includes('<a class="primary" href="#'+docs.at(-1).slug+'">'));
 assert(html.includes('id="bigger-work-135"'));
+assert(html.includes('href="#agent-testing/tla-plus-specs"'));
+assert.match(html,/<h2 class="unit heading" id="agent-testing\/tla-plus-specs"><span class="legacy-anchor" id="agent-testing-46"/);
 assert.equal((html.match(/<time class="stamp"/g)||[]).length,33);
 assert.deepEqual([...html.matchAll(/data-original="([^"]+)"/g)].map(m=>m[1]),translated.map(b=>b.file));
 assert.deepEqual([...html.matchAll(/class="illustration" data-layout="([^"]+)"/g)].map(m=>m[1]),
   translated.map(b=>b.file.slice(7).replace('/figure-','/').replace(/\.\w+$/,'')));
 assert.deepEqual([...html.matchAll(/class="save-image" data-filename="([^"]+)"/g)].map(m=>m[1]),
   translated.map(b=>b.file.slice(7).replace('/','-').replace(/\.\w+$/,'-zh-en.png')));
-assert.equal((html.match(/class="copy-figure"/g)||[]).length,123);
+assert.equal((html.match(/class="copy-figure"/g)||[]).length,131);
 assert(!html.includes('assets/bilingual/'));
 const rendered=[...html.matchAll(/<a class="online-video" href="([^"]+)" target="_blank" rel="noopener noreferrer"><img src="([^"]+)"/g)];
 assert.deepEqual(rendered.map(([,href,src])=>[href,src]),clips.map(b=>[esc(b.url||b.src),b.poster]));
@@ -73,7 +76,7 @@ for (const path of ['/sign-in','/sign-out']) {
 }
 
 const oldClips=clips.map(b=>'/'+b.poster.replace(/poster-(\d+)\.\w+$/,'clip-$1.mp4'));
-assert.equal(new Set(oldClips).size,32);
+assert.equal(new Set(oldClips).size,40);
 const unavailable=[
   ...fast ? [formerPngs[0],formerPngs.at(-1)] : formerPngs,
   ...fast ? [oldClips[0],oldClips[5]] : oldClips,
